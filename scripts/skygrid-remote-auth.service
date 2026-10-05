@@ -1,0 +1,16 @@
+[Unit]
+Description=SkyGrid Domain Admin remote desktop authorization
+After=network-online.target wg-quick@wg0.service
+Requires=wg-quick@wg0.service
+[Service]
+User=root
+ExecStart=/usr/bin/python3 /opt/skygrid-remote/auth.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+[Install]
+WantedBy=multi-user.target

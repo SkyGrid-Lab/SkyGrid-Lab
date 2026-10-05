@@ -1,0 +1,15 @@
+const fs=require('fs');const p='skygridlab-portal/dist/index.html';let s=fs.readFileSync(p,'utf8');
+s=s.replace('<span class="sg-tag">Service portal</span></header>','<div class="sg-top" style="margin:0"><span id="sg-session-label" class="sg-small">Public access</span><button type="button" id="sg-site-signin" data-goto="login">Sign in</button><button type="button" id="sg-site-signout" hidden>Sign out</button></div></header>');
+s=s.replace(/data-view="(admin|operations)"/g,'data-admin-only hidden data-view="$1"');
+s=s.replace('<div class="sg-panel" style="margin-top:20px"><h2>Administrative services','<div data-admin-only hidden class="sg-panel" style="margin-top:20px"><h2>Administrative services');
+const form=s.match(/<form id="sg-admin-login">.*?<\/form><p id="sg-admin-status".*?<\/p>/)[0];
+s=s.replace(form,'');
+s=s.replace('<main class="sg-content">','<main class="sg-content"><section data-page="login" hidden><span class="sg-tag">SkyGrid account</span><h1>Sign in to your workspace.</h1><p>Use your SkyGrid Domain Admin account to unlock administrative features throughout the portal.</p><div class="sg-panel">'+form.replace('value="hunter.adams.da@skygridlab.com"','placeholder="username@skygridlab.com"').replace('Open monitoring','Sign in')+'</div></section>');
+s=s.replace('Sign in with your SkyGrid Domain Admin account for server resources, service health, certificate expiry, and recent history. Telemetry remains open without a login.','Server resources, service health, certificate expiry, and recent history. Your site-wide administrator session applies here.');
+s=s.replace('function show(view){','function show(view){if(["admin","operations"].includes(view)&&root.dataset.admin!=="true")view="login";if(!["overview","services","files","operations","git","network","help","admin","login"].includes(view))view="overview";');
+s=s.replace("'help','admin'].includes(initial)","'help','admin','login'].includes(initial)");
+s=s.replace("const data=await request('/admin',{headers:{Authorization:'Bearer '+token}});renderServers(data);","const activeToken=token,generation=loginGeneration;const data=await request('/admin',{headers:{Authorization:'Bearer '+activeToken}});if(token!==activeToken||generation!==loginGeneration)return;renderServers(data);");
+s=s.replace("document.dispatchEvent(new Event(\"sg:signed-out\"));token=null;","token=null;document.dispatchEvent(new Event(\"sg:signed-out\"));");
+s=s.replace('root.querySelector(\'#sg-admin-logout\').addEventListener(\'click\',async()=>','root.querySelector(\'#sg-admin-logout\').addEventListener(\'click\',async()=>');
+s=s.replace('</body>','<script src="/site-login.js"></script></body>');
+fs.writeFileSync(p,s);

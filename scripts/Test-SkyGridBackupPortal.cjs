@@ -1,0 +1,16 @@
+const fs=require('fs'),assert=require('assert'),{JSDOM}=require('../starlink-telemetry-service/node_modules/jsdom');
+const dom=new JSDOM(fs.readFileSync('skygridlab-portal/dist/index.html','utf8'),{url:'https://skygridlab.com',runScripts:'outside-only'}),w=dom.window,d=w.document;
+w.eval(fs.readFileSync('skygridlab-portal/dist/operations.js','utf8'));
+assert(d.querySelector('#sg-ops-content').hidden);
+const backups=JSON.parse(fs.readFileSync('outputs/services-expansion/backup-report-observation.json','utf8'));
+backups.receivedUtc=new Date().toISOString();
+w.document.dispatchEvent(new w.CustomEvent('sg:monitoring',{detail:{observedUtc:new Date().toISOString(),alerts:[],operations:null,backups}}));
+assert(d.querySelector('#sg-ops-summary').textContent.includes('6/6'));
+assert(d.querySelector('#sg-backup-list').textContent.includes('SKYGRID-DC01'));
+assert(d.querySelector('#sg-backup-list').textContent.includes('Separate backup copy: not configured'));
+backups.receivedUtc='2020-01-01T00:00:00Z';
+w.document.dispatchEvent(new w.CustomEvent('sg:monitoring',{detail:{observedUtc:new Date().toISOString(),alerts:[],operations:null,backups}}));
+assert(d.querySelector('#sg-ops-summary').textContent.includes('No recent report'));
+w.document.dispatchEvent(new w.Event('sg:signed-out'));
+assert(d.querySelector('#sg-ops-content').hidden);assert.equal(d.querySelector('#sg-backup-list').childElementCount,0);
+dom.window.close();console.log('PASS: live coverage, stale report handling, offcluster disclosure and logout clearing.');

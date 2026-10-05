@@ -1,0 +1,1548 @@
+{
+  "exported": "2026-10-05",
+  "files": [
+    {
+      "path": "scripts/Add-SkyGridSiteLogin.cjs",
+      "source": "scripts/Add-SkyGridSiteLogin.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "a7966179c713c5178cc201841353ee23545c9f9d4b9fc571e98e87141fe9d450"
+    },
+    {
+      "path": "scripts/Apply-SkyGridDesktop.ps1",
+      "source": "scripts/Apply-SkyGridDesktop.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "958501fbd381376dbdc25dd7ebf8d2ed1795044fbdc8cb85654891a39944387d"
+    },
+    {
+      "path": "scripts/Apply-SkyGridWallpaper.ps1",
+      "source": "scripts/Apply-SkyGridWallpaper.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "fe35cf09c3864d817b1b6f6c93f007a0e6ae09de94afa99d055ff1f2dc61107d"
+    },
+    {
+      "path": "scripts/build-portal-redesign.cjs",
+      "source": "scripts/build-portal-redesign.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "6f4b0663efd27d867d906deb5a4ce6796caff2a51b66c99d516e488f3e2b9b2b"
+    },
+    {
+      "path": "scripts/build_seed_iso.py",
+      "source": "scripts/build_seed_iso.py",
+      "category": "build-and-service-tooling",
+      "sha256": "f70ed311178019d445466c83c3cf451406501ee4e3972935cd0215879b167ade"
+    },
+    {
+      "path": "scripts/Complete-SkyGridExchangePrep.ps1",
+      "source": "scripts/Complete-SkyGridExchangePrep.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "89593675691687f7302de62bb63c98df4b85b7bfc21552c99866928d14b1946d"
+    },
+    {
+      "path": "scripts/Complete-SkyGridMailSpf.ps1",
+      "source": "scripts/Complete-SkyGridMailSpf.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "1acfceed39c79eb75fc1cd9ee17aaea123bc59e1e0d1111bf3ae4b42230f7f37"
+    },
+    {
+      "path": "scripts/configure-app-private-access.py",
+      "source": "scripts/configure-app-private-access.py",
+      "category": "build-and-service-tooling",
+      "sha256": "45985e89b20bfe648d2fc85f7413ffb97794e48e5952daa0c61f724cfc5aa3f4"
+    },
+    {
+      "path": "scripts/configure-edge-private-access.py",
+      "source": "scripts/configure-edge-private-access.py",
+      "category": "build-and-service-tooling",
+      "sha256": "1bff605625bcf2a48be88822bb62a519944250d15c5f1b2600475f7833222f9d"
+    },
+    {
+      "path": "scripts/Expand-SkyGridPortal.cjs",
+      "source": "scripts/Expand-SkyGridPortal.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "822c42b709064ca948b61a2bbca43c32f0c66c630bbb78755d6d8f3a50e2e398"
+    },
+    {
+      "path": "scripts/Find-SkyGridExchangeMedia.ps1",
+      "source": "scripts/Find-SkyGridExchangeMedia.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "a84a2a921da041313c59f089a4f7eba22ec6fc5e5b55ecb58ba3567a19cb5fdc"
+    },
+    {
+      "path": "scripts/Get-SkyGridExchangeFirewallState.ps1",
+      "source": "scripts/Get-SkyGridExchangeFirewallState.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "174dea68b1d226fe56b43a55e4d9da7b8a4e0f3c8cd5789e9665b9f8d824d22d"
+    },
+    {
+      "path": "scripts/Get-SkyGridShareDiagnostics.ps1",
+      "source": "scripts/Get-SkyGridShareDiagnostics.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "8d9aa7dfecbd93bf26bf7317f87afd65dda15269e562433947d92ba3e765b66a"
+    },
+    {
+      "path": "scripts/Get-SkyGridUtilPerformance.ps1",
+      "source": "scripts/Get-SkyGridUtilPerformance.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "e143821d739fcee6dfc50bd4d1157f418828be0f92052e5af90e185d388d9418"
+    },
+    {
+      "path": "scripts/Get-SkyGridWallpaperGpoInventory.ps1",
+      "source": "scripts/Get-SkyGridWallpaperGpoInventory.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "2271c2b9014af052577546e6fc7e116582f3e8257ee256095100e760e186f614"
+    },
+    {
+      "path": "scripts/Install-SkyGridExchangePrereqs.ps1",
+      "source": "scripts/Install-SkyGridExchangePrereqs.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "ca6804135938d682c2fe74af2f3242d6592a6405d194d0274362b9f3bcad81b0"
+    },
+    {
+      "path": "scripts/Install-SkyGridExchangeTls.ps1",
+      "source": "scripts/Install-SkyGridExchangeTls.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "4e9b8aca68043c3053b2da5b144ab7413e3d2674f53103b86e1ded374c7ac4a0"
+    },
+    {
+      "path": "scripts/Install-SkyGridVbrTools.ps1",
+      "source": "scripts/Install-SkyGridVbrTools.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "802d7f729f22b2bc2ad6de47623c7ab54c06bb46efed0006302454ddb95bfaef"
+    },
+    {
+      "path": "scripts/Install-SkyGridVeeam.ps1",
+      "source": "scripts/Install-SkyGridVeeam.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "3598b0ea760b9545b5f1eba31e9edfff85fd3d016bf4b8caa158196b662d83f5"
+    },
+    {
+      "path": "scripts/Install-SkyGridWallpaperGpo.ps1",
+      "source": "scripts/Install-SkyGridWallpaperGpo.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "ade302abc0eb472ae37041b4070dc1228731b6868d75d0ed72dcbd4ff5224557"
+    },
+    {
+      "path": "scripts/Integrate-SkyGridMonitoring.cjs",
+      "source": "scripts/Integrate-SkyGridMonitoring.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "139b4c996a4dc98f9e7c2e33ad0f664da20a6116494f0b2fb38a1f1f64ec84d3"
+    },
+    {
+      "path": "scripts/Integrate-SkyGridPortalServices.cjs",
+      "source": "scripts/Integrate-SkyGridPortalServices.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "0e06fa57ae1bddad567f60bcc170a23defafb69129756d05c69d75af8fd2f982"
+    },
+    {
+      "path": "scripts/Invoke-SkyGridGuest.ps1",
+      "source": "scripts/Invoke-SkyGridGuest.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "9050b969860df723a86ef611200d3dcdad1eb4aee1f2bda02cdb2aa55eb00c14"
+    },
+    {
+      "path": "scripts/New-SkyGridApp01.ps1",
+      "source": "scripts/New-SkyGridApp01.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "aef9f8b2fc1f795d29a22ce684a7f87f402069929a2b3b56c75fc50d58497099"
+    },
+    {
+      "path": "scripts/New-SkyGridEdgeCloudInit.ps1",
+      "source": "scripts/New-SkyGridEdgeCloudInit.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "b1563a683671fa3f17198ca75221a4d7da4fc0432a1d78d8ac0a94c06a2196d6"
+    },
+    {
+      "path": "scripts/New-SkyGridProvisioningMedia.ps1",
+      "source": "scripts/New-SkyGridProvisioningMedia.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "7eca8589ce42103e572a28d1f97fcf066bd03674da29f556c753bd819f37f672"
+    },
+    {
+      "path": "scripts/New-SkyGridUtil01Media.ps1",
+      "source": "scripts/New-SkyGridUtil01Media.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "4153d77228b8ea4ed2bf39f60320931363f72807c26e40e5e0d474ff46300433"
+    },
+    {
+      "path": "scripts/New-SkyGridVbr01.ps1",
+      "source": "scripts/New-SkyGridVbr01.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "a832f84762cee1eb02069571d2d9a45209314ad4823cfa1452f91443a71f63bf"
+    },
+    {
+      "path": "scripts/Prepare-SkyGridEmbeddedTelemetry.cjs",
+      "source": "scripts/Prepare-SkyGridEmbeddedTelemetry.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "f6d92086954365034d1c2d943dfe67007e530d808601f04911cddf9937c4df9c"
+    },
+    {
+      "path": "scripts/Prepare-SkyGridExchangeTlsPackage.ps1",
+      "source": "scripts/Prepare-SkyGridExchangeTlsPackage.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "0cb92791eaaeb84d2ef34bde50f90784ce88dcbbc137e59f1c6a176f91079f2a"
+    },
+    {
+      "path": "scripts/Prepare-SkyGridWindowsNoPrompt.py",
+      "source": "scripts/Prepare-SkyGridWindowsNoPrompt.py",
+      "category": "build-and-service-tooling",
+      "sha256": "09bb2232d1ee83578f6ff47dc699a1a4f5273bb12db4a5aff80b3ec6465aac56"
+    },
+    {
+      "path": "scripts/Publish-SkyGridTelemetryEdge.ps1",
+      "source": "scripts/Publish-SkyGridTelemetryEdge.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "0c23e90eaef7cda805e998cbe4fa58b226324aba54eefb2cc481ecec1cac7238"
+    },
+    {
+      "path": "scripts/Refresh-SkyGridDesktop.ps1",
+      "source": "scripts/Refresh-SkyGridDesktop.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "71967bb7ec47ef54753a51af9de494e3f709a9b7960da55c47481b975caffa2a"
+    },
+    {
+      "path": "scripts/Register-SkyGridDcDns.ps1",
+      "source": "scripts/Register-SkyGridDcDns.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "c7313b4b7a32bba5ffe68e12e81884a3da3422c33b21e66c8dcd5664defb1ef7"
+    },
+    {
+      "path": "scripts/Remove-SkyGridTelemetryLogin.cjs",
+      "source": "scripts/Remove-SkyGridTelemetryLogin.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "cbbca4d884670f28ebd1dd4f3c3d4ea8781151962a23546b8aefc09697946e76"
+    },
+    {
+      "path": "scripts/Render-SkyGridBackground.ps1",
+      "source": "scripts/Render-SkyGridBackground.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "4a40d57262af9002772930fa4614b433016ae67345e8b9818b5b26ca29d92e6d"
+    },
+    {
+      "path": "scripts/Renew-SkyGridExchangeTls.ps1",
+      "source": "scripts/Renew-SkyGridExchangeTls.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "914a663ac962f11821a1ce86b691691a55e70d60a7ff8f49e727c7e3fa5e50bf"
+    },
+    {
+      "path": "scripts/Repair-SkyGridDC01.ps1",
+      "source": "scripts/Repair-SkyGridDC01.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "42a7849f40f357b34bdb18e4679e685f11f14e21c1da62b0f5fff328290e5dc1"
+    },
+    {
+      "path": "scripts/Repair-SkyGridDesktopGpo.ps1",
+      "source": "scripts/Repair-SkyGridDesktopGpo.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "5f3c91ca5a128a22d61e8e53e2a88085ba28fe6ef4f3aa734a46dcff849b72ed"
+    },
+    {
+      "path": "scripts/Repair-SkyGridDnsZones.ps1",
+      "source": "scripts/Repair-SkyGridDnsZones.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "54a447ec2287a61276ebc7dc936e72eb2bfa6680432604542656a267996954b2"
+    },
+    {
+      "path": "scripts/Repair-SkyGridVbrRepository.ps1",
+      "source": "scripts/Repair-SkyGridVbrRepository.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "c80ee387f62a569af1a45f19805b258e3d9ada05ab5ac621c41a7584f115eafb"
+    },
+    {
+      "path": "scripts/Retry-SkyGridBootstrap.ps1",
+      "source": "scripts/Retry-SkyGridBootstrap.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "ef24f7cf857f70275646aa13d588a1fa0cca97908a78b0c6786f6800505543e0"
+    },
+    {
+      "path": "scripts/Set-SkyGridAppDns.ps1",
+      "source": "scripts/Set-SkyGridAppDns.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "2960c075c1462ad84d89a24467eaf415215b8c41bc240067f320b9ddb9523a94"
+    },
+    {
+      "path": "scripts/Set-SkyGridExchangeFirewall.ps1",
+      "source": "scripts/Set-SkyGridExchangeFirewall.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "e43a79fe423544d1c2bcfa1ac7d720f0a4585b12f38ea56b9226e74b4ee0d0e3"
+    },
+    {
+      "path": "scripts/Set-SkyGridInternalFileDns.ps1",
+      "source": "scripts/Set-SkyGridInternalFileDns.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "5ff1fdbb49dc6d952f515265f5ebf34b56b2280d0505ed17da0235a85e2f96fd"
+    },
+    {
+      "path": "scripts/Set-SkyGridSmtp2GoDns.ps1",
+      "source": "scripts/Set-SkyGridSmtp2GoDns.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "c931d20c74cc53b00f9bdf4066c448ef88ff217cfc88101d85b5c2c71c9f4252"
+    },
+    {
+      "path": "scripts/SkyGrid-DirectoryAccounts.ps1",
+      "source": "scripts/SkyGrid-DirectoryAccounts.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "28135fce5552fdd1c779015cc46c71170aeaa0d39121013a969ec8fd1de8843b"
+    },
+    {
+      "path": "scripts/skygrid-govee.py",
+      "source": "scripts/skygrid-govee.py",
+      "category": "build-and-service-tooling",
+      "sha256": "378a0c94ea11e12a8e5c2cb5d52fc682464d9c088a32c185ee79077414177140"
+    },
+    {
+      "path": "scripts/SkyGrid-MonitorAgent.ps1",
+      "source": "scripts/SkyGrid-MonitorAgent.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "22f6e435ba80571125f3311475e5c8ce87f97de80a1b7a9bb0e5c47432886035"
+    },
+    {
+      "path": "scripts/SkyGrid-MonitorServer.ps1",
+      "source": "scripts/SkyGrid-MonitorServer.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "1a92e3d94e3f7548ec53f2b708ae52c18a5941ac77d0eed55994ea19c8b90996"
+    },
+    {
+      "path": "scripts/skygrid-remote-auth.py",
+      "source": "scripts/skygrid-remote-auth.py",
+      "category": "build-and-service-tooling",
+      "sha256": "f07ef8c65c6e6bffa9cb3e2033cb0f8e70cc963dc2b42013ffbb3434bb2d5461"
+    },
+    {
+      "path": "scripts/skygrid-remote-auth.service",
+      "source": "scripts/skygrid-remote-auth.service",
+      "category": "build-and-service-tooling",
+      "sha256": "9b81185d14ea2fbeb77442853e6b3ae3c32474acaa822976b3e6059d9dfdaa19"
+    },
+    {
+      "path": "scripts/skygrid-remote-compose.yml",
+      "source": "scripts/skygrid-remote-compose.yml",
+      "category": "build-and-service-tooling",
+      "sha256": "c26a0962288f3db80a54d8d1fe6e4bbe94f6471b9cbb489f9525426e57f0b93e"
+    },
+    {
+      "path": "scripts/skygrid-remote-containers.service",
+      "source": "scripts/skygrid-remote-containers.service",
+      "category": "build-and-service-tooling",
+      "sha256": "e3417633c3f9eec51c195676aa43bc3115c9c5dfd167f8253dc5be35601bbe88"
+    },
+    {
+      "path": "scripts/skygrid-remote-firewall.sh",
+      "source": "scripts/skygrid-remote-firewall.sh",
+      "category": "build-and-service-tooling",
+      "sha256": "43495f585fc539c312d65a1adf6053d9c94a08d2342ec05c9a031d70384cd968"
+    },
+    {
+      "path": "scripts/SkyGrid-StarlinkAccess.ps1",
+      "source": "scripts/SkyGrid-StarlinkAccess.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "021bcd29a82d716787338059afbe2d50f061d10b209e274c125f785cba020ac9"
+    },
+    {
+      "path": "scripts/SkyGrid-VbrMonitorAgent.ps1",
+      "source": "scripts/SkyGrid-VbrMonitorAgent.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "0b21f785a111abacda9d08f06d2eaff47532749c8cb3617e6134df53a700941d"
+    },
+    {
+      "path": "scripts/skygrid-veeam-media-server.py",
+      "source": "scripts/skygrid-veeam-media-server.py",
+      "category": "build-and-service-tooling",
+      "sha256": "d97084d50de133b89242f6dda2b9ce08ab49d882676e5d5222fc8dc6cad93b67"
+    },
+    {
+      "path": "scripts/skygrid-veeam-stage.sh",
+      "source": "scripts/skygrid-veeam-stage.sh",
+      "category": "build-and-service-tooling",
+      "sha256": "05f8e94828e3fe880589c4deaadd8a7f6259c24bc1b3532cafe90cf70d3d9a35"
+    },
+    {
+      "path": "scripts/skygrid-veeam-supplement-stage.sh",
+      "source": "scripts/skygrid-veeam-supplement-stage.sh",
+      "category": "build-and-service-tooling",
+      "sha256": "641eee974af14b0f4ee4997621e660c0b8e200e693a7cd75cf793e4a9b2ee426"
+    },
+    {
+      "path": "scripts/SkyGrid-VeeamCollector.ps1",
+      "source": "scripts/SkyGrid-VeeamCollector.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "8c95b8dddb3c51ed5b8ee1b0613565aeabb7baafa20ac4fab8640a6026e7745a"
+    },
+    {
+      "path": "scripts/skygrid_linux_metrics.py",
+      "source": "scripts/skygrid_linux_metrics.py",
+      "category": "build-and-service-tooling",
+      "sha256": "0e7ac5fb8f3f8c5028cc9582d5a37d285a7bb9df76ea71f9e66dcb138959ccdc"
+    },
+    {
+      "path": "scripts/Start-SkyGridVeeamInstall.ps1",
+      "source": "scripts/Start-SkyGridVeeamInstall.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "6013a0d6ef5d5c7990a6b731b7ee228ae8b291cf9b5f590572956b5843136eee"
+    },
+    {
+      "path": "scripts/Switch-SkyGridInboundMx.ps1",
+      "source": "scripts/Switch-SkyGridInboundMx.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "d284ca6f15649b033d1f564ba4c53a0fc68b9735db54629b99f8670f907116a4"
+    },
+    {
+      "path": "scripts/Sync-SkyGridDesktop.ps1",
+      "source": "scripts/Sync-SkyGridDesktop.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "dea29d40b7c7ab2a5a69802e2846994c5e58c5463acd0f9f87f32b27df9b8e47"
+    },
+    {
+      "path": "scripts/Test-PublicShareQuick.ps1",
+      "source": "scripts/Test-PublicShareQuick.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "c1074dd4e17a50ad4425ced3c23b9f75e0cf5398acf3be249787593d5f5bbe41"
+    },
+    {
+      "path": "scripts/Test-SkyGridBackupPortal.cjs",
+      "source": "scripts/Test-SkyGridBackupPortal.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "187c7a986080d8f40d93ad49428d54b5aa0c0449dde0a7cfa2272295bd7d4867"
+    },
+    {
+      "path": "scripts/Test-SkyGridEnvironment.cjs",
+      "source": "scripts/Test-SkyGridEnvironment.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "25b55ca6ccfe9734ad08c088d8398be9078e531db6b1fd8ab4ed5a8df21d27e8"
+    },
+    {
+      "path": "scripts/Test-SkyGridExpandedMonitoring.cjs",
+      "source": "scripts/Test-SkyGridExpandedMonitoring.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "0ada03967606cfe21bd9463290db0f659264f9ded9785e753011c9ebfdcc721f"
+    },
+    {
+      "path": "scripts/Test-SkyGridExpandedPortal.cjs",
+      "source": "scripts/Test-SkyGridExpandedPortal.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "6b0c42c890b7c659087d9f5471273b6d56a49dea04cdae0caf6f57c4503c36d8"
+    },
+    {
+      "path": "scripts/Test-SkyGridMonitoring.cjs",
+      "source": "scripts/Test-SkyGridMonitoring.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "d519c45cb274096e363e7a71704f2092a88f96e69c7dc233eecb764a4e66c9c9"
+    },
+    {
+      "path": "scripts/Test-SkyGridPortalServices.cjs",
+      "source": "scripts/Test-SkyGridPortalServices.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "19e579f72b1f6007ab65307fe36ef8595d0a480f25ecf51ab17be3f7a8a94bc0"
+    },
+    {
+      "path": "scripts/Test-SkyGridSharePerformance.ps1",
+      "source": "scripts/Test-SkyGridSharePerformance.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "d63c3a8c3b018ed8593371ccf21126621cfecbb68050931870c8fd36336f2f03"
+    },
+    {
+      "path": "scripts/Test-SkyGridSiteLogin.cjs",
+      "source": "scripts/Test-SkyGridSiteLogin.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "d5633459b2d576cf7434d163e51c5707512293cfe2108245d0ae433182526306"
+    },
+    {
+      "path": "scripts/Test-SkyGridVcenterPortal.cjs",
+      "source": "scripts/Test-SkyGridVcenterPortal.cjs",
+      "category": "build-and-service-tooling",
+      "sha256": "ced91480ca015365ca9312121077b59300b9f24aaf9675583b0c7905a6b99a88"
+    },
+    {
+      "path": "scripts/Test-SkyGridWallpaperGpo.ps1",
+      "source": "scripts/Test-SkyGridWallpaperGpo.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "0d0f629bc712e0f09144c949fc3e85bba04e66e3d2fe539228cf667c9134a8f2"
+    },
+    {
+      "path": "scripts/Transfer-SkyGridOperationsToken.ps1",
+      "source": "scripts/Transfer-SkyGridOperationsToken.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "8b13713391ac56b9fabe882df43ee9f5af65ed6dcba18685921b518702b48275"
+    },
+    {
+      "path": "scripts/Wait-SkyGridVeeamMedia.ps1",
+      "source": "scripts/Wait-SkyGridVeeamMedia.ps1",
+      "category": "build-and-service-tooling",
+      "sha256": "6480b28625633dbafbbbec932c44c62a561af1391469057ca7a846cef713be42"
+    },
+    {
+      "path": "work/add-account-backend.cjs",
+      "source": "work/add-account-backend.cjs",
+      "category": "historical-and-diagnostic",
+      "sha256": "cf2ca4659322d19ad293bccb45947bb4a42f2e94f64178531b1115dfc60fae3e"
+    },
+    {
+      "path": "work/add-accounts-ui.cjs",
+      "source": "work/add-accounts-ui.cjs",
+      "category": "historical-and-diagnostic",
+      "sha256": "fb299b1320d5acb0ba012c1de5c922f292c06c7098d8ad195452317548bdba1c"
+    },
+    {
+      "path": "work/add-monitoring-route.py",
+      "source": "work/add-monitoring-route.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "5f10edeef81001f286b11aa1c1d38e0b1106a6d2878530c32efaeda19a7fd33e"
+    },
+    {
+      "path": "work/Add-RemotePortal.ps1",
+      "source": "work/Add-RemotePortal.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "510af1fb6b163118d3c9e4c3670b6c5532b1675a31870847565ed324145b0f54"
+    },
+    {
+      "path": "work/add-skygrid-app-routes.py",
+      "source": "work/add-skygrid-app-routes.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "b04208b3ad55b78b944a7d67f4c44a91933ef50da42ee2720f0b145d92fa5afd"
+    },
+    {
+      "path": "work/app-collector-before-expansion.py",
+      "source": "work/app-collector-before-expansion.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "a7c0300123bd6e2a6ef97b83487a79e808dcac5a8c63cfeeb65831fa3abbd366"
+    },
+    {
+      "path": "work/app-collector-expanded.py",
+      "source": "work/app-collector-expanded.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "7495f4311c75e05ceb28428ce778038fab1315940f90c865564be9aa5a62bf34"
+    },
+    {
+      "path": "work/Apply-MonitorCap.ps1",
+      "source": "work/Apply-MonitorCap.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "faca255c6a09da787732e9beae32776d8300b89d637788030735c6936016deb8"
+    },
+    {
+      "path": "work/Apply-SkyGridBrandingFleet.template.ps1",
+      "source": "work/Apply-SkyGridBrandingFleet.template.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "ae47deb9d9da4689479ff9c7402d510e285e6a4e963c530c3714f53d91b5e9a8"
+    },
+    {
+      "path": "work/Apply-USMCBackground.ps1",
+      "source": "work/Apply-USMCBackground.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "97399567294d3583dd708c410322e826bc13753955171007f45d733952dbffa2"
+    },
+    {
+      "path": "work/Apply-VbrBranding.ps1",
+      "source": "work/Apply-VbrBranding.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "ad32d299c1148f6853628f6928d18ebb643d344cc90fd9437802e8d447990f4c"
+    },
+    {
+      "path": "work/Check-BrandingStartup.ps1",
+      "source": "work/Check-BrandingStartup.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "69d0f5f4e3dc353d3eee1cde13fb2a03f9ced0c84a9f3186ad41eef0da7c43ec"
+    },
+    {
+      "path": "work/Close-VbrHiddenPatch.ps1",
+      "source": "work/Close-VbrHiddenPatch.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "79aedb7c5b844568f9e2a20e9ce849046eece40c6a164670a028583851a249a2"
+    },
+    {
+      "path": "work/Complete-USMCBackgroundFix.ps1",
+      "source": "work/Complete-USMCBackgroundFix.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "38ce6a1d6cd243b725bbb71ae3e636c7a1b522a856b8182b06115868b4ad029f"
+    },
+    {
+      "path": "work/Configure-BackupIngestion.template.ps1",
+      "source": "work/Configure-BackupIngestion.template.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "5dc0c32def4e28fd67a8014a6f774182820456cab9567be06d47f371e7635719"
+    },
+    {
+      "path": "work/configure-gateway-relay.py",
+      "source": "work/configure-gateway-relay.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c1449efa7ba9b1a4e71aec81b5c60abf38bfe3306fa32d90236759b165e3c3b1"
+    },
+    {
+      "path": "work/Configure-PrivateManagementDns.ps1",
+      "source": "work/Configure-PrivateManagementDns.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "3fb6ea10aef7c0204a02da6d4b4560463b791d11f196ca7670e3a4fcf5cb5f88"
+    },
+    {
+      "path": "work/configure-skygrid-apps.py",
+      "source": "work/configure-skygrid-apps.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "de85ebe2f5801888a403ebc5cfa10c1721164b91a9111e59aca28c36f688dc31"
+    },
+    {
+      "path": "work/Configure-SkyGridAppDirectory.ps1",
+      "source": "work/Configure-SkyGridAppDirectory.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "2a8a893823526672e509c823ab1fa5af70ca7721b542d3a081bab466421cbb27"
+    },
+    {
+      "path": "work/Configure-SkyGridSmtpRelay.ps1",
+      "source": "work/Configure-SkyGridSmtpRelay.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "6ca58e68b6ac563e0c910dffdc4306ee54df6e087f5410de85c5b96d11a3f35b"
+    },
+    {
+      "path": "work/Configure-VbrGuestProcessing.template.ps1",
+      "source": "work/Configure-VbrGuestProcessing.template.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "15c8fb19fb3b5ede364a96218226ae1551e04046a7635aa268ee11d01f02844f"
+    },
+    {
+      "path": "work/Configure-VbrJobs.ps1",
+      "source": "work/Configure-VbrJobs.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "2ade5c8da81a0c9c3302d680ae3e2b7622b66f4be579b7c26c1464841d249d53"
+    },
+    {
+      "path": "work/Configure-VbrRepository.ps1",
+      "source": "work/Configure-VbrRepository.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "95c725ca25a09ccd5b2c1c8b390865cbc12749ecdb80bbab24fabcb37422ac23"
+    },
+    {
+      "path": "work/Create-EsxiRepairAccount.ps1",
+      "source": "work/Create-EsxiRepairAccount.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b91bf1e47f45117ab5e8685a8e965e5d400e7254f698eb9a6576dd617372a73e"
+    },
+    {
+      "path": "work/Create-PrivateWireGuard.py",
+      "source": "work/Create-PrivateWireGuard.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c94c48fbf6a0154f886170ddec167370e3b7f65c77de075af355f6c98e503ec3"
+    },
+    {
+      "path": "work/download-server2025.ps1",
+      "source": "work/download-server2025.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "ea1c699a9ad39a4d0c1a6d14970445172d4f8240ac5919d97e738fab916f7810"
+    },
+    {
+      "path": "work/edge-collector-before-expansion.py",
+      "source": "work/edge-collector-before-expansion.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "5568fda5d4a138eac7f88cb51ab7de0c0f8504905dc3b3dd7ecf448ae35161f3"
+    },
+    {
+      "path": "work/edge-collector-expanded.py",
+      "source": "work/edge-collector-expanded.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "70ebf50ff986cf076088a37cd328fc7c2a29b3f774008316dad21469800b3d65"
+    },
+    {
+      "path": "work/edge-collector-govee.py",
+      "source": "work/edge-collector-govee.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "83f8f940a10ed615d6f54bbcfc32c1ebfb9d33f1f9370105674768c1e095b0a8"
+    },
+    {
+      "path": "work/enable-account-route.py",
+      "source": "work/enable-account-route.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c26485f8098aead29d6d65346f21572c3e64d84a2e553d364a6b50eeed3bc963"
+    },
+    {
+      "path": "work/Enable-SkyGridAccounts.ps1",
+      "source": "work/Enable-SkyGridAccounts.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b4453fde128efc89ad6d3848043aa6b2d0f7cf64278fa7ab932c807af6547503"
+    },
+    {
+      "path": "work/Expand-LinuxCollectors.py",
+      "source": "work/Expand-LinuxCollectors.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "55f8011ff59b0e8a41d9143baba7f5e9fdb6447c30cab6b479fdbb6630cfcc08"
+    },
+    {
+      "path": "work/Expand-MonitorBackend.py",
+      "source": "work/Expand-MonitorBackend.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "862e00e450d30c9355250bc6d1af93266b1c8f73f27ea89a55e06ac2bba205de"
+    },
+    {
+      "path": "work/finalize-skygrid-git.py",
+      "source": "work/finalize-skygrid-git.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "81ad0e881af60c3baeb13b06a69ca745192c493b129a17a36eb3af160144bbff"
+    },
+    {
+      "path": "work/Finish-StarlinkBridge.ps1",
+      "source": "work/Finish-StarlinkBridge.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "59370ec7660156d7b20902be00e430a9b4ab2fd263ac8d24809f8c90f88b099b"
+    },
+    {
+      "path": "work/Fit-VbrLockScreen.ps1",
+      "source": "work/Fit-VbrLockScreen.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b11f2466c75509f34f5cf7e6fa1042eaae8c4a8b97ea6cce3e797f4966ab1f98"
+    },
+    {
+      "path": "work/fix-skygrid-preflight.py",
+      "source": "work/fix-skygrid-preflight.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "6fcc31875301b34807d155168f0ef31790ce5ab6a79104449b2e56e12980bc17"
+    },
+    {
+      "path": "work/Fix-SkyGridInboundSmtpCertificate.ps1",
+      "source": "work/Fix-SkyGridInboundSmtpCertificate.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "e348b51e38e57c07ce357263ea4c5e5f2476e97e69ce698922c58526c55cc569"
+    },
+    {
+      "path": "work/generate-edge-keys.py",
+      "source": "work/generate-edge-keys.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "a85428294756c7485a36dd70b84aea6024c0274ba490590ef40f187dc8eb3dca"
+    },
+    {
+      "path": "work/Get-SkyGridInboundDelivery.ps1",
+      "source": "work/Get-SkyGridInboundDelivery.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "de1785e51e9cc720fb10c23feb4ec024173babfe41f10117232a482e63844d34"
+    },
+    {
+      "path": "work/Get-SkyGridInboundRecipients.ps1",
+      "source": "work/Get-SkyGridInboundRecipients.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "d3b801c75677f7987cd6693a2ab61047b382755eada38feaa2dd2179ad776cb0"
+    },
+    {
+      "path": "work/Get-VbrUpgradeSyntax.ps1",
+      "source": "work/Get-VbrUpgradeSyntax.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "56bd9f69e684b1387747d08195b5f5d0449154edb78c67c0d19bddddcec5b3ab"
+    },
+    {
+      "path": "work/Inspect-BrandingGpoState.ps1",
+      "source": "work/Inspect-BrandingGpoState.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "1c6a89049924fa24c4b2f9880f2c941b4b2bbde179f39602057e5c9147b5e02a"
+    },
+    {
+      "path": "work/Inspect-DcHealth.template.ps1",
+      "source": "work/Inspect-DcHealth.template.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "1f57a8714d3faac092af2b4e15bcdaec53baab8cae419d047d42a0a7dbd84167"
+    },
+    {
+      "path": "work/Inspect-DcRetryLog.ps1",
+      "source": "work/Inspect-DcRetryLog.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b66a2a803eb08e0833c47119f903974a09e7cd0c306b6b74e9e2e79fa6f18f1e"
+    },
+    {
+      "path": "work/Inspect-MobileExchange.ps1",
+      "source": "work/Inspect-MobileExchange.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "0072e1ead4cda31151be708a508404694958ba0a368a8545bd15351cf15be8a6"
+    },
+    {
+      "path": "work/Inspect-PrivateDns.ps1",
+      "source": "work/Inspect-PrivateDns.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "db4587f8448ba41fb7886a40d2be4baa668b2ac7182644bb1fd7892893953aa9"
+    },
+    {
+      "path": "work/Inspect-SkyGridAccounts.ps1",
+      "source": "work/Inspect-SkyGridAccounts.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "504e2681935d3518f848a2b4c53a94b205ec861cac6e1bb99540a97e5c0d38a8"
+    },
+    {
+      "path": "work/Inspect-SkyGridBackups.ps1",
+      "source": "work/Inspect-SkyGridBackups.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "f1cb584b8e0c59d7d65beb14182aed6807caa4a617ce1677cfda5b9b9a441a38"
+    },
+    {
+      "path": "work/Inspect-SkyGridDirectoryTls.ps1",
+      "source": "work/Inspect-SkyGridDirectoryTls.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "68fae32bdbedf6f3570978929faa24d2d6882c854f4fe6c6886d05b398cc64a3"
+    },
+    {
+      "path": "work/Inspect-SkyGridInboundBridge.ps1",
+      "source": "work/Inspect-SkyGridInboundBridge.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "0420f8ba5a0546b6808a650353d756f2bd7d1ba08c46f8438c66357436813d2a"
+    },
+    {
+      "path": "work/Inspect-SkyGridServiceHost.ps1",
+      "source": "work/Inspect-SkyGridServiceHost.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "75e0bb044ab770f696f0e722463292ae0702883a8da5cc1da42be080957cba7e"
+    },
+    {
+      "path": "work/Inspect-SkyGridSmtpRelay.ps1",
+      "source": "work/Inspect-SkyGridSmtpRelay.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "d829dc41ea47d2d2fd09ea5b99f91b586959101f3a487b8d5d52a63142aee1bb"
+    },
+    {
+      "path": "work/Inspect-TelemetryBridge.ps1",
+      "source": "work/Inspect-TelemetryBridge.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "41b9a1ad946d65f2b2bb90a39a6740958fda7c2bdf14b1dd2f8ace66ddc9b6f4"
+    },
+    {
+      "path": "work/Inspect-TelemetryConfig.ps1",
+      "source": "work/Inspect-TelemetryConfig.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "2dfbff6ab9d9a3fbbfe04421e93ee5ed1e6eb7aca5731498575a1a84e53850fc"
+    },
+    {
+      "path": "work/Inspect-TelemetryHost.ps1",
+      "source": "work/Inspect-TelemetryHost.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "cb5da58f9a203fbb7da2bc74ee2ae8a1a99800d843a32f06d3b6b2cd335da1a0"
+    },
+    {
+      "path": "work/Inspect-TelemetryServices.ps1",
+      "source": "work/Inspect-TelemetryServices.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "7e6d593843bac852cebbc95431fbaec1d78278c84b00f7f420f0871595cc1510"
+    },
+    {
+      "path": "work/Inspect-V28Branding.ps1",
+      "source": "work/Inspect-V28Branding.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "2e59fd0405f0c55c5ef3119ae3757936a16d79e6c45069465c8977967afd20ad"
+    },
+    {
+      "path": "work/Inspect-VbrAllTemplates.ps1",
+      "source": "work/Inspect-VbrAllTemplates.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "d0272ac60183dccfbb50a6f70acaa8c0cfe1bec95f85fdff7f1737660ba0b36b"
+    },
+    {
+      "path": "work/Inspect-VbrBackupSessions.ps1",
+      "source": "work/Inspect-VbrBackupSessions.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "641ba9258f9adaae5d6fd6685c6634c69406cd4b69b1aaeb460e95ba743ab98e"
+    },
+    {
+      "path": "work/Inspect-VbrCdpNames.ps1",
+      "source": "work/Inspect-VbrCdpNames.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "37694b740cd80b7251cb934c0eacae2b16be9f71e7eb6b7761d916feca980500"
+    },
+    {
+      "path": "work/Inspect-VbrCollectorNetwork.ps1",
+      "source": "work/Inspect-VbrCollectorNetwork.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "14dcbc11e37bf3d8d2f53813ff4da39b32f53462a0b77f6b8464f1013272b1f5"
+    },
+    {
+      "path": "work/Inspect-VbrComponentUpgrade.ps1",
+      "source": "work/Inspect-VbrComponentUpgrade.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b95ddd1ccf348dabdb6f76ac0baab700fad14424dc5a703a2c2da89e66239122"
+    },
+    {
+      "path": "work/Inspect-VbrConfiguration.ps1",
+      "source": "work/Inspect-VbrConfiguration.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "a55fc1dde2024cb6e2351e7a8017ae7ea82ad3b61b7ccdcfb091b0ae3c28163a"
+    },
+    {
+      "path": "work/Inspect-VbrDcFailure.ps1",
+      "source": "work/Inspect-VbrDcFailure.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "899af08a4bb99b71e910aed6636a458cace641d5a5115c99d0b6807f719a639d"
+    },
+    {
+      "path": "work/Inspect-VbrExtraction.ps1",
+      "source": "work/Inspect-VbrExtraction.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "3c82e626dbd8e2e5f0fe4588b1c49141b8899cbd5a3e275da1ff8bd3f2c71382"
+    },
+    {
+      "path": "work/Inspect-VbrInput.ps1",
+      "source": "work/Inspect-VbrInput.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "66c530575f65e474ddf2e91bf237872f126c51072190bd89a064190bd1140a29"
+    },
+    {
+      "path": "work/Inspect-VbrInstalled.ps1",
+      "source": "work/Inspect-VbrInstalled.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "68d976250ccb5ccccce38a65171dfc58153503295bf73038c5b718516c9aaa94"
+    },
+    {
+      "path": "work/Inspect-VbrInstallStage.ps1",
+      "source": "work/Inspect-VbrInstallStage.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "243246e9706bc8b8ae7788355e821f881afb857afd525c22a79cc3e63da79b59"
+    },
+    {
+      "path": "work/Inspect-VbrInteractiveSetup.ps1",
+      "source": "work/Inspect-VbrInteractiveSetup.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "6d68a1868c3d5e6ba969360998734ecda7d3f40a7d24eba46383a60ec3ad2c0a"
+    },
+    {
+      "path": "work/Inspect-VbrJobSettings.ps1",
+      "source": "work/Inspect-VbrJobSettings.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "6db8bfd18892c833551e8bc05de8fa22801c5f9ca87120397aa4dd6b85f90858"
+    },
+    {
+      "path": "work/Inspect-VbrNativeCopy.ps1",
+      "source": "work/Inspect-VbrNativeCopy.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "55cbf00665cb77d10fb63a6d2f9e6a66ab7b8e90302efef61a751624b7a8e02a"
+    },
+    {
+      "path": "work/Inspect-VbrPatchFailure.ps1",
+      "source": "work/Inspect-VbrPatchFailure.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "a810d6f1c60ee2c88a0a46beed5683461795f1feefb1dcc3fea80208bcc35fb9"
+    },
+    {
+      "path": "work/Inspect-VbrPatchTemplate.ps1",
+      "source": "work/Inspect-VbrPatchTemplate.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "3db14a5fc41251a123ad8c38147a2f4d2e814629c0f087b135ab6d4055c0c592"
+    },
+    {
+      "path": "work/Inspect-VbrPatchWindow.ps1",
+      "source": "work/Inspect-VbrPatchWindow.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "e5374372dee339551af895af7dfe8af49d2025def520b918c506950498f09452"
+    },
+    {
+      "path": "work/Inspect-VbrPendingInstall.ps1",
+      "source": "work/Inspect-VbrPendingInstall.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "2d936db846dd356c8942f40f975747f9fe20e21cde040c4558b1fb4e83c046a4"
+    },
+    {
+      "path": "work/Inspect-VbrPhysicalHost.ps1",
+      "source": "work/Inspect-VbrPhysicalHost.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "0283608c0a295080abb31d99d04d3e4007e244f4c9b64dbb7c8379cc932c86bd"
+    },
+    {
+      "path": "work/Inspect-VbrProgress.ps1",
+      "source": "work/Inspect-VbrProgress.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "cc3cb1ad62b69d6ce7622c41345382957d53e636a5d5804ca205d3a4aaa5753a"
+    },
+    {
+      "path": "work/Inspect-VbrRemainingCase.ps1",
+      "source": "work/Inspect-VbrRemainingCase.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "59f74efa86397384ccd96c835d8d6b54738bf665355f54245721e69c158bce3f"
+    },
+    {
+      "path": "work/Inspect-VbrRestartSafety.ps1",
+      "source": "work/Inspect-VbrRestartSafety.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "eb631ecb4529391c0f5b0530ae001e2c72ea1dee0c755fc4f4a0cced435b1923"
+    },
+    {
+      "path": "work/Inspect-VbrRestoreOptions.ps1",
+      "source": "work/Inspect-VbrRestoreOptions.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "fb564fc5edd178fcf0f6c9b1bd41c54cabe3d54e14e62940a771d0416dd99ca9"
+    },
+    {
+      "path": "work/Inspect-VbrSetupLogs.ps1",
+      "source": "work/Inspect-VbrSetupLogs.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "f55197138d2ff835e54005f17721b5e0787aeb02a986a566ec68066b1a97679a"
+    },
+    {
+      "path": "work/Inspect-VbrSetupServices.ps1",
+      "source": "work/Inspect-VbrSetupServices.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "54b5eedf0661f8a660bda0cbd9df5be9e1c07d1cfeafa21b66ea99555c511a86"
+    },
+    {
+      "path": "work/Inspect-VbrSetupWindow.ps1",
+      "source": "work/Inspect-VbrSetupWindow.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "7e40ba8f720f3a14b23f9b2d9577ef7ea23358483ad1c5e38ca82227cde4a3ae"
+    },
+    {
+      "path": "work/Inspect-VbrTransfer.ps1",
+      "source": "work/Inspect-VbrTransfer.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "a37484dfcd1a214581ff759dba368f95dbe227545cfd75a9386a2fca78c5d2d8"
+    },
+    {
+      "path": "work/Inspect-VbrTransportEnum.ps1",
+      "source": "work/Inspect-VbrTransportEnum.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "586d47a3476313f7926f5f4e0010cec0720bfff4794cd7aa02c49931a0f4d638"
+    },
+    {
+      "path": "work/Inspect-VbrUpdates.ps1",
+      "source": "work/Inspect-VbrUpdates.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "31df4b5aa2d040f8c74eaf672b0a551b2f31140d623f7be8745f2c6e99458fdb"
+    },
+    {
+      "path": "work/Inspect-VbrWizard.ps1",
+      "source": "work/Inspect-VbrWizard.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "8aeff7df69c91af157664aebdeaa4a12b622e4492c2d820323e754570080a8a9"
+    },
+    {
+      "path": "work/Inspect-VbrWizardDependencies.ps1",
+      "source": "work/Inspect-VbrWizardDependencies.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "ac03d191c28f69f6b1c4a926bb32fac750d945cd81f2a710b93dcf6ca61770a9"
+    },
+    {
+      "path": "work/Inspect-VbrWizardStall.ps1",
+      "source": "work/Inspect-VbrWizardStall.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "61ec14d1eb21f3db848a5ba3d4fb03150b52ac6c8584723e34e1b8e5292c3eae"
+    },
+    {
+      "path": "work/install-inbound-gateway.sh",
+      "source": "work/install-inbound-gateway.sh",
+      "category": "historical-and-diagnostic",
+      "sha256": "fec8f23846dc9d7f9dcb49b92498f05e41549b3205392cb16dcc1a83458343e0"
+    },
+    {
+      "path": "work/Install-MonitoringOnDc01.ps1",
+      "source": "work/Install-MonitoringOnDc01.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "5c1ba4a31f1f441b566fd7805c29957b0dd3487b5670c9fe54fa112f30c17940"
+    },
+    {
+      "path": "work/install-skygrid-apps.sh",
+      "source": "work/install-skygrid-apps.sh",
+      "category": "historical-and-diagnostic",
+      "sha256": "9d9b3364d01afa91bc3df0ff9c9186336dfcf3ff1e538f51da0e92cc9c0edbe2"
+    },
+    {
+      "path": "work/install-skygrid-collectors.sh",
+      "source": "work/install-skygrid-collectors.sh",
+      "category": "historical-and-diagnostic",
+      "sha256": "707ae40d493f9aed9aa7fb32a3dd58eeaae059d2f517bdfa656e99aa6d2da526"
+    },
+    {
+      "path": "work/Install-SkyGridMonitoring.ps1",
+      "source": "work/Install-SkyGridMonitoring.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "a5e9ee5b1a91acec59a661b2c4c8d8a62fdcc1cbf4dadec791ac3bef34d43020"
+    },
+    {
+      "path": "work/Install-SkyGridStarlink.ps1",
+      "source": "work/Install-SkyGridStarlink.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "cde61d777921aeac0852cb5f2288a48bf2acf8b4aaeaf4fddee8f78f8ae5ce0a"
+    },
+    {
+      "path": "work/Install-SkyGridTelemetry.ps1",
+      "source": "work/Install-SkyGridTelemetry.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "7ac8ebca524b93912a6c010109618d0d79d2798e646a3ffcad224f279c902a54"
+    },
+    {
+      "path": "work/Install-VbrMonitorAgent.ps1",
+      "source": "work/Install-VbrMonitorAgent.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "1f86274f5712e7e199581007e5c2399c81abc3386f26a0d8811fbf1cd4e35060"
+    },
+    {
+      "path": "work/Install-VbrReporting.template.ps1",
+      "source": "work/Install-VbrReporting.template.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "ddc1cb8705719dace6cbad7a7f4e675891de4c6ee8dc1eda5337728775d2bcbb"
+    },
+    {
+      "path": "work/Invoke-BackupReportingTemplate.ps1",
+      "source": "work/Invoke-BackupReportingTemplate.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "1655093a101b6f85b119791c20985214f72ee5227a2ff65d28b2a150b75a1510"
+    },
+    {
+      "path": "work/Invoke-SkyGridDomainTemplate.ps1",
+      "source": "work/Invoke-SkyGridDomainTemplate.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "fd8cfb91f2434ad9ed568d1e21f4b2ac490ff1de94e76fca62f1bf1286554f9b"
+    },
+    {
+      "path": "work/Invoke-VbrTemplate.ps1",
+      "source": "work/Invoke-VbrTemplate.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "48b6de94e2dd45f6d2186dedf0a45b57cdd5ed5bf1008275b470290296abe9b7"
+    },
+    {
+      "path": "work/MonitorServer-before-backups.ps1",
+      "source": "work/MonitorServer-before-backups.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "29d6e07f9a5b91506648f30938ceecf73786a52d0dd3798169d1e9ae4e9664b0"
+    },
+    {
+      "path": "work/Open-VbrVerifiedPatch.ps1",
+      "source": "work/Open-VbrVerifiedPatch.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "e3430a8fe39ed1acfc1f8bb838215725aa89a051f760c2d3d5a952f5397c3860"
+    },
+    {
+      "path": "work/package-veeam-supplement.sh",
+      "source": "work/package-veeam-supplement.sh",
+      "category": "historical-and-diagnostic",
+      "sha256": "94b581b3b4d0770005537fad329f8c298afdb52b9e3cb04ff91158b709d773b7"
+    },
+    {
+      "path": "work/Prepare-SkyGridInboundBridge.ps1",
+      "source": "work/Prepare-SkyGridInboundBridge.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "81ed565a8be74e850d9a36f5cd00c4f2c601710d614ff6e46e094cf796f3ac5d"
+    },
+    {
+      "path": "work/Prepare-SkyGridRelayCredential.ps1",
+      "source": "work/Prepare-SkyGridRelayCredential.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "277af62239c12376bfee0e670a2ab0892b241d620f0dad0d35249119b04ba687"
+    },
+    {
+      "path": "work/Prepare-VbrInstallerFolder.ps1",
+      "source": "work/Prepare-VbrInstallerFolder.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "e60be2828b0a118e046c94f35a70579cff5752487211e88a360d183baf347a85"
+    },
+    {
+      "path": "work/Prepare-VcenterBrowserDesktop.ps1",
+      "source": "work/Prepare-VcenterBrowserDesktop.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "075bcb2a6857866c8f497c905b1dc9f586afcb263134728272472d77eae366d3"
+    },
+    {
+      "path": "work/Prepare-VeeamUpload.ps1",
+      "source": "work/Prepare-VeeamUpload.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "d68e030f2cf45d887dba51e45439b315eedbd1fb8ad96d6fffcf0b866d4ca970"
+    },
+    {
+      "path": "work/Read-CurrentBranding.ps1",
+      "source": "work/Read-CurrentBranding.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "9dfa8bb4bd33b63cf79f51e6dc140da0539d725323236a927ad31198d70d4218"
+    },
+    {
+      "path": "work/Register-VbrVcenter.template.ps1",
+      "source": "work/Register-VbrVcenter.template.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b3e80bcf91188a3b925ecb007830b6b0754f0170860176b4860fd69dfeddfaea"
+    },
+    {
+      "path": "work/Remove-SkyGridAccountValidation.ps1",
+      "source": "work/Remove-SkyGridAccountValidation.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "35880ab03d993da0a92c973ccb329c9ebb3217399bb99574590d0b4b0b761651"
+    },
+    {
+      "path": "work/remove-telemetry-auth.py",
+      "source": "work/remove-telemetry-auth.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "bf77477cfa7033a882d9079496d0ab1c577cf216b22065d6cd4b40835d2598ea"
+    },
+    {
+      "path": "work/Repair-VbrAllVersionedCase.ps1",
+      "source": "work/Repair-VbrAllVersionedCase.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "6f5ce6fcc35b37ae8840f9c8cc74b3582a6320570273f25804316b560b6c6f8b"
+    },
+    {
+      "path": "work/Repair-VbrCdpFilenameCase.ps1",
+      "source": "work/Repair-VbrCdpFilenameCase.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "45b3be3e67a4d23dc6a3a210ad16d96d918f8e93299b4c00c04939ee8a63608e"
+    },
+    {
+      "path": "work/Restart-EsxiManagement.py",
+      "source": "work/Restart-EsxiManagement.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "6c98e064ec3999a74126acdddcaba7882b1472920fe398ff0ca6c6547e9ab843"
+    },
+    {
+      "path": "work/Restart-SkyGridMonitoring.ps1",
+      "source": "work/Restart-SkyGridMonitoring.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "a29fefd047678ec5c0a23835ec7a31e3c35e5b40ecdfca741dda5429a3d68cf5"
+    },
+    {
+      "path": "work/Restart-VbrMediaWait.ps1",
+      "source": "work/Restart-VbrMediaWait.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "328d2009330aefc0e40dff68b82c7ccd1ad588e92189318e5c4900d2c0ec40f9"
+    },
+    {
+      "path": "work/Restart-VbrNativeTransfer.ps1",
+      "source": "work/Restart-VbrNativeTransfer.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "d2c7c16d163a911eecd5ab93c4c423c3afd8d869016f77a449f0c05d40f47a19"
+    },
+    {
+      "path": "work/Restart-VbrPendingUpdates.ps1",
+      "source": "work/Restart-VbrPendingUpdates.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "7d1ee35fd7843fa1a55f773477ad3fc2c916685690c87b3bbba409fa8c734e0f"
+    },
+    {
+      "path": "work/Retry-VbrDcBackup.ps1",
+      "source": "work/Retry-VbrDcBackup.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "48f08bb9ce5a4fa0d8fcf4de31ab6b397ac691abd7992abaaece69e142651b86"
+    },
+    {
+      "path": "work/seed-skygrid-git.py",
+      "source": "work/seed-skygrid-git.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c5fc1dde81a63b9284965787c1c82200167915a103057dcbe47d29d94fcf3288"
+    },
+    {
+      "path": "work/Set-SkyGridInboundAliases.ps1",
+      "source": "work/Set-SkyGridInboundAliases.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "43fc52583ca0b60ee05f79bc8be4298d0919ad7c977e07413b2684978686b023"
+    },
+    {
+      "path": "work/Set-SkyGridStarlinkDns.ps1",
+      "source": "work/Set-SkyGridStarlinkDns.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "0bc4eff1d161b474520026b098665e15347418b3a5af7fe4ebb2e6258c16be90"
+    },
+    {
+      "path": "work/Set-USMCBackgroundStartup.cmd",
+      "source": "work/Set-USMCBackgroundStartup.cmd",
+      "category": "historical-and-diagnostic",
+      "sha256": "7bb34043d5e8026ea776e92af4b868440503b9cc0cfc5e763659295587ce1f3f"
+    },
+    {
+      "path": "work/skygrid-app-metrics-server.py",
+      "source": "work/skygrid-app-metrics-server.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "0b71741fe0013807a4fa0821af5b7febc11ffcc1140c82c09a3e9b2d930878d3"
+    },
+    {
+      "path": "work/skygrid-app-metrics.py",
+      "source": "work/skygrid-app-metrics.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "0b0745908b7a43ac546c991fdae73d768b084207db33d520eb72f6fc71459523"
+    },
+    {
+      "path": "work/skygrid-edge-operations.py",
+      "source": "work/skygrid-edge-operations.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "db3de3c7d45861b3b401cad1990d8bacb845ed2cd1d9d0cc18e4d9b024a55ed2"
+    },
+    {
+      "path": "work/SsoAdminClient.cs",
+      "source": "work/SsoAdminClient.cs",
+      "category": "historical-and-diagnostic",
+      "sha256": "db937665845cb685ea1428df2d7d30ae0614d188587517d1f2809fc6ceac7265"
+    },
+    {
+      "path": "work/Stage-USMCBackground.ps1",
+      "source": "work/Stage-USMCBackground.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "ca99861a27a3e11062f5c8b6998757c06a4d6d97aaac70daab6885aebd7991a4"
+    },
+    {
+      "path": "work/Start-SkyGridTelemetryPersistent.ps1",
+      "source": "work/Start-SkyGridTelemetryPersistent.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "4ba23b9dec2ffe76f6aefe7971939a8a9085a1e6abc058993dbb4732af89e5f0"
+    },
+    {
+      "path": "work/Start-TelemetryService.ps1",
+      "source": "work/Start-TelemetryService.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "4c9c5c5a1b0b3766be59d1c2b2124f2c946bc6367c26e6b57bcb18b0a30c6cbb"
+    },
+    {
+      "path": "work/Start-VbrInitialBackups.ps1",
+      "source": "work/Start-VbrInitialBackups.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "c462a537b965f9e576ea1c7c4bfc20aeea3253023cb939b5c2ded0c8dde0ae9a"
+    },
+    {
+      "path": "work/test-guacd-rdp.py",
+      "source": "work/test-guacd-rdp.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "748099de84c3c2e7b73254551ed2ce5411de8362d09dfa05de99da22e0be02ee"
+    },
+    {
+      "path": "work/test-inbound-gateway.py",
+      "source": "work/test-inbound-gateway.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "700d9f55da7611a5c998f1702a7231da36e917ff008cfa4c918500f9f0c82f07"
+    },
+    {
+      "path": "work/Test-LiveBackupReporting.py",
+      "source": "work/Test-LiveBackupReporting.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c2d6f941620bafe7c667c6b7b18eb895866428d981f0a8fa9fb39a23a73c3826"
+    },
+    {
+      "path": "work/Test-PrivateManagement.py",
+      "source": "work/Test-PrivateManagement.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "a9b6fa4a27719af9b55777b4aa98fdba9335d87846739df973bc92baa053a937"
+    },
+    {
+      "path": "work/Test-RemotePortal.ps1",
+      "source": "work/Test-RemotePortal.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "9f3ad64abef48e53563ab2672d78383c85a311024f162b64b5ea2bc6856ed1a6"
+    },
+    {
+      "path": "work/test-skygrid-apps.py",
+      "source": "work/test-skygrid-apps.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "dc8965f66edf8a29c22b840314fc132507cf21bea2fda38228950f56ef14ed1e"
+    },
+    {
+      "path": "work/test-skygrid-git.py",
+      "source": "work/test-skygrid-git.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "410a55946a27abffcd860a2c229ed3b1e4def762efbab3267d9220f1e4ff14df"
+    },
+    {
+      "path": "work/test-skygrid-operations.py",
+      "source": "work/test-skygrid-operations.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "13da6f88ceeaf3ab716e445f12b5c4edf58612ba5d66e152a5d7ef371569d1a8"
+    },
+    {
+      "path": "work/test-smtp2go-reporting.py",
+      "source": "work/test-smtp2go-reporting.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c3e4fb36fc8646fac769d3702a89cdb5e4b1707a25bc8690aeda6d745662356f"
+    },
+    {
+      "path": "work/Test-VbrDcFileRecovery.ps1",
+      "source": "work/Test-VbrDcFileRecovery.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "4c0c65c87f63bb9e3e041b08af4cc9b3353999ea35438046b898c500753e90f5"
+    },
+    {
+      "path": "work/Test-VcenterRemotePortal.ps1",
+      "source": "work/Test-VcenterRemotePortal.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "c048aaab7f56c144f3c8f71e3fa18879a521c0ed8c54a2deaee0ccd24a1aa7b2"
+    },
+    {
+      "path": "work/Update-BackupPortal.py",
+      "source": "work/Update-BackupPortal.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "628424465c1263ae3e1a5ef6619ff19b93c4a35493409c5113b933704cb1b3ce"
+    },
+    {
+      "path": "work/Update-ExpandedMonitorPortal.py",
+      "source": "work/Update-ExpandedMonitorPortal.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "dadf6ba62b3a7bd6ee7b5c540a07c46b8271ab0488b13af9872fa3ed4ec4d3e2"
+    },
+    {
+      "path": "work/update-starlink-caddy.py",
+      "source": "work/update-starlink-caddy.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "c9f3cf5510186c1cf212588d63fe332f720eb86fc8c35a28d4df1d6cdf0d44d1"
+    },
+    {
+      "path": "work/Update-VbrLocalComponents.ps1",
+      "source": "work/Update-VbrLocalComponents.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "97ab17608c4fe0f246bec792cbb2872ac53b6ad173e507871516d1dcc508008b"
+    },
+    {
+      "path": "work/Verify-Dc01Recovery.ps1",
+      "source": "work/Verify-Dc01Recovery.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "94849e0451c6e0d986a30fa09c981020c6382dbc9f82c80828b5ec5062809094"
+    },
+    {
+      "path": "work/Verify-ExpandedMonitoring.py",
+      "source": "work/Verify-ExpandedMonitoring.py",
+      "category": "historical-and-diagnostic",
+      "sha256": "1199778d01103e6bf2be30f00c67de20b59e167e107bfd293d38dd324474af2e"
+    },
+    {
+      "path": "work/Verify-VbrBranding.ps1",
+      "source": "work/Verify-VbrBranding.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "b71b1f09392170de44ff6d4dd9555711a41bc1c24434d2f52810d3945eb53aa6"
+    },
+    {
+      "path": "work/Verify-VbrDcRetry.ps1",
+      "source": "work/Verify-VbrDcRetry.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "78ad78a04389c15f968625edbc9aee5b1e6b7e1504d19bcf0d5339d45c49a2d1"
+    },
+    {
+      "path": "work/Verify-VbrReporting.ps1",
+      "source": "work/Verify-VbrReporting.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "98953162a9b37dc8ba7124f4009e68d85e73c5c2680340d82efbe00bd790c298"
+    },
+    {
+      "path": "work/Verify-VbrReportingSchedule.ps1",
+      "source": "work/Verify-VbrReportingSchedule.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "1e6e52d4554193258052b5bb6672d99ffc76146bda71e14794b2b6c52fbd402f"
+    },
+    {
+      "path": "work/Verify-VbrTools.ps1",
+      "source": "work/Verify-VbrTools.ps1",
+      "category": "historical-and-diagnostic",
+      "sha256": "bc64a646dde21b7cb3901059805dd641c2b74491f4e1e8fbea5cb035c380719f"
+    },
+    {
+      "path": "work/vcenter-sso-trust/go.mod",
+      "source": "work/vcenter-sso-trust/go.mod",
+      "category": "sso-helper",
+      "sha256": "114e5bf8f51bbb555b1ffe000dc3fd60370d37e59dcf4800d9dd563b937b5401"
+    },
+    {
+      "path": "work/vcenter-sso-trust/go.sum",
+      "source": "work/vcenter-sso-trust/go.sum",
+      "category": "sso-helper",
+      "sha256": "cb3c54bb26636e0477fce566cd5a053f79a54e35934442061c4b843ef590733e"
+    },
+    {
+      "path": "work/vcenter-sso-trust/main.go",
+      "source": "work/vcenter-sso-trust/main.go",
+      "category": "sso-helper",
+      "sha256": "6deef66bc356684289fd2bfeb689f580935fdd871834e69b436399b76297c249"
+    },
+    {
+      "path": "deploy-edge.sh",
+      "source": "deploy-edge.sh",
+      "category": "edge-provisioning",
+      "sha256": "a6f18809f2013d52aebccfb2d39c82cc55769287be598c4058d67c1ff067ec22"
+    },
+    {
+      "path": "outputs/desktop-package/Apply-SkyGridDesktop.ps1",
+      "source": "outputs/desktop-package/Apply-SkyGridDesktop.ps1",
+      "category": "desktop-package",
+      "sha256": "958501fbd381376dbdc25dd7ebf8d2ed1795044fbdc8cb85654891a39944387d"
+    },
+    {
+      "path": "outputs/desktop-package/Apply-SkyGridWallpaper.ps1",
+      "source": "outputs/desktop-package/Apply-SkyGridWallpaper.ps1",
+      "category": "desktop-package",
+      "sha256": "fe35cf09c3864d817b1b6f6c93f007a0e6ae09de94afa99d055ff1f2dc61107d"
+    },
+    {
+      "path": "outputs/desktop-package/Refresh-SkyGridDesktop.ps1",
+      "source": "outputs/desktop-package/Refresh-SkyGridDesktop.ps1",
+      "category": "desktop-package",
+      "sha256": "71967bb7ec47ef54753a51af9de494e3f709a9b7960da55c47481b975caffa2a"
+    },
+    {
+      "path": "outputs/desktop-package/Render-SkyGridBackground.ps1",
+      "source": "outputs/desktop-package/Render-SkyGridBackground.ps1",
+      "category": "desktop-package",
+      "sha256": "4a40d57262af9002772930fa4614b433016ae67345e8b9818b5b26ca29d92e6d"
+    },
+    {
+      "path": "outputs/desktop-package/Sync-SkyGridDesktop.ps1",
+      "source": "outputs/desktop-package/Sync-SkyGridDesktop.ps1",
+      "category": "desktop-package",
+      "sha256": "dea29d40b7c7ab2a5a69802e2846994c5e58c5463acd0f9f87f32b27df9b8e47"
+    },
+    {
+      "path": "client-private-access/Complete-SkyGridPrivateAccess.ps1",
+      "source": "protected-local-client-helper/Complete-SkyGridPrivateAccess.ps1",
+      "category": "optional-native-client",
+      "sha256": "329bd07998036ac53f9353755552d70c4f7253331972ee605367fdd474209948"
+    },
+    {
+      "path": "client-private-access/Finish-ZeroTierCutover.ps1",
+      "source": "protected-local-client-helper/Finish-ZeroTierCutover.ps1",
+      "category": "optional-native-client",
+      "sha256": "81efe7bee3ac64567b893fba3c38be17163ba48a0f8146a24fde06abf28bb96e"
+    },
+    {
+      "path": "client-private-access/Install-SkyGridWireGuard.ps1",
+      "source": "protected-local-client-helper/Install-SkyGridWireGuard.ps1",
+      "category": "optional-native-client",
+      "sha256": "78dc776e51841e3ec95419fc080eac6d979c25b897c17f0db4d5aee2e203ae6d"
+    },
+    {
+      "path": "starlink-telemetry-service/deploy/Start-StarlinkTelemetry.ps1",
+      "source": "starlink-telemetry-service/deploy/Start-StarlinkTelemetry.ps1",
+      "category": "telemetry-launcher",
+      "sha256": "294113a70f67c796445789cd5e14c194d9d2e0fb3417b3e87566afda4e2f5452"
+    },
+    {
+      "path": "skygridlab-portal/dist/directory-accounts.js",
+      "source": "skygridlab-portal/dist/directory-accounts.js",
+      "category": "portal-v15-source",
+      "sha256": "acd57f130aad2c59f8968c381d8f5e477eea92a4b6185e28bf8e66ba0cc8fe0a"
+    },
+    {
+      "path": "skygridlab-portal/dist/environment.js",
+      "source": "skygridlab-portal/dist/environment.js",
+      "category": "portal-v15-source",
+      "sha256": "abfb726874fde8b45378aba4aab0197d26e9be47d41c263965436aa35e3906a8"
+    },
+    {
+      "path": "skygridlab-portal/dist/favicon.svg",
+      "source": "skygridlab-portal/dist/favicon.svg",
+      "category": "portal-v15-source",
+      "sha256": "ab0ab0aca958ef87fa8e976524b231a8b744fc2a43f663fc6b00d80717c52ae2"
+    },
+    {
+      "path": "skygridlab-portal/dist/index.html",
+      "source": "skygridlab-portal/dist/index.html",
+      "category": "portal-v15-source",
+      "sha256": "bbcc160d8195d5767d70b3b86a226bf8590fd42b76a8ed59d1068fb240718c98"
+    },
+    {
+      "path": "skygridlab-portal/dist/map-share-drive.ps1",
+      "source": "skygridlab-portal/dist/map-share-drive.ps1",
+      "category": "portal-v15-source",
+      "sha256": "d3192e48b958e1d1e2803e5d369272099674d2d79636dc61a4fb14c645bfcb2f"
+    },
+    {
+      "path": "skygridlab-portal/dist/operations.js",
+      "source": "skygridlab-portal/dist/operations.js",
+      "category": "portal-v15-source",
+      "sha256": "9523e610200c933c06335c519c9c2412b780657f8235252f79fd80bd8dec170c"
+    },
+    {
+      "path": "skygridlab-portal/dist/remote-console.js",
+      "source": "skygridlab-portal/dist/remote-console.js",
+      "category": "portal-v15-source",
+      "sha256": "bb9ea47b7580815fe48b6d5dbbfdba1dc741013d8f341c9e4f9180148de37b09"
+    },
+    {
+      "path": "skygridlab-portal/dist/site-login.js",
+      "source": "skygridlab-portal/dist/site-login.js",
+      "category": "portal-v15-source",
+      "sha256": "7a0263e6b3b950eec1fb585b6e0a75e5c15f645128a00631fac92c8d9ebe1ce8"
+    },
+    {
+      "path": "config/Caddyfile.current",
+      "source": "work/Caddyfile.vcenter",
+      "category": "current-https-config",
+      "sha256": "70cf0d2fa25d46cf094a2bfad420d49313fbbf4d99a5b57ca09e1fdeb3718a3e"
+    }
+  ],
+  "excluded": [
+    "Encrypted credentials, secrets, private keys and runtime configs",
+    "Generated answer files, certificate bundles, installation media and binaries",
+    "Captured operational data, logs and screenshots",
+    "Review-rejected monitoring cleanup script",
+    "Unexecuted repository-export helpers and generated certificate-embedded duplicate"
+  ]
+}

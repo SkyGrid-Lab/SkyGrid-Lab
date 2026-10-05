@@ -1,0 +1,6 @@
+const fs=require('fs'),path=require('path');const file=path.resolve(__dirname,'../skygridlab-portal/dist/index.html');let html=fs.readFileSync(file,'utf8');
+html=html.replace(/<section data-page="network"[\s\S]*?<\/section>/,`<section data-page="network" hidden><span class="sg-tag">Starlink · SKYGRID-UTIL01</span><h1>Your signal, right here.</h1><p>Live telemetry opens below without a sign-in. Remote dish changes are disabled on this public view.</p><iframe id="sg-service-frame" src="https://starlink.skygridlab.com/" loading="lazy" title="SkyGrid live Starlink telemetry" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" style="width:100%;height:850px;border:1px solid #203449;border-radius:12px;background:#060e19"></iframe></section>`);
+html=html.replace(/<script>\s*\(\(\)=>\{const origin='https:\/\/starlink\.skygridlab\.com'[\s\S]*?<\/script>/,'');html=html.replace('Sign-in required</span>','Internet</span>');
+for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(match[1]);fs.writeFileSync(file,html);
+fs.copyFileSync(path.resolve(__dirname,'../starlink-telemetry-service/backend/dist/index.html'),path.resolve(__dirname,'../outputs/service-migration/telemetry/index.html'));
+console.log('Portal login removed and embedded credential bridge removed.');

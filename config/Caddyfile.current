@@ -1,0 +1,124 @@
+{
+ email hunter@skygridlab.com
+ servers {
+  protocols h1 h2
+ }
+}
+edge01.skygridlab.com {
+ encode zstd gzip
+ header {
+  Content-Type application/json
+  Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  X-Content-Type-Options nosniff
+  X-Frame-Options DENY
+ }
+ respond `{"service":"SKYGRID-EDGE01","status":"online","transport":"wireguard+quic"}` 200
+}
+starlink.skygridlab.com {
+ encode zstd gzip
+ @allowedOrigin header_regexp Origin ^https://(skygridlab\.com|skygrid-lab-portal\.hunter-adams-0112\.chatgpt\.site)$
+ header @allowedOrigin Access-Control-Allow-Origin {http.request.header.Origin}
+ header @allowedOrigin Access-Control-Allow-Credentials true
+ header Vary Origin
+ header {
+  Content-Security-Policy "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site"
+  Strict-Transport-Security "max-age=31536000"
+  X-Content-Type-Options nosniff
+  Referrer-Policy strict-origin-when-cross-origin
+ }
+ @options method OPTIONS
+ handle @options {
+  header Access-Control-Allow-Methods "GET, POST, OPTIONS"
+  header Access-Control-Allow-Headers "Authorization, Content-Type"
+  respond "" 204
+ }
+ @remote_session path /remote/session
+ handle @remote_session {
+  header @allowedOrigin Access-Control-Allow-Credentials true
+  rewrite * /session
+  reverse_proxy 10.90.0.3:13083
+ }
+ @remote_console path /remote/*
+ handle @remote_console {
+  forward_auth 10.90.0.3:13083 {
+   uri /check
+  }
+  header Cache-Control no-store
+  header Referrer-Policy no-referrer
+  reverse_proxy 10.90.0.3:13082 {
+
+   header_down -X-Frame-Options
+  }
+ }
+ @monitoring path /monitoring/status /monitoring/login /monitoring/admin /monitoring/logout /monitoring/accounts /monitoring/starlink/control
+ handle @monitoring {
+  uri strip_prefix /monitoring
+  reverse_proxy https://10.90.0.2:8091 {
+   header_up X-SkyGrid-Client-IP {remote_host}
+   transport http {
+    tls_server_name files.skygridlab.com
+   }
+  }
+ }
+ @private_monitoring path /monitoring/*
+ handle @private_monitoring {
+  respond "Not available" 403
+ }
+ @diagnostics path /api/dish/diagnostics
+ handle @diagnostics {
+  rewrite * /starlink/diagnostics
+  reverse_proxy https://10.90.0.2:8091 {
+   transport http {
+    tls_server_name files.skygridlab.com
+   }
+  }
+ }
+ @read_only path /api/status /api/update-check /api/dish/status /api/dish/history /api/dish/device-info /api/dish/obstruction-map /api/dish/get-config /api/dish/describe
+	@api path /api/*
+ handle @read_only {
+  header Cache-Control no-store
+  reverse_proxy 10.90.0.2:8088 {
+   header_up -X-Dish-Address
+  }
+ }
+ handle @api {
+  respond "Remote changes are disabled on public telemetry." 403
+ }
+ handle {
+  root * /srv/skygrid/telemetry
+  try_files {path} /index.html
+  file_server
+ }
+}
+
+drive.skygridlab.com {
+ encode zstd gzip
+ header {
+  Strict-Transport-Security "max-age=31536000"
+  X-Content-Type-Options nosniff
+  Referrer-Policy strict-origin-when-cross-origin
+ }
+ redir /.well-known/carddav /remote.php/dav/ 301
+ redir /.well-known/caldav /remote.php/dav/ 301
+ reverse_proxy 10.90.0.3:13080 {
+  header_down -X-Frame-Options
+  header_down Content-Security-Policy "frame-ancestors[^;]*" "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site"
+ }
+}
+git.skygridlab.com {
+ encode zstd gzip
+ header {
+  Strict-Transport-Security "max-age=31536000"
+  X-Content-Type-Options nosniff
+  Content-Security-Policy "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site"
+  Referrer-Policy strict-origin-when-cross-origin
+ }
+ reverse_proxy 10.90.0.3:13000 {
+  header_down -X-Frame-Options
+ }
+}
+
+vcsa.skygridlab.com {
+ header Strict-Transport-Security "max-age=31536000"
+ redir https://skygridlab.com/?management=vcenter#login 302
+}

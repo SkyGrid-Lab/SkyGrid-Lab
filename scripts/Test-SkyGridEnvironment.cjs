@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert'),{JSDOM}=require('../starlink-telemetry-service/node_modules/jsdom');
+const dom=new JSDOM('<div id="sg-ops-content"><div class="sg-split"></div></div>',{runScripts:'outside-only'});
+dom.window.eval(fs.readFileSync('skygridlab-portal/dist/environment.js','utf8'));
+const report=JSON.parse(fs.readFileSync('work/govee-report.json','utf8'));
+dom.window.document.dispatchEvent(new dom.window.CustomEvent('sg:monitoring',{detail:{operations:{environment:report}}}));
+for(const name of ['1st Shelf','2nd Shelf','3rd Shelf'])assert(dom.window.document.body.textContent.includes(name));
+assert.equal(dom.window.document.querySelectorAll('svg').length,2);
+assert(dom.window.document.querySelector('circle'));
+const offline=structuredClone(report);offline.devices[0].online=false;
+dom.window.document.dispatchEvent(new dom.window.CustomEvent('sg:monitoring',{detail:{operations:{environment:offline}}}));
+assert(dom.window.document.body.textContent.includes('Offline · current readings unavailable'));
+dom.window.document.dispatchEvent(new dom.window.Event('sg:signed-out'));
+assert.equal(dom.window.document.querySelectorAll('svg').length,0);
+console.log('PASS: real three-sensor rendering, temperature/humidity charts, offline state and logout clearing');dom.window.close();

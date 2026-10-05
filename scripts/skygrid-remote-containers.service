@@ -1,0 +1,12 @@
+[Unit]
+Description=SkyGrid Veeam browser desktop containers
+After=network-online.target docker.service wg-quick@wg0.service
+Requires=docker.service wg-quick@wg0.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/skygrid-remote
+ExecStart=/usr/bin/docker compose -f compose.yml -p skygrid-remote up -d
+ExecStartPost=/bin/sh /opt/skygrid-remote/firewall.sh
+[Install]
+WantedBy=multi-user.target

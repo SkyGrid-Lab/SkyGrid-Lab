@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert'),{JSDOM}=require('../starlink-telemetry-service/node_modules/jsdom');
+const report=JSON.parse(fs.readFileSync('outputs/services-expansion/expanded-monitoring-observation.json','utf8'));
+const dom=new JSDOM(fs.readFileSync('skygridlab-portal/dist/index.html','utf8'),{url:'https://skygridlab.com',runScripts:'outside-only'}),w=dom.window,d=w.document;
+w.eval(fs.readFileSync('skygridlab-portal/dist/operations.js','utf8'));w.eval(fs.readFileSync('skygridlab-portal/dist/environment.js','utf8'));
+report.operations.environment.observedUtc=new Date().toISOString();
+w.document.dispatchEvent(new w.CustomEvent('sg:monitoring',{detail:report}));
+assert(d.querySelector('#sg-ops-summary').textContent.includes('Environment sensors3/3'));
+assert(d.querySelector('#sg-ops-content').textContent.includes('1st Shelf'));
+assert.equal(d.querySelector('#sg-ops-content').querySelectorAll('svg[aria-label]').length>=2,true);
+w.document.dispatchEvent(new w.Event('sg:signed-out'));assert(d.querySelector('#sg-ops-content').hidden);
+dom.window.close();console.log('PASS: all three live sensors and real graphs render; logout hides operational data.');

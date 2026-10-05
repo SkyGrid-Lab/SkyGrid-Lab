@@ -1,0 +1,3 @@
+Get-Process setup -ErrorAction SilentlyContinue | Select-Object Id,SessionId,MainWindowTitle,MainWindowHandle,Responding,CPU | ConvertTo-Json
+Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'setup|consent|veeam'} | Select-Object ProcessId,ParentProcessId,Name,SessionId,CommandLine | ConvertTo-Json
+Get-WinEvent -FilterHashtable @{LogName='Application';StartTime=(Get-Date).AddMinutes(-20)} -ErrorAction SilentlyContinue | Where-Object {$_.ProviderName -match 'Application Error|Windows Error Reporting|MsiInstaller'} | Select-Object TimeCreated,ProviderName,Message | ConvertTo-Json -Depth 3
