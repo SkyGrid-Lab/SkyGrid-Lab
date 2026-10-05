@@ -1536,6 +1536,30 @@
       "source": "work/Caddyfile.vcenter",
       "category": "current-https-config",
       "sha256": "70cf0d2fa25d46cf094a2bfad420d49313fbbf4d99a5b57ca09e1fdeb3718a3e"
+    },
+    {
+      "path": "scripts/Repair-SkyGridPortalDns.ps1",
+      "source": "scripts/Repair-SkyGridPortalDns.ps1",
+      "category": "dns-repair",
+      "sha256": "702bafbf21b4a252ba3c34eabcf908ca6726ab3ee31a2a458fa652346f44beeb"
+    },
+    {
+      "path": "scripts/Repair-SkyGridPortalServiceDns.ps1",
+      "source": "scripts/Repair-SkyGridPortalServiceDns.ps1",
+      "category": "dns-repair",
+      "sha256": "8a269173bfc3717895af7ba10baf677d8f30db970da40609935e8b61eb93c7ab"
+    },
+    {
+      "path": "scripts/Set-SkyGridVcsa01Dns.ps1",
+      "source": "scripts/Set-SkyGridVcsa01Dns.ps1",
+      "category": "dns-repair",
+      "sha256": "7a2818aea40cc5e75b908d8b757e643effb00694094ff1d9515364bf84e9890b"
+    },
+    {
+      "path": "scripts/Complete-SkyGridServiceDns.ps1",
+      "source": "scripts/Complete-SkyGridServiceDns.ps1",
+      "category": "dns-repair",
+      "sha256": "3e76aadf503b9c7075cfde998ea44e155c5d444afbaa86f32ce0a3774619664b"
     }
   ],
   "excluded": [

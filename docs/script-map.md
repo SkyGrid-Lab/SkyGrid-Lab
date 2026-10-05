@@ -51,3 +51,9 @@ Reporting: `scripts/SkyGrid-VeeamCollector.ps1`, `work/Install-VbrReporting.temp
 `skygridlab-portal/dist/` is the current portal. Older `Add-*`, `Expand-*`, `Integrate-*` and `Update-*` tools record the implementation history. Do not apply an older patcher to the current portal without reviewing its expected input.
 
 JavaScript tests require Node.js and jsdom. Python collectors need the packages used by their respective services. Tests which access live infrastructure require separate credentials and must be intentionally selected.
+
+## Internal service DNS completion
+
+`Repair-SkyGridPortalDns.ps1` supplies the website apex records in the internal split DNS zone. `Repair-SkyGridPortalServiceDns.ps1` adds Files/Git gateway names. `Set-SkyGridVcsa01Dns.ps1` adds the private appliance name. `Complete-SkyGridServiceDns.ps1` fills confirmed server names and Twitch miner aliases while refusing conflicts. Apex CDN addresses are an observed snapshot and must be revalidated if public hosting changes.
+
+Twitch Drops Miner is available internally at `http://twitch.skygridlab.com:8080/` and `http://twitch-miner.skygridlab.com:8080/`, both targeting `192.168.1.35`. DNS does not supply TLS, authentication or public access to this service.
