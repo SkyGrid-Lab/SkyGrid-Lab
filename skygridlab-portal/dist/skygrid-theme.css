@@ -1,0 +1,40 @@
+/* SkyGrid desktop branding: black, blue light, quiet grid, precise outlines. */
+:root{color-scheme:dark;background:#02070d}
+body{isolation:isolate;background:#02070d;color:#e7f2fc;font-family:"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 49% 43%,#0a397155 0, #06224638 32%,transparent 69%),linear-gradient(#3091cb20 1px,transparent 1px),linear-gradient(90deg,#3091cb20 1px,transparent 1px);background-size:auto,80px 80px,80px 80px;z-index:0}
+#sg-proposal{position:relative;z-index:1;--sg-bg:transparent;--sg-panel:#07111ce8;--sg-line:#173447;--sg-text:#e7f2fc;--sg-muted:#a0b8cb;--sg-accent:#45c5ee;--sg-radius:14px;max-width:1480px;margin:0 auto;background:transparent;border-radius:0;font:16px/1.55 "Segoe UI",Arial,sans-serif;overflow:visible}
+#sg-proposal .sg-header{padding:24px 36px;border-bottom:1px solid #268bc333;background:#030a12a8}
+#sg-proposal .sg-brand{font-size:24px;font-weight:500;letter-spacing:-.7px;color:#69bcf9}
+#sg-proposal .sg-logo{width:42px;height:42px;background:#061422;border:1px solid #2a90bc80;border-radius:10px;color:#45c5ee;font-weight:600}
+#sg-proposal .sg-small,#sg-proposal .sg-status,#sg-proposal small{font-size:14px;line-height:1.5}
+#sg-proposal .sg-tag{font-size:12px;letter-spacing:2.2px;color:#79a8c4;font-weight:500}
+#sg-proposal nav{padding:12px 36px;gap:6px;background:#030a1270;border-bottom:1px solid #268bc326}
+#sg-proposal button,#sg-proposal select{font-size:14px;min-height:42px;border-radius:8px;background:#08192b;border-color:#23516c;color:#c9e5f6;padding:10px 16px;transition:background .15s,border-color .15s}
+#sg-proposal button:hover{background:#0b2440;border-color:#369ed0}
+#sg-proposal button:focus-visible,#sg-proposal a:focus-visible,#sg-proposal select:focus-visible,#sg-proposal summary:focus-visible{outline:2px solid #63cdf3;outline-offset:4px}
+#sg-proposal nav button{background:transparent;color:#a2b8ca;border:1px solid transparent}
+#sg-proposal nav button[aria-pressed=true]{background:#0a2034;border-color:#247fab70;color:#71d9f8}
+#sg-proposal .sg-content{padding:32px 36px 40px;background:none;min-height:70vh}
+#sg-proposal h1{font-weight:500;letter-spacing:-1.2px;font-size:clamp(30px,4vw,44px);margin:10px 0 14px;line-height:1.15}
+#sg-proposal [data-page=overview]>h1{font-size:clamp(38px,5vw,58px);font-weight:400;letter-spacing:-1.7px;background:linear-gradient(105deg,#60aafa 0%,#3bc6e7 65%);background-clip:text;-webkit-background-clip:text;color:transparent;width:fit-content}
+#sg-proposal .sg-brand-quote{font:clamp(16px,2vw,20px)/1.6 Consolas,"Courier New",monospace;letter-spacing:1.5px;color:#b7d1e5;margin-bottom:26px}
+#sg-proposal h2{font-size:20px;font-weight:500;letter-spacing:-.3px}
+#sg-proposal h3{font-size:17px;font-weight:500}
+#sg-proposal .sg-grid{gap:16px}
+#sg-proposal .sg-split{gap:20px}
+#sg-proposal .sg-panel{background:linear-gradient(135deg,#0a1824e8,#050d17e8);border:1px solid #20769660;border-radius:14px;padding:24px;box-shadow:inset 0 1px 0 #54bbff08,0 12px 36px #00000020}
+#sg-proposal .sg-num{font-size:28px;font-weight:500;letter-spacing:-.7px;color:#d6eafa;margin:10px 0 16px}
+#sg-proposal .sg-row{border-color:#24425880;padding:16px 0;align-items:center}
+#sg-proposal .sg-row small{color:#91aec3;margin-top:3px}
+#sg-proposal .sg-link{color:#6bcdf1}
+#sg-proposal .sg-note{font-size:14px;padding:22px 36px;border-top:1px solid #268bc326;background:#030a1270;color:#91aec3}
+#sg-proposal input{background:#030c16;border-color:#28536b;border-radius:8px;padding:12px;font-size:16px}
+#sg-proposal .sg-chart{background:#030d17;border-color:#1e4b6580;border-radius:10px}
+#sg-proposal iframe{border-color:#23769780!important;border-radius:14px!important;background:#040d17!important}
+#sg-proposal summary{font-size:16px;padding:10px 0;color:#c8e5f7}
+@media(max-width:760px){#sg-proposal .sg-header,#sg-proposal nav{padding-left:20px;padding-right:20px}#sg-proposal .sg-content{padding:26px 20px 32px}#sg-proposal .sg-panel{padding:20px}#sg-proposal .sg-note{padding:20px}#sg-proposal nav{gap:3px}#sg-proposal nav button{padding:9px 12px}#sg-proposal .sg-row{flex-wrap:wrap}#sg-proposal .sg-brand-quote{letter-spacing:.6px}}
+@media(prefers-reduced-motion:reduce){#sg-proposal button,#sg-proposal select{transition:none}}
+
+
+
+#sg-proposal #sg-support-form{display:grid;gap:12px;max-width:760px}#sg-proposal textarea{font:inherit;color:#e7f2fc;background:#030c16;border:1px solid #28536b;border-radius:8px;padding:12px;resize:vertical;width:100%}#sg-proposal textarea:focus-visible{outline:2px solid #63cdf3;outline-offset:3px}#sg-proposal #sg-support-form button{justify-self:start}

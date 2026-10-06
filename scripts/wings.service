@@ -1,0 +1,17 @@
+[Unit]
+Description=SkyGrid Pelican Wings
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=/etc/pelican
+LimitNOFILE=4096
+PIDFile=/var/run/wings/daemon.pid
+ExecStart=/usr/local/bin/wings
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

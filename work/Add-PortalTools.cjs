@@ -1,0 +1,10 @@
+const fs=require('fs');
+const p='skygridlab-portal/dist/index.html';
+let s=fs.readFileSync(p,'utf8');
+const search='<label for="sg-service-search">Find a service</label><input id="sg-service-search" type="search" placeholder="Search mail, files, Starlink…" autocomplete="off"><p id="sg-search-status" class="sg-small" role="status"></p>';
+s=s.replace('<p>Connection requirements appear beside each service.</p>','<p>Connection requirements appear beside each service.</p>'+search);
+const form='<div class="sg-panel" style="margin-top:20px"><h2>Prepare a support request</h2><p>Choose the affected service and describe the issue. Your email app opens for you to review and send.</p><form id="sg-support-form"><label for="sg-support-service">Service</label><select id="sg-support-service"><option>Account or sign-in</option><option>Mail</option><option>Shared drive or Files</option><option>Git</option><option>Starlink or network</option><option>Desktop or Rainmeter</option><option>Other</option></select><label for="sg-support-issue">What happened?</label><textarea id="sg-support-issue" rows="5" maxlength="1500" required placeholder="Describe the problem and any error message. Do not include passwords."></textarea><button type="submit">Prepare email</button><p id="sg-support-status" class="sg-small" role="status"></p></form></div>';
+s=s.replace('</section><section data-page="help"',form+'</section><section data-page="help"');
+s=s.replace('</body>','<script src="/portal-tools.js"></script></body>');
+fs.writeFileSync(p,s);
+fs.appendFileSync('skygridlab-portal/dist/skygrid-theme.css','\n#sg-proposal #sg-support-form{display:grid;gap:12px;max-width:760px}#sg-proposal textarea{font:inherit;color:#e7f2fc;background:#030c16;border:1px solid #28536b;border-radius:8px;padding:12px;resize:vertical;width:100%}#sg-proposal textarea:focus-visible{outline:2px solid #63cdf3;outline-offset:3px}#sg-proposal #sg-support-form button{justify-self:start}\n');

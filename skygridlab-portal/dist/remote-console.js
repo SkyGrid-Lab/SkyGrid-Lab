@@ -1,6 +1,6 @@
 (()=>{
  const connections=[];
- for(const target of ['veeam','vcenter']){
+ for(const target of ['veeam']){
  const open=document.querySelector('#sg-'+target+'-open'),close=document.querySelector('#sg-'+target+'-close'),frame=document.querySelector('#sg-'+target+'-frame'),message=document.querySelector('#sg-'+target+'-message');
  let generation=0,timer;
  function disconnect(){generation++;clearTimeout(timer);frame.src='about:blank';frame.hidden=true;close.hidden=true;open.disabled=false;message.textContent='Console disconnected.';}

@@ -20,9 +20,9 @@ def authorized(token):
         return response.status==400
     finally: conn.close()
 
-def ticket(actor,target='veeam'):
+def ticket(actor,target='veeam',expires=None):
     label={'veeam':'Veeam - SKYGRID-VBR01','vcenter':'vCenter management desktop'}[target]
-    data=json.dumps({'username':actor,'expires':int((time.time()+30)*1000),'connections':{label:{'protocol':'rdp','parameters':{'hostname':'192.168.1.156','port':'3389','security':'nla','cert-tofu':'true','resize-method':'display-update','enable-drive':'false','disable-copy':'true','disable-paste':'true'}}}},separators=(',',':')).encode()
+    data=json.dumps({'username':actor,'expires':int((expires if expires is not None else time.time()+1800)*1000),'connections':{label:{'protocol':'rdp','parameters':{'hostname':'192.168.1.156','port':'3389','security':'nla','cert-tofu':'true','resize-method':'display-update','enable-drive':'false','disable-copy':'true','disable-paste':'true'}}}},separators=(',',':')).encode()
     signed=hmac.new(KEY,data,hashlib.sha256).digest()+data
     padder=padding.PKCS7(128).padder(); padded=padder.update(signed)+padder.finalize()
     encryptor=Cipher(algorithms.AES(KEY),modes.CBC(bytes(16))).encryptor()
@@ -48,11 +48,12 @@ class Handler(BaseHTTPRequestHandler):
             if target not in ('veeam','vcenter'):return self.reply(400,{'error':'Unknown management service.'})
             if not authorized(token):return self.reply(403,{'error':'A current Domain Admin sign-in is required.'})
             remote=secrets.token_urlsafe(32)
+            expires=time.time()+1800
             with lock:
                 for old in list(sessions):
                     if sessions[old][1]<time.time():sessions.pop(old,None)
-                sessions[remote]=(token,time.time()+1800)
-            self.reply(200,{'url':'https://starlink.skygridlab.com/remote/?data='+quote(ticket(remote,target),safe='')},'SkyGridRemote='+remote+'; Path=/remote/; Max-Age=1800; HttpOnly; Secure; SameSite=None')
+                sessions[remote]=(token,expires)
+            self.reply(200,{'url':'https://starlink.skygridlab.com/remote/?data='+quote(ticket(remote,target,expires),safe='')},'SkyGridRemote='+remote+'; Path=/remote/; Max-Age=1800; HttpOnly; Secure; SameSite=None')
         except Exception:self.reply(503,{'error':'Remote authorization is unavailable.'})
     def do_GET(self):
         if self.client_address[0]!='10.90.0.1' or urlsplit(self.path).path!='/check':return self.reply(403)

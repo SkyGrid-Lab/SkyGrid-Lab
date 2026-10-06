@@ -1,4 +1,6 @@
-# Service and script map
+# Historical service and script map
+
+This map describes the earlier v15 archive. For current state and access, use [services](services.md) and [operations](operations.md).
 
 ## Provisioning and directory
 
@@ -34,7 +36,7 @@ Starlink: `SkyGrid-StarlinkAccess.ps1`, `work/Install-SkyGridStarlink.ps1`, `wor
 
 Browser access needs no device VPN. `configure-edge-private-access.py`, `configure-app-private-access.py` and `client-private-access/` provide the optional native WireGuard route. Review interface names and addresses before reuse.
 
-Remote HTTP and WebSocket handshakes check the portal session and live AD membership. An established WebSocket is not continuously reauthorized server-side. Logout unloads the portal frame. The desktop is shared, not isolated per viewer. MFA is not configured.
+Remote HTTP and WebSocket handshakes check the portal session and live AD membership. An established WebSocket is not continuously reauthorized server-side. Logout unloads the portal frame. The desktop is shared, not isolated per viewer. The retained Guacamole desktop path is separate from current Authelia MFA-protected direct VCSA access.
 
 ## Veeam
 

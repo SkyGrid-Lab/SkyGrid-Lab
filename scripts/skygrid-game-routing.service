@@ -1,0 +1,13 @@
+[Unit]
+Description=SkyGrid scoped Minecraft gateway forwarding
+After=network-online.target docker.service wg-quick@wg0.service
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/skygrid-game-routing.py app
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
