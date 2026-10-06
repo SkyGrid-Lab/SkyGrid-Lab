@@ -47,3 +47,6 @@ Miner 1: https://twitch.skygridlab.com. Miner 2: https://twitch2.skygridlab.com.
 
 skygrid-apt-maintenance.timer runs daily at 03:30 America/New_York plus up to 10 minutes jitter, with catch-up after downtime. It runs apt-get update and apt-get upgrade -y noninteractively, preserves existing configuration files, waits for apt locks, and does not automatically reboot. Inspect systemctl list-timers skygrid-apt-maintenance.timer and journalctl -u skygrid-apt-maintenance.service. Docker miner updates are separate.
 
+
+Single protected update control: https://twitch.skygridlab.com/maintenance/ . Requires Domain Admin MFA and explicit confirmation; fixed both-account operation, duplicate guard, persistent-data archive and health checks. No automatic volume removal. Initial production update has not been triggered during deployment validation.
+
