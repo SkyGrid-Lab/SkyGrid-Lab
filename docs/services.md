@@ -25,3 +25,6 @@ All public administration requires the protection configured for that service. I
 - GAME01 was added to the Services backup job; its first restore point and metrics inclusion have not been verified.
 - Colibri user MFA browser chat, Twitch interaction and VCSA VM web console were not separately validated.
 - External alert delivery is not configured. V28CM02 branding result remains awaiting user confirmation.
+
+Twitch installation and manual maintenance: [original creation guide](twitch/creation.md).
+
