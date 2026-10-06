@@ -29,3 +29,6 @@ Exchange mailboxes and the gateway's static recipient allowlist require separate
 ## Monitoring and desktop
 
 Govee keys remain server-side; history is real from collection start. Starlink public endpoints must remain read-only and control operations require live Domain Admin authorization and confirmation. Branding assets are deployed through the existing GPO/package path. VBR branding is confirmed; V28CM02 user-result is still unconfirmed.
+
+VMware internal HTTPS trust: SkyGrid - VMware Root Certificate Trust GPO distributes verified current VMCA public root CBC827AE4910F3593BFEBA86A31E06CA877024C8. Appliance hostname/chain checked before deployment. Clients require computer policy refresh and browser restart. This policy contains no private key; client application is separately verified.
+
