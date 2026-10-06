@@ -11,3 +11,4 @@
 This document records outcomes, not commands to replay. See operations for maintenance and services for remaining limits.
 
 - Portal v24: expanded searchable Services directory with public and administrator-only groups, current service descriptions, same-tab navigation and updated support categories.
+`n- Portal v25: separate Twitch miner links, first port8080 and second8081, each behind Domain Admin MFA.
