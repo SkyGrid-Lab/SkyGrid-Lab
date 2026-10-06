@@ -18,18 +18,28 @@
  document.addEventListener('sg:monitoring',event=>{
   const d=event.detail,o=d.operations,b=d.backups,backupFresh=!!b&&Date.now()-Date.parse(b.receivedUtc)<600000,protectedCount=backupFresh?(b.vms||[]).filter(v=>v.latestRestoreUtc&&Date.now()-Date.parse(v.latestRestoreUtc)<100800000).length:0;root.querySelector('#sg-ops-content').hidden=false;root.querySelector('#sg-ops-locked').hidden=true;
   root.querySelector('#sg-ops-time').textContent='Checked '+new Date(d.observedUtc).toLocaleString();
-  const alerts=d.alerts||[];const summary=root.querySelector('#sg-ops-summary');summary.replaceChildren();
-  for(const [label,value] of [['Active alerts',alerts.length],['Gateway queue',o?o.mail.queued:'No data'],['VM backup protection',backupFresh?protectedCount+'/'+(b.vms||[]).length:'No recent report'],['Environment sensors',o?.environment?.state==='connected'&&Date.now()-Date.parse(o.environment.observedUtc)<180000?o.environment.devices.filter(x=>x.online).length+'/'+o.environment.devices.length:'No recent readings']]){const card=el('div',undefined,'sg-panel');card.append(el('span',label,'sg-small'),el('div',String(value),'sg-num'));summary.append(card);}
+  const alerts=(d.alerts||[]).filter(a=>!(a.category==='backup'&&a.message==='Veeam backups use the same vSAN cluster. A separate backup copy is not configured.'));const summary=root.querySelector('#sg-ops-summary');summary.replaceChildren();
+  for(const [label,value] of [['Alerts needing attention',alerts.length],['Gateway queue',o?o.mail.queued:'No data'],['VM backup protection',backupFresh?protectedCount+'/'+(b.vms||[]).length:'No recent report'],['Environment sensors',o?.environment?.state==='connected'&&Date.now()-Date.parse(o.environment.observedUtc)<180000?o.environment.devices.filter(x=>x.online).length+'/'+o.environment.devices.length:'No recent readings']]){const card=el('div',undefined,'sg-panel');card.append(el('span',label,'sg-small'),el('div',String(value),'sg-num'));summary.append(card);}
   const area=root.querySelector('#sg-alerts');area.replaceChildren();if(!alerts.length)area.append(el('p','No active infrastructure alerts.'));
   for(const a of alerts)area.append(row(a.host+' Â· '+a.category,a.message,a.severity==='critical'?'sg-ops-critical':'sg-ops-warning'));
   const backupArea=root.querySelector('#sg-backup-list');backupArea.replaceChildren();
-  if(!b){backupArea.append(el('p','Waiting for a Veeam backup report.'));}
+  const age=time=>{const n=Date.now()-Date.parse(time);return Number.isFinite(n)&&n>=0?Math.round(n/60000):null;};
+  const when=time=>time&&Number.isFinite(Date.parse(time))?new Date(time).toLocaleString():'Unknown';
+  if(!b){backupArea.append(el('p','Backup status unknown: no Veeam report has arrived. This does not by itself prove that a backup failed.','sg-ops-warning'));}
   else{
-   backupArea.append(el('p',(backupFresh?'Live Veeam report':'Veeam report is stale')+' · '+new Date(b.observedUtc).toLocaleString(),'sg-small'));
-   for(const job of b.jobs||[])backupArea.append(row(job.name,job.state==='Working'?'Running':job.result,job.result==='Failed'?'sg-ops-critical':''));
-   for(const vm of b.vms||[])backupArea.append(row(vm.host,vm.latestRestoreUtc?new Date(vm.latestRestoreUtc).toLocaleString()+' · '+vm.restorePoints+' restore point(s)':'No restore point',!vm.latestRestoreUtc?'sg-ops-critical':''));
-   if(b.repository){backupArea.append(row('Repository free space',(b.repository.freeBytes/1073741824).toFixed(1)+' GiB'),el('p','Stored on the same vSAN cluster. Separate backup copy: '+(b.repository.offclusterCopyConfigured?'configured':'not configured')+'.','sg-small'));}
-   if(b.validation)backupArea.append(el('p','Latest recovery validation: '+b.validation.host+' · '+b.validation.result+' · '+b.validation.scope+' · '+new Date(b.validation.time).toLocaleString(),'sg-small'));
+   backupArea.append(el('p',backupFresh?'Reporting is current. Latest report: '+when(b.receivedUtc):'Reporting is stale. Latest report: '+when(b.receivedUtc)+'. Backup results below are last known, not current.','sg-small'));
+   const problems=(b.vms||[]).filter(v=>age(v.latestRestoreUtc)===null||age(v.latestRestoreUtc)>1680);
+   backupArea.append(row('Recent restore points',backupFresh?protectedCount+' of '+(b.vms||[]).length+' VMs within 28 hours':'Unknown until reporting resumes',backupFresh&&problems.length?'sg-ops-warning':''));
+   for(const job of b.jobs||[]){
+    const running=job.state==='Working',result=job.result||'Unknown';
+    const description=running?'Backup is running; final result pending':result==='Success'?'Latest job succeeded':result==='Failed'?'Latest job failed — review the Veeam job log':result==='Warning'?'Completed with warnings — review the Veeam job log':'No completed result available';
+    backupArea.append(row(job.name,description+(!running&&job.endedUtc?' · '+when(job.endedUtc):''),!running&&result==='Failed'?'sg-ops-critical':!running&&result==='Warning'?'sg-ops-warning':''));
+    if(job.enabled===false)backupArea.append(row(job.name+' schedule','Disabled — automatic nightly backups will not run','sg-ops-warning'));
+   }
+   for(const vm of b.vms||[]){const minutes=age(vm.latestRestoreUtc);backupArea.append(row(vm.host,minutes===null?'No verified restore point reported':when(vm.latestRestoreUtc)+' · '+Math.floor(minutes/60)+'h '+minutes%60+'m ago · '+vm.restorePoints+' restore points',backupFresh&&(minutes===null||minutes>1680)?'sg-ops-critical':''));}
+   if(b.repository){backupArea.append(row('Repository free space',(b.repository.freeBytes/1073741824).toFixed(1)+' GiB'));
+    backupArea.append(el('p',b.repository.offclusterCopyConfigured?'Separate backup copy reported configured.':'Storage limitation · Backups are on the same vSAN cluster. A separate copy is deferred; cluster loss could also lose these backups. This is not a failed backup job.','sg-small'));}
+   if(b.validation)backupArea.append(el('p','Recovery check: '+b.validation.host+' · '+b.validation.result+' · '+b.validation.scope+' · '+when(b.validation.time)+'. File recovery validation does not prove full VM, AD or Exchange recovery.','sg-small'));
   }
   if(!o){root.querySelector('#sg-mail-health').textContent='Waiting for the first operations report.';return;}
   const fresh=Date.now()-Date.parse(o.receivedUtc)<180000;root.querySelector('#sg-ops-time').textContent+=' Â· '+(fresh?'Live collector':'Collector data is stale');
