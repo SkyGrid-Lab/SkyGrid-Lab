@@ -50,3 +50,4 @@ skygrid-apt-maintenance.timer runs daily at 03:30 America/New_York plus up to 10
 
 Single protected update control: https://twitch.skygridlab.com/maintenance/ . Requires Domain Admin MFA and explicit confirmation; fixed both-account operation, duplicate guard, persistent-data archive and health checks. No automatic volume removal. Initial production update has not been triggered during deployment validation.
 
+Reverse-proxy origin fix: compose.override.yaml sets PUBLIC_BASE_URL separately to https://twitch.skygridlab.com and https://twitch2.skygridlab.com. Retain this override during updates; it permits correct-origin Socket.IO and rejects other origins.
