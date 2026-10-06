@@ -42,3 +42,8 @@ The VM received 192.168.1.35 through DHCP. Reserve that address in your DHCP ser
 
 Miner 1: https://twitch.skygridlab.com. Miner 2: https://twitch2.skygridlab.com. Both gateways require Domain Admin MFA; the original private ports remain 8080/8081. The protected update button is not deployed yet.
 
+
+## Automatic OS maintenance
+
+skygrid-apt-maintenance.timer runs daily at 03:30 America/New_York plus up to 10 minutes jitter, with catch-up after downtime. It runs apt-get update and apt-get upgrade -y noninteractively, preserves existing configuration files, waits for apt locks, and does not automatically reboot. Inspect systemctl list-timers skygrid-apt-maintenance.timer and journalctl -u skygrid-apt-maintenance.service. Docker miner updates are separate.
+
