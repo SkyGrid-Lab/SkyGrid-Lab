@@ -4,7 +4,7 @@ All public administration requires the protection configured for that service. I
 
 | Service | Entry point | Implemented state | Source |
 | --- | --- | --- | --- |
-| Portal | https://skygridlab.com | v23; public read-only telemetry and protected administration | `skygridlab-portal/dist/` |
+| Portal | https://skygridlab.com | v24; public read-only telemetry and protected administration | `skygridlab-portal/dist/` |
 | vCenter | https://vcsa01.skygridlab.com | Actual VCSA UI, canonical PNID, Domain Admin MFA; user confirmed login works | `scripts/Publish-SkyGridAccessGate.py` |
 | Authentication | https://auth.skygridlab.com | Authelia with AD LDAPS, Domain Admin policy and user TOTP; Remember me disabled | `scripts/Install-SkyGridAccessGate.py` |
 | Veeam | Portal Administration | Protected Guacamole Windows desktop; three nightly jobs/14 restore points | `scripts/SkyGrid-VeeamCollector.ps1` |

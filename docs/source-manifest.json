@@ -1960,67 +1960,67 @@
     {
       "path": "skygridlab-portal/dist/directory-accounts.js",
       "source": "skygridlab-portal/dist/directory-accounts.js",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "e5ab5351d802abe20553d4ce3b138d6d0b296528036cad16600c181a0b73515e"
     },
     {
       "path": "skygridlab-portal/dist/environment.js",
       "source": "skygridlab-portal/dist/environment.js",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "cafe75f14e5dd0c20f643a9547d2b86fcf9def317694af2320c6f05f2d0f972d"
     },
     {
       "path": "skygridlab-portal/dist/favicon.svg",
       "source": "skygridlab-portal/dist/favicon.svg",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "10e52d6059f6f4d6d0d41bcdca70f66edd1aab9261d17e0c96385cfb924cda6a"
     },
     {
       "path": "skygridlab-portal/dist/games.js",
       "source": "skygridlab-portal/dist/games.js",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "e18d279e795d61a362dd95d9eddb91dd1dad078bf23e01fbdff758600a47898e"
     },
     {
       "path": "skygridlab-portal/dist/index.html",
       "source": "skygridlab-portal/dist/index.html",
-      "category": "portal-v23-source",
-      "sha256": "f7fdae90a080c1af0be9cf06ddd0608fb9a21c0fe9a7b30d081cf5ebc45f2c23"
+      "category": "portal-v24-source",
+      "sha256": "5fe4b0ac183961c8898db74bd7d2762cbca4085060724515f9b23114a2df1196"
     },
     {
       "path": "skygridlab-portal/dist/map-share-drive.ps1",
       "source": "skygridlab-portal/dist/map-share-drive.ps1",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "83e575a6ea1b0c8e2f12091e97283a77bec150a3a06def1e86da9360e4c0d9bd"
     },
     {
       "path": "skygridlab-portal/dist/operations.js",
       "source": "skygridlab-portal/dist/operations.js",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "9523e610200c933c06335c519c9c2412b780657f8235252f79fd80bd8dec170c"
     },
     {
       "path": "skygridlab-portal/dist/portal-tools.js",
       "source": "skygridlab-portal/dist/portal-tools.js",
-      "category": "portal-v23-source",
-      "sha256": "384c58f9bb2a5328ee20cc0a77f6728e70efe8e622166f10c746b1ab556d02c8"
+      "category": "portal-v24-source",
+      "sha256": "de4fb35f7f1ec5529722993c52333e29b07c76aabad2bc69f865d5dfb234ac3e"
     },
     {
       "path": "skygridlab-portal/dist/remote-console.js",
       "source": "skygridlab-portal/dist/remote-console.js",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "f2d7ef8c0ff49bbe19b4bf757ac959b8bfedf91c712dcc276b0b3bef4326010e"
     },
     {
       "path": "skygridlab-portal/dist/site-login.js",
       "source": "skygridlab-portal/dist/site-login.js",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "7a0263e6b3b950eec1fb585b6e0a75e5c15f645128a00631fac92c8d9ebe1ce8"
     },
     {
       "path": "skygridlab-portal/dist/skygrid-theme.css",
       "source": "skygridlab-portal/dist/skygrid-theme.css",
-      "category": "portal-v23-source",
+      "category": "portal-v24-source",
       "sha256": "1c219fd0adf9197d44e3b43de00864383a09f3acb995bef8ad3b6b3be02a2a7d"
     },
     {

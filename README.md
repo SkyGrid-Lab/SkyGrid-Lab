@@ -1,6 +1,6 @@
 # SkyGrid Lab
 
-Source and operating guides for the SkyGrid domain and services. Updated **6 October 2026**, including portal **v23**. This is an archive of the actual build, not a program that should be run from beginning to end.
+Source and operating guides for the SkyGrid domain and services. Updated **6 October 2026**, including portal **v24**. This is an archive of the actual build, not a program that should be run from beginning to end.
 
 ## Start here
 
@@ -18,7 +18,7 @@ Source and operating guides for the SkyGrid domain and services. Updated **6 Oct
 
 - `scripts/`: provisioning, service deployment and maintenance sources. Some are one-time installers; inspect them before use.
 - `work/`: diagnostic helpers, templates and historical repairs. These are **not an ordered deployment sequence**.
-- `skygridlab-portal/dist/`: portal v23 source snapshot. Production publication is managed by its existing Sites source repository.
+- `skygridlab-portal/dist/`: portal v24 source snapshot. Production publication is managed by its existing Sites source repository.
 - `docs/`: navigation, service status, operations and SHA256 source manifest.
 - `config/`: historical configuration references, not live runtime configuration.
 - `outputs/desktop-package/`: desktop/GPO entrypoints; artwork and Rainmeter binaries are not bundled.

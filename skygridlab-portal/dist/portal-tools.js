@@ -4,7 +4,7 @@
   search.addEventListener('input', () => {
     const query = search.value.trim().toLowerCase();
     let count = 0;
-    cards.forEach(card => { card.hidden = !card.textContent.toLowerCase().includes(query); if (!card.hidden) count++; });
+    cards.forEach(card => { card.hidden = !card.textContent.toLowerCase().includes(query); if (!card.hidden && (!card.closest("[data-admin-only]") || document.querySelector("#sg-proposal").dataset.admin === "true")) count++; });
     document.getElementById('sg-search-status').textContent = count ? `${count} services found` : 'No matching services. Try mail, files, or Starlink.';
   });
   document.getElementById('sg-support-form').addEventListener('submit', event => {

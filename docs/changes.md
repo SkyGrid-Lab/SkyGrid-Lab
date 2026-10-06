@@ -9,3 +9,5 @@
 - Existing monitoring, Govee, mail, AD account tooling, Files/Git, Veeam reporting and file recovery validation retained.
 
 This document records outcomes, not commands to replay. See operations for maintenance and services for remaining limits.
+
+- Portal v24: expanded searchable Services directory with public and administrator-only groups, current service descriptions, same-tab navigation and updated support categories.
