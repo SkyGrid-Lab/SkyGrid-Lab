@@ -32,3 +32,10 @@ Govee keys remain server-side; history is real from collection start. Starlink p
 
 VMware internal HTTPS trust: SkyGrid - VMware Root Certificate Trust GPO distributes verified current VMCA public root CBC827AE4910F3593BFEBA86A31E06CA877024C8. Appliance hostname/chain checked before deployment. Clients require computer policy refresh and browser restart. This policy contains no private key; client application is separately verified.
 
+
+## Backup schedules and alerts — October 7
+Nightly jobs now actually run on schedule: DC01/DC02 01:00, Exchange01:30, UTIL/APP/GAME02:00, TWITCH01/VCSA01 02:30 Eastern;14 restore points. Initial schedules had RunManually=true; Repair-SkyGridBackupSchedules.ps1 corrects this and verifies NextRun. The catch-up jobs started October7; do not duplicate running jobs.
+Backup age within36h is normal for daily backups;36–48h overdue warning, over48h critical. Missing first restore points are labeled separately. Job failures and stale reporting remain alerts; same-vSAN/offcluster-copy limitation is separate. Collector reports nine VM identities with authenticated/source-restricted ingestion.
+VBR recovery uses Veeam native encrypted configuration backup at03:00daily,14copies, SkyGrid vSAN Repository; first encrypted backup succeeded October7. Recovery key is DPAPI stored on provisioning computer in skygridlab-veeam-config-encryption.clixml; never commit or print it. This is configuration recovery, not a backup of VBR Windows OS or repository files. Follow Veeam guidance to reinstall VBR and restore configuration; no VM self-backup snapshot configured.
+Oracle EDGE is ARM64, outside vCenter. Standard Veeam Linux agent requires x86_64; no unsupported agent installed. Its separate backup method is not configured by this change. ESXi physical host configuration backups are not Veeam VM backups. Older legacy VMs are outside the current SkyGrid scope pending user answer.
+Player Heatmap2.0.0 panel500 compatibility repair adds getSettingsFormData matching current interface, with original source retained on GAME. Future plugin updates may overwrite it. Public panel login HTTP200 verified; game containers not restarted.

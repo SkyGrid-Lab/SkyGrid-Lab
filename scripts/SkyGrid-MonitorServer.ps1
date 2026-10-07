@@ -30,7 +30,7 @@ while($listener.IsListening){
   if($path -eq '/backups' -and $context.Request.HttpMethod -eq 'POST'){
    if($context.Request.RemoteEndPoint.Address.ToString() -ne '192.168.1.156' -or -not $config.backupToken -or $context.Request.Headers['X-SkyGrid-Backup'] -cne $config.backupToken){Send-Json $context 401 @{error='Unauthorized'};continue}
    $report=Read-Json $context
-   if($report.source -ne 'SKYGRID-VBR01' -or @($report.vms).Count -ne 6){Send-Json $context 400 @{error='Invalid backup report'};continue}
+   if($report.source -ne 'SKYGRID-VBR01' -or @($report.vms).Count -lt 6 -or @($report.vms).Count -gt 20){Send-Json $context 400 @{error='Invalid backup report'};continue}
    $report | Add-Member -NotePropertyName receivedUtc -NotePropertyValue ([DateTime]::UtcNow.ToString('o')) -Force
    $report | ConvertTo-Json -Depth 10 | Set-Content "$root\backups.json"
    $backups=$report
@@ -115,7 +115,7 @@ while($listener.IsListening){
    }
    if(-not $backups -or [DateTime]::Parse($backups.receivedUtc).ToUniversalTime() -lt [DateTime]::UtcNow.AddMinutes(-10)){$alerts+=@{host='SKYGRID-VBR01';severity='warning';category='backup';message='No recent Veeam backup report'}}
    else{
-    foreach($vm in $backups.vms){if(-not $vm.latestRestoreUtc -or [DateTime]::Parse($vm.latestRestoreUtc).ToUniversalTime() -lt [DateTime]::UtcNow.AddHours(-28)){$alerts+=@{host=$vm.host;severity='critical';category='backup';message='No restore point within 28 hours'}}}
+    foreach($vm in $backups.vms){if(-not $vm.latestRestoreUtc){$alerts+=@{host=$vm.host;severity='warning';category='backup';message='First backup has not completed yet'};continue};$age=([DateTime]::UtcNow-[DateTime]::Parse($vm.latestRestoreUtc).ToUniversalTime()).TotalHours;if($age -gt 36){$alerts+=@{host=$vm.host;severity=if($age -gt 48){'critical'}else{'warning'};category='backup';message=('Nightly backup overdue: latest restore point is {0:N0} hours old (daily window: 36 hours)' -f $age)}}}
     foreach($job in $backups.jobs){if($job.state -eq 'Stopped' -and $job.result -in @('Failed','Warning')){$alerts+=@{host='SKYGRID-VBR01';severity='warning';category='backup';message="$($job.name): $($job.result)"}}}
     if($backups.repository.sizeBytes -gt 0 -and $backups.repository.freeBytes/$backups.repository.sizeBytes -lt 0.15){$alerts+=@{host='SKYGRID-VBR01';severity='warning';category='backup';message='Backup repository has less than 15% free space'}}
    }

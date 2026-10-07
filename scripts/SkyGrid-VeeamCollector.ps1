@@ -10,7 +10,7 @@ try {
   $job=$_; $latest=$sessions | Where-Object JobId -eq $job.Id | Select-Object -First 1
   @{name=$job.Name;enabled=[bool]$job.IsScheduleEnabled;state=if($latest){[string]$latest.State}else{'No session'};result=if($latest){[string]$latest.Result}else{'None'};startedUtc=if($latest){$latest.CreationTime.ToUniversalTime().ToString('o')}else{$null};endedUtc=if($latest -and $latest.State -eq 'Stopped'){$latest.EndTime.ToUniversalTime().ToString('o')}else{$null}}
  })
- $vms=@('SKYGRID-DC01','SKYGRID-DC02','SKYGRID-EX01','SKYGRID-EX02','SKYGRID-UTIL01','SKYGRID-APP01' | ForEach-Object {
+ $vms=@('SKYGRID-DC01','SKYGRID-DC02','SKYGRID-EX01','SKYGRID-EX02','SKYGRID-UTIL01','SKYGRID-APP01','SKYGRID-GAME01','TWITCH01','VCSA01' | ForEach-Object {
   $name=$_; $vmPoints=@($points | Where-Object Name -eq $name | Sort-Object CreationTime -Descending)
   $latest=$vmPoints | Select-Object -First 1
   @{host=$name;restorePoints=$vmPoints.Count;latestRestoreUtc=if($latest){$latest.CreationTime.ToUniversalTime().ToString('o')}else{$null}}
