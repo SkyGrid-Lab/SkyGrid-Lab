@@ -1,11 +1,17 @@
-param([string]$Destination='\\192.168.1.108\F$\SkyGrid-Migration-2026-10-08')
+param([string]$Destination='\\192.168.1.108\F$\SkyGrid-Migration-2026-10-08',[string]$SourceRoot='\\192.168.1.156\R$\Backups')
 $ErrorActionPreference='Stop'
-$source='\\192.168.1.156\R$\Backups'
+$source=$SourceRoot.TrimEnd('\')
 $report=Join-Path $Destination 'inventory'
 New-Item -ItemType Directory -Path $report -Force | Out-Null
 $status=Join-Path $report 'copy-status.json'
 function Write-Status($state,$extra){@{state=$state;updatedUtc=[DateTime]::UtcNow.ToString('o');details=$extra}|ConvertTo-Json -Depth 5|Set-Content -LiteralPath $status}
 try {
+ $lock=[IO.File]::Open((Join-Path $report 'copy.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+ if($source -eq 'R:\Backups'){
+  Import-Module Veeam.Backup.PowerShell -DisableNameChecking
+  Connect-VBRServer -Server localhost
+  try {if(@(Get-VBRJob | Where-Object IsRunning).Count){throw 'A backup job is running; postpone the preparation copy.'}}finally{Disconnect-VBRServer}
+ }
  $before=@(Get-ChildItem -LiteralPath $source -Recurse -File)
  $total=($before|Measure-Object Length -Sum).Sum
  Write-Status 'copying' @{files=$before.Count;bytes=$total}
@@ -29,4 +35,4 @@ try {
   $done++;Write-Status 'verifying' @{verifiedFiles=$done;files=$before.Count;bytes=$total;lastVerified=$relative}
  }
  Write-Status 'verified-preparation-copy' @{verifiedFiles=$done;bytes=$total;note='Final cutover backup and recovery-password preservation remain required.'}
-}catch{Write-Status 'failed' @{error=$_.Exception.Message};throw}
+}catch{Write-Status 'failed' @{error=$_.Exception.Message};throw}finally{if($lock){$lock.Dispose()}}
