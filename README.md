@@ -1,10 +1,10 @@
 # SkyGrid Lab
 
-Source and operating guides for the SkyGrid domain and services. Updated **6 October 2026**, including portal **v24**. This is an archive of the actual build, not a program that should be run from beginning to end.
+Source and operating guides for the SkyGrid domain and services. Updated **18 October 2026**, including the Dell Precision 5820 migration, portal **v38**, monitoring repairs, and service consolidation. This is an archive of the actual build, not a program that should be run from beginning to end.
 
 ## Start here
 
-| I want to… | Read |
+| I want toâ€¦ | Read |
 | --- | --- |
 | Find a service and its current status | [Service directory](docs/services.md) |
 | Maintain or troubleshoot a service | [Operations guide](docs/operations.md) |
@@ -18,7 +18,7 @@ Source and operating guides for the SkyGrid domain and services. Updated **6 Oct
 
 - `scripts/`: provisioning, service deployment and maintenance sources. Some are one-time installers; inspect them before use.
 - `work/`: diagnostic helpers, templates and historical repairs. These are **not an ordered deployment sequence**.
-- `skygridlab-portal/dist/`: portal v24 source snapshot. Production publication is managed by its existing Sites source repository.
+- `skygridlab-portal/dist/`: historical portal source snapshot. Production publication is managed by the existing Sites source repository; see the change log for the current deployed version.
 - `docs/`: navigation, service status, operations and SHA256 source manifest.
 - `config/`: historical configuration references, not live runtime configuration.
 - `outputs/desktop-package/`: desktop/GPO entrypoints; artwork and Rainmeter binaries are not bundled.
