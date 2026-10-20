@@ -2,6 +2,7 @@
 
 ## 20 October 2026
 
+- Added a reusable UTIL01 installer that starts Desktop Commander Remote automatically at administrator logon, retries transient failures, avoids duplicate processes, and records a local startup log.
 - Repaired the live graceful-shutdown worker deployment so Windows PowerShell loads the DPAPI assembly before decrypting the machine-scoped ESXi credential. The failed request remained fail-closed and did not power off any VM.
 - Restored the UTIL01 SMTP port-forward listener after an IP Helper service restart, verified the live EX01 route, and hardened the bridge recovery script so it removes the retired EX02 fallback and exposes only `10.90.0.2:2526` to the WireGuard edge peer.
 - Routed the portal shutdown control through the existing authenticated monitoring gateway allowlist and added readable handling for non-JSON gateway errors.
