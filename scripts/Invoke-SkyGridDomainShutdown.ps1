@@ -52,6 +52,31 @@ function Wait-ForPoweredOff {
     throw "Graceful shutdown timed out for: $($remaining.Name -join ', '). No guest was force-powered off."
 }
 
+function Import-MachineCredential {
+    param([Parameter(Mandatory)][string]$Path)
+
+    Add-Type -AssemblyName System.Security
+    $record = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+    if (-not $record.userName -or -not $record.protectedPassword) {
+        throw "Invalid machine credential record: $Path"
+    }
+    $cipher = [Convert]::FromBase64String([string]$record.protectedPassword)
+    $plainBytes = [Security.Cryptography.ProtectedData]::Unprotect(
+        $cipher,
+        $null,
+        [Security.Cryptography.DataProtectionScope]::LocalMachine
+    )
+    try {
+        $plain = [Text.Encoding]::UTF8.GetString($plainBytes)
+        $secure = ConvertTo-SecureString $plain -AsPlainText -Force
+        return [pscredential]::new([string]$record.userName, $secure)
+    }
+    finally {
+        if ($plainBytes) { [Array]::Clear($plainBytes, 0, $plainBytes.Length) }
+        $plain = $null
+    }
+}
+
 try {
     if (-not (Test-Path -LiteralPath $configPath)) { throw "Missing configuration: $configPath" }
     $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
@@ -61,7 +86,7 @@ try {
     Set-ShutdownState -State 'validating' -Message 'Validating ESXI01 and the powered-on VM inventory.'
     Import-Module VMware.PowerCLI -ErrorAction Stop
     Set-PowerCLIConfiguration -Scope Session -InvalidCertificateAction Ignore -ParticipateInCEIP:$false -Confirm:$false | Out-Null
-    $credential = Import-Clixml -LiteralPath $config.credentialFile
+    $credential = Import-MachineCredential -Path $config.credentialFile
     $server = Connect-VIServer -Server $config.esxiServer -Credential $credential -ErrorAction Stop
 
     try {

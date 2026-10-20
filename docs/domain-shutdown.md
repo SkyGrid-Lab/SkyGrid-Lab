@@ -15,4 +15,4 @@ The monitoring API accepts the request only from the established EDGE proxy addr
 
 The action deliberately does **not** power off ESXI01. Starting the environment remains a manual recovery operation because the management service is unavailable while the host is down.
 
-Before deployment, reconcile `config/domain-shutdown.config.example.json` with the exact current ESXi inventory. The live configuration belongs at `C:\ProgramData\SkyGrid\Monitoring\domain-shutdown.config.json`; do not commit the DPAPI credential it references.
+Before deployment, reconcile `config/domain-shutdown.config.example.json` with the exact current ESXi inventory. The live configuration belongs at `C:\ProgramData\SkyGrid\Monitoring\domain-shutdown.config.json`; do not commit the machine-scoped DPAPI credential it references. Restrict that credential file to `SYSTEM` and local Administrators because the monitoring task runs as `SYSTEM`.

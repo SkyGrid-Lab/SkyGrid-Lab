@@ -1,6 +1,6 @@
 {
   "esxiServer": "192.168.1.137",
-  "credentialFile": "C:\\ProgramData\\SkyGrid\\Credentials\\ESXI01.clixml",
+  "credentialFile": "C:\\ProgramData\\SkyGrid\\Credentials\\ESXI01.system.json",
   "utilVmName": "SKYGRID-UTIL01",
   "groupTimeoutSeconds": 900,
   "shutdownGroups": [
