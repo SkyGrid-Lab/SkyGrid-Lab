@@ -44,6 +44,7 @@ This guide contains current, safe operating rules. Files under `scripts/`, `work
 ## Virtualization and backups
 
 - ESXI01 at `.137` is the verified management endpoint. VCSA01 was unavailable during the last audit; do not run old PNID/certificate migration scripts as a repair shortcut.
+- The protected portal shutdown control uses the fail-closed sequence in [domain-shutdown.md](domain-shutdown.md). It stops guests gracefully and leaves ESXI01 powered on in maintenance mode.
 - A snapshot is a rollback point, not an independent backup.
 - Do not claim VM backup coverage from old Veeam schedules or migration manifests. Require a recent successful job, an independent copy, and a documented restore test.
 - Preserve the EX02 recovery databases and audit evidence until the supported Exchange cleanup is complete.

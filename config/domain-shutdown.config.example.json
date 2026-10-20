@@ -1,0 +1,12 @@
+{
+  "esxiServer": "192.168.1.137",
+  "credentialFile": "C:\\ProgramData\\SkyGrid\\Credentials\\ESXI01.clixml",
+  "utilVmName": "SKYGRID-UTIL01",
+  "groupTimeoutSeconds": 900,
+  "shutdownGroups": [
+    ["ChatGPT01", "SKYGRID-GAME01", "TWITCH01", "SKYGRID-APP01"],
+    ["SKYGRID-EX01"],
+    ["SKYGRID-DC02"],
+    ["SKYGRID-DC01"]
+  ]
+}
