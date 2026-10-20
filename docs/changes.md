@@ -2,6 +2,7 @@
 
 ## 20 October 2026
 
+- Routed the portal shutdown control through the existing authenticated monitoring gateway allowlist and added readable handling for non-JSON gateway errors.
 - Added a protected, audited graceful-domain-shutdown workflow for the portal. It requires Domain Admin authentication and typed confirmation, refuses unknown powered-on VMs, never force-powers off a guest, and queues ESXI01 maintenance mode before UTIL01 shuts down last.
 - Audited and simplified the repository. Current service, architecture, and operations documents now distinguish live verified services from retired or historical components.
 - Removed active-service claims for retired Colibri and EX02, corrected the portal generation reference, marked old VCSA/Veeam/multi-host material as historical, and documented ESXI01 `.137` as the verified management endpoint.

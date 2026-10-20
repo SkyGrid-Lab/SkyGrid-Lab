@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $root='C:\ProgramData\SkyGrid\Monitoring'
 $config=Get-Content "$root\server.json" -Raw | ConvertFrom-Json
 Add-Type @'
@@ -15,48 +15,29 @@ $sessions=@{}
 $attempts=@{}
 . "$root\SkyGrid-DirectoryAccounts.ps1"
 . "$root\SkyGrid-StarlinkAccess.ps1"
+. "$root\SkyGrid-DomainShutdownEndpoint.ps1"
 $operations=$null
-$backups=if(Test-Path "$root\backups.json"){Get-Content "$root\backups.json" -Raw | ConvertFrom-Json}else{$null}
 $listener=[Net.HttpListener]::new()
 $listener.Prefixes.Add('https://+:8091/')
 $listener.Start()
 function Send-Json($context,$code,$data){$context.Response.StatusCode=$code;$context.Response.ContentType='application/json';$context.Response.Headers['Cache-Control']='no-store';$bytes=[Text.Encoding]::UTF8.GetBytes(($data|ConvertTo-Json -Depth 12 -Compress));$context.Response.ContentLength64=$bytes.Length;$context.Response.OutputStream.Write($bytes,0,$bytes.Length);$context.Response.Close()}
-function Read-Json($context,[int]$maxBytes=65536){if($context.Request.ContentLength64 -gt $maxBytes){throw 'Request too large'};$reader=[IO.StreamReader]::new($context.Request.InputStream);try{$body=$reader.ReadToEnd();if($body.Length -gt $maxBytes){throw 'Request too large'};return $body|ConvertFrom-Json}finally{$reader.Dispose()}}
+function Read-Json($context){$maxBodyBytes=1048576;if($context.Request.ContentLength64 -gt $maxBodyBytes){throw 'Request too large'};$reader=[IO.StreamReader]::new($context.Request.InputStream);try{$body=$reader.ReadToEnd();if([Text.Encoding]::UTF8.GetByteCount($body) -gt $maxBodyBytes){throw 'Request too large'};return $body|ConvertFrom-Json}finally{$reader.Dispose()}}
 while($listener.IsListening){
  $context=$listener.GetContext()
  foreach($expired in @($sessions.Keys|Where-Object {$sessions[$_].expires -lt [DateTime]::UtcNow})){$sessions.Remove($expired)}
  try{
   $path=$context.Request.Url.AbsolutePath
-  if($path -eq '/backups' -and $context.Request.HttpMethod -eq 'POST'){
-   if($context.Request.RemoteEndPoint.Address.ToString() -ne '192.168.1.156' -or -not $config.backupToken -or $context.Request.Headers['X-SkyGrid-Backup'] -cne $config.backupToken){Send-Json $context 401 @{error='Unauthorized'};continue}
-   $report=Read-Json $context
-   if($report.source -ne 'SKYGRID-VBR01' -or @($report.vms).Count -lt 6 -or @($report.vms).Count -gt 20){Send-Json $context 400 @{error='Invalid backup report'};continue}
-   $report | Add-Member -NotePropertyName receivedUtc -NotePropertyValue ([DateTime]::UtcNow.ToString('o')) -Force
-   $report | ConvertTo-Json -Depth 10 | Set-Content "$root\backups.json"
-   $backups=$report
-   Send-Json $context 200 @{accepted=$true};continue
-  }
   if($path -eq '/starlink/diagnostics'){Invoke-SkyGridStarlink $context $null;continue}
   if($path -eq '/operations' -and $context.Request.HttpMethod -eq 'POST'){
    if($context.Request.RemoteEndPoint.Address.ToString() -ne '10.90.0.1' -or $context.Request.Headers['X-SkyGrid-Agent'] -cne $config.token){Send-Json $context 401 @{error='Unauthorized'};continue}
-   $operations=Read-Json $context 524288
+   $operations=Read-Json $context
    $operations|Add-Member -NotePropertyName receivedUtc -NotePropertyValue ([DateTime]::UtcNow.ToString('o')) -Force
-   foreach($server in @($operations.servers)+@($operations.applications.servers)){
-    if(-not $server -or $server.host -notin @('SKYGRID-APP01','SKYGRID-EDGE01','VCSA01','ESXI01','ESXI02','ESXI03')){continue}
-    $server | Add-Member -NotePropertyName receivedUtc -NotePropertyValue $server.observedUtc -Force
-    $snapshots[$server.host]=$server
-    $history[$server.host]=@(@($history[$server.host])+@(@{observedUtc=$server.observedUtc;cpuPercent=$server.cpuPercent;memoryPercent=$server.memoryPercent}) | Select-Object -Last 1440)
-   }
-
    Send-Json $context 200 @{accepted=$true};continue
   }
   if($path -eq '/ingest' -and $context.Request.HttpMethod -eq 'POST'){
-   $normalAgent=$context.Request.Headers['X-SkyGrid-Agent'] -ceq $config.token
-   $vbrAgent=$context.Request.RemoteEndPoint.Address.ToString() -eq '192.168.1.156' -and $config.backupToken -and $context.Request.Headers['X-SkyGrid-Backup'] -ceq $config.backupToken
-   if(-not $normalAgent -and -not $vbrAgent){Send-Json $context 401 @{error='Unauthorized'};continue}
+   if($context.Request.Headers['X-SkyGrid-Agent'] -cne $config.token){Send-Json $context 401 @{error='Unauthorized'};continue}
    $data=Read-Json $context
-   if($data.host -notin @('SKYGRID-DC01','SKYGRID-DC02','SKYGRID-EX01','SKYGRID-EX02','SKYGRID-UTIL01','SKYGRID-VBR01')){Send-Json $context 400 @{error='Unknown host'};continue}
-   if($vbrAgent -and $data.host -ne 'SKYGRID-VBR01'){Send-Json $context 403 @{error='Invalid host'};continue}
+   if($data.host -notin @('SKYGRID-DC01','SKYGRID-DC02','SKYGRID-EX01','SKYGRID-UTIL01')){Send-Json $context 400 @{error='Unknown host'};continue}
    $data | Add-Member -NotePropertyName receivedUtc -NotePropertyValue ([DateTime]::UtcNow.ToString('o')) -Force
    $snapshots[$data.host]=$data
    $history[$data.host]=@(@($history[$data.host])+@(@{observedUtc=$data.receivedUtc;cpuPercent=$data.cpuPercent;memoryPercent=$data.memoryPercent}) | Select-Object -Last 1440)
@@ -80,17 +61,33 @@ while($listener.IsListening){
    $sessions[$session]=@{expires=[DateTime]::UtcNow.AddMinutes(30);credential=$loginCredential;name=$name;sid=$actorSid};$loginCredential=$null
    Send-Json $context 200 @{token=$session;expiresUtc=$sessions[$session].expires.ToString('o')};continue
   }
-  if($path -eq '/admin' -or $path -eq '/logout' -or $path -eq '/accounts' -or $path -eq '/starlink/control'){
+  if($path -eq '/admin' -or $path -eq '/logout' -or $path -eq '/accounts' -or $path -eq '/starlink/control' -or $path -eq '/updates' -or $path -eq '/shutdown'){
    $auth=$context.Request.Headers['Authorization'];$session=if($auth -like 'Bearer *'){$auth.Substring(7)}else{''}
    if(-not $sessions.ContainsKey($session) -or $sessions[$session].expires -lt [DateTime]::UtcNow){Send-Json $context 401 @{error='Sign-in expired'};continue}
+   if($path -eq '/updates' -or ($path -eq '/admin' -and $context.Request.QueryString['update'])){
+    if($context.Request.RemoteEndPoint.Address.ToString() -ne '10.90.0.1'){Send-Json $context 403 @{error='Use the HTTPS portal'};continue}
+    $target=if($path -eq '/updates'){[string]$context.Request.QueryString['target']}else{[string]$context.Request.QueryString['update']}
+    if($target -notin @('pelican','twitch')){Send-Json $context 400 @{error='Unknown update target'};continue}
+    $statePath=Join-Path $root ('updates\'+$target+'.json')
+    if($context.Request.HttpMethod -eq 'GET'){
+     if(Test-Path $statePath){$state=Get-Content $statePath -Raw|ConvertFrom-Json}else{$state=@{target=$target;state='ready';message='Ready to check for updates.';active=$false}}
+     Send-Json $context 200 $state;continue
+    }
+    if($context.Request.HttpMethod -ne 'POST'){Send-Json $context 405 @{error='Method not allowed'};continue}
+    $data=Read-Json $context
+    if([string]$data.confirm -cne ('update-'+$target)){Send-Json $context 400 @{error='Invalid confirmation'};continue}
+    if(Test-Path $statePath){$current=Get-Content $statePath -Raw|ConvertFrom-Json;if($current.active){Send-Json $context 409 @{error='An update is already running'};continue}}
+    @{target=$target;state='starting';message=('Starting '+$target+' update…');active=$true;updatedUtc=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json -Compress|Set-Content $statePath -Encoding UTF8
+    Start-Process powershell.exe -WindowStyle Hidden -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',"$root\Invoke-SkyGridUpdate.ps1",'-Target',$target)
+    Send-Json $context 202 @{target=$target;state='starting';active=$true};continue
+   }
+   if($path -eq '/shutdown' -or ($path -eq '/starlink/control' -and $context.Request.QueryString['operation'] -eq 'domain-shutdown')){Invoke-SkyGridDomainShutdownRequest $context $sessions[$session] $root;continue}
    if($path -eq '/starlink/control'){Invoke-SkyGridStarlink $context $sessions[$session];continue}
    if($path -eq '/accounts'){if($context.Request.RemoteEndPoint.Address.ToString() -ne '10.90.0.1'){Send-Json $context 403 @{error='Use the HTTPS portal'};continue};Invoke-SkyGridDirectoryAccount $context $sessions[$session];continue}
    if($path -eq '/logout'){$sessions.Remove($session);Send-Json $context 200 @{signedOut=$true};continue}
-   $rows=@('SKYGRID-DC01','SKYGRID-DC02','SKYGRID-EX01','SKYGRID-EX02','SKYGRID-UTIL01','SKYGRID-VBR01','SKYGRID-APP01','SKYGRID-EDGE01','VCSA01','ESXI01','ESXI02','ESXI03'|ForEach-Object{if($snapshots.ContainsKey($_)){$snapshots[$_] | Add-Member -NotePropertyName history -NotePropertyValue @($history[$_]) -Force;$snapshots[$_]}else{@{host=$_;state='awaiting agent'}}})
+   $rows=@('SKYGRID-DC01','SKYGRID-DC02','SKYGRID-EX01','SKYGRID-UTIL01'|ForEach-Object{if($snapshots.ContainsKey($_)){$snapshots[$_] | Add-Member -NotePropertyName history -NotePropertyValue @($history[$_]) -Force;$snapshots[$_]}else{@{host=$_;state='awaiting agent'}}})
    $alerts=@()
    foreach($server in $rows){
-    if($server.powerState -and $server.powerState -ne 'poweredOn'){$alerts+=@{host=$server.host;severity='critical';category='power';message="VM is $($server.powerState)"}}
-    if($server.connectionState -and $server.connectionState -ne 'connected'){$alerts+=@{host=$server.host;severity='critical';category='hypervisor';message="Host is $($server.connectionState)"}}
     if(-not $server.receivedUtc -or [DateTime]::Parse($server.receivedUtc).ToUniversalTime() -lt [DateTime]::UtcNow.AddMinutes(-3)){$alerts+=@{host=$server.host;severity='critical';category='monitoring';message='No recent server report'};continue}
     foreach($disk in $server.disks){if($disk.sizeBytes -gt 0 -and ($disk.freeBytes/$disk.sizeBytes) -lt 0.15){$alerts+=@{host=$server.host;severity='warning';category='storage';message="$($disk.drive) has less than 15% free space"}}}
     foreach($svc in $server.services){if($svc.state -ne 'Running'){$alerts+=@{host=$server.host;severity='warning';category='service';message="$($svc.name) is $($svc.state)"}}}
@@ -113,21 +110,21 @@ while($listener.IsListening){
     if($operations.starlink.error){$alerts+=@{host='Starlink';severity='warning';category='network';message='Telemetry cannot be reached'}}
     else{if($operations.starlink.dropRate -gt 0.1){$alerts+=@{host='Starlink';severity='warning';category='network';message='Dish ping loss exceeds 10%'}};foreach($dishAlert in $operations.starlink.alerts){$alerts+=@{host='Starlink';severity='warning';category='dish';message=[string]$dishAlert}}}
    }
-   if(-not $backups -or [DateTime]::Parse($backups.receivedUtc).ToUniversalTime() -lt [DateTime]::UtcNow.AddMinutes(-10)){$alerts+=@{host='SKYGRID-VBR01';severity='warning';category='backup';message='No recent Veeam backup report'}}
-   else{
-    foreach($vm in $backups.vms){if(-not $vm.latestRestoreUtc){$alerts+=@{host=$vm.host;severity='warning';category='backup';message='First backup has not completed yet'};continue};$age=([DateTime]::UtcNow-[DateTime]::Parse($vm.latestRestoreUtc).ToUniversalTime()).TotalHours;if($age -gt 36){$alerts+=@{host=$vm.host;severity=if($age -gt 48){'critical'}else{'warning'};category='backup';message=('Nightly backup overdue: latest restore point is {0:N0} hours old (daily window: 36 hours)' -f $age)}}}
-    foreach($job in $backups.jobs){if($job.state -eq 'Stopped' -and $job.result -in @('Failed','Warning')){$alerts+=@{host='SKYGRID-VBR01';severity='warning';category='backup';message="$($job.name): $($job.result)"}}}
-    if($backups.repository.sizeBytes -gt 0 -and $backups.repository.freeBytes/$backups.repository.sizeBytes -lt 0.15){$alerts+=@{host='SKYGRID-VBR01';severity='warning';category='backup';message='Backup repository has less than 15% free space'}}
-   }
-   $alerts+=@{host='SkyGrid Lab';severity='warning';category='backup';message='Veeam backups use the same vSAN cluster. A separate backup copy is not configured.'}
-   Send-Json $context 200 @{observedUtc=[DateTime]::UtcNow.ToString('o');servers=$rows;operations=$operations;backups=$backups;alerts=$alerts};continue
+   Send-Json $context 200 @{observedUtc=[DateTime]::UtcNow.ToString('o');servers=$rows;operations=$operations;alerts=$alerts};continue
   }
   if($path -eq '/status'){
-   $groups=@{directory=@('SKYGRID-DC01','SKYGRID-DC02');mail=@('SKYGRID-EX01','SKYGRID-EX02');storage=@('SKYGRID-UTIL01')}
+   $groups=@{directory=@('SKYGRID-DC01','SKYGRID-DC02');mail=@('SKYGRID-EX01');storage=@('SKYGRID-UTIL01')}
    $result=@()
    foreach($key in $groups.Keys){$healthy=0;$reporting=0;foreach($hostName in $groups[$key]){if($snapshots.ContainsKey($hostName)){$s=$snapshots[$hostName];if([DateTime]::Parse($s.receivedUtc).ToUniversalTime() -gt [DateTime]::UtcNow.AddMinutes(-3)){$reporting++;$required=switch($key){directory{@('NTDS','DNS','Netlogon')};mail{@('MSExchangeADTopology','MSExchangeIS','MSExchangeTransport','W3SVC')};storage{@('LanmanServer')}};$present=@($s.services|Where-Object {$_.name -in $required -and $_.state -eq 'Running'});if($present.Count -eq $required.Count){$healthy++}}}}
     $state=if($healthy -eq $groups[$key].Count){'healthy'}elseif($healthy -gt 0){'degraded'}elseif($reporting -gt 0){'needs attention'}else{'no recent data'}
     $result+=@{service=$key;state=$state;reporting=$reporting;expected=$groups[$key].Count}
+   }
+   foreach($endpoint in @(@{service='git';url='https://git.skygridlab.com/'},@{service='games';url='https://games.skygridlab.com/'})){
+    $reporting=0;$state='unavailable';$response=$null
+    try{$request=[Net.HttpWebRequest]::Create($endpoint.url);$request.Method='HEAD';$request.Timeout=5000;$request.AllowAutoRedirect=$false;$response=$request.GetResponse();$code=[int]$response.StatusCode;if($code -lt 500){$reporting=1;$state='healthy'}}
+    catch [Net.WebException]{if($_.Exception.Response){$response=$_.Exception.Response;$code=[int]$response.StatusCode;if($code -lt 500){$reporting=1;$state='healthy'}}}
+    finally{if($response){$response.Close()}}
+    $result+=@{service=$endpoint.service;state=$state;reporting=$reporting;expected=1}
    }
    Send-Json $context 200 @{observedUtc=[DateTime]::UtcNow.ToString('o');services=$result};continue
   }
