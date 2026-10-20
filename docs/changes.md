@@ -1,4 +1,16 @@
-# Completed changes through 18 October 2026
+# Completed changes through 20 October 2026
+
+## 20 October 2026
+
+- Completed an additional Windows-domain and Linux-host hardening pass without interrupting authentication, mail, or public services.
+- Enforced NTLMv2-only authentication, mandatory SMB signing, WDigest credential protection, anonymous-enumeration restrictions, expanded security auditing, and larger Windows event logs on DC01, DC02, EX01, and UTIL01.
+- Enabled Defender cloud/PUA protection and disabled the Print Spooler on both domain controllers.
+- Verified APP01, GAME01, and TWITCH01 use key-only SSH with root login denied; tightened SSH session limits and applied kernel/network hardening compatible with the private WireGuard routes.
+- Installed and enabled Fail2ban on TWITCH01. UFW and unattended updates remain active.
+- Revalidated Active Directory replication with zero failures. Monitoring, the public portal, Git, Pelican, both Twitch miner endpoints, and Exchange remained healthy after the changes.
+- Stored per-host Windows pre-change snapshots under `C:\ProgramData\SkyGrid\Security\hardening-before-*.json`. Existing recovery databases and EX02 audit evidence remain preserved.
+- Removed the temporary LAN-only SSH-key bootstrap service and firewall rule immediately after TWITCH01 enrollment.
+- Deferred LDAP signing/channel-binding enforcement, legacy TLS removal, and the remaining EX02 server-object cleanup until compatibility or supported Exchange removal work can be scheduled.
 
 ## 18 October 2026
 

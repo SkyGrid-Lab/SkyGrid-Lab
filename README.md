@@ -1,6 +1,6 @@
 # SkyGrid Lab
 
-Source and operating guides for the SkyGrid domain and services. Updated **18 October 2026**, including the Dell Precision 5820 migration, portal **v38**, monitoring repairs, and service consolidation. This is an archive of the actual build, not a program that should be run from beginning to end.
+Source and operating guides for the SkyGrid domain and services. Updated **20 October 2026**, including the Dell Precision 5820 migration, portal **v38**, service consolidation, and the current domain/host security baseline. This is an archive of the actual build, not a program that should be run from beginning to end.
 
 ## Start here
 
@@ -12,6 +12,7 @@ Source and operating guides for the SkyGrid domain and services. Updated **18 Oc
 | Find a particular script | [Complete file index](docs/file-index.md) |
 | Prepare credentials and dependencies | [Prerequisites](docs/prerequisites.md) |
 | Review recent completed work and limitations | [Change log](docs/changes.md) |
+| Review the current security baseline | [Security hardening](docs/security-hardening.md) |
 | Understand older build scripts | [Historical script map](docs/script-map.md) |
 
 ## Repository layout
