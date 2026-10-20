@@ -2,6 +2,9 @@
 
 ## 20 October 2026
 
+- Audited and simplified the repository. Current service, architecture, and operations documents now distinguish live verified services from retired or historical components.
+- Removed active-service claims for retired Colibri and EX02, corrected the portal generation reference, marked old VCSA/Veeam/multi-host material as historical, and documented ESXI01 `.137` as the verified management endpoint.
+- Added an explicit current-state rule to the README so old provisioning and migration scripts are not mistaken for replayable runbooks.
 - Completed an additional Windows-domain and Linux-host hardening pass without interrupting authentication, mail, or public services.
 - Enforced NTLMv2-only authentication, mandatory SMB signing, WDigest credential protection, anonymous-enumeration restrictions, expanded security auditing, and larger Windows event logs on DC01, DC02, EX01, and UTIL01.
 - Enabled Defender cloud/PUA protection and disabled the Print Spooler on both domain controllers.

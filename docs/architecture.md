@@ -1,18 +1,33 @@
-# Architecture and access
+# Current architecture and access
 
-Public HTTPS reaches Oracle EDGE `129.213.59.247`. EDGE forwards only the selected service paths over private connectivity. Authelia on APP checks Domain Admin membership and MFA for VCSA, Twitch and AI. Native RDP and private service ports are not published directly.
+Last reconciled: **20 October 2026**.
 
-| System | Internal address | Role |
+Public HTTPS reaches Oracle EDGE at `129.213.59.247`. EDGE exposes selected services and forwards private traffic across the infrastructure tunnel. Public browser users do not need a client VPN. Administrative routes retain their own authentication requirements.
+
+## Active systems
+
+| System | Address | Current role |
 | --- | --- | --- |
-| DC01 / DC02 | 192.168.1.150 / .151 | AD and DNS |
-| EX01 / EX02 | .152 / .153 | Exchange |
-| UTIL01 | .154 | Windows bridges and service utilities |
-| APP01 | .155 | Portal integrations, authentication, Guacamole and Colibri |
-| VBR01 | .156 | Veeam server and initial repository |
-| GAME01 | .157 | Pelican / Minecraft |
-| VCSA01 | .135 | vCenter; canonical vcsa01.skygridlab.com |
-| ESXi01–03 | .132 / .133 / .134 | vSphere hosts |
+| SKYGRID-DC01 / DC02 | `192.168.1.150` / `.151` | Active Directory and DNS |
+| SKYGRID-EX01 | `192.168.1.152` | Sole active Exchange server |
+| SKYGRID-UTIL01 | `192.168.1.154` | File/storage services, monitoring API, administrative automation and service bridges |
+| SKYGRID-APP01 | `192.168.1.155` | Files/Git application services and authentication integrations |
+| SKYGRID-GAME01 | `192.168.1.157` | Pelican and Minecraft workloads |
+| TWITCH01 | `192.168.1.35` | Two Twitch miner instances |
+| ESXI01 | `192.168.1.137` | Current standalone hypervisor and direct management interface |
+| EDGE01 | public `129.213.59.247` | HTTPS gateway, mail edge and private tunnel endpoint |
 
-APP and EDGE private transport remains infrastructure connectivity; public browser users need no client VPN. An optional laptop WireGuard profile remains available. ZeroTier was disabled only on that laptop, not every device.
+## Unavailable, retired or unverified components
 
-Split DNS intentionally keeps the canonical appliance name private inside the lab. Public VCSA requests use the protected EDGE proxy. The existing VMCA trust changed during supported PNID migration; never reuse stale certificate pins. Preserve custom DNS/IP SANs on certificate renewal. Broad workstation VMCA trust deployment was not completed.
+- VCSA01 at `.135` and its public route did not answer during the 20 October live audit.
+- SKYGRID-EX02 at `.153` is retired from mail flow; recovery data is preserved and its remaining Exchange object must be removed only through supported Exchange procedures.
+- Colibri AI is retired from APP01 and its public DNS/service route is no longer part of the active service set.
+- VBR01 and historical multi-host vSphere references remain in older scripts, but current backup protection must not be inferred from those files.
+
+## Access model
+
+- Public service links terminate at EDGE and traverse only their configured private routes.
+- Internal DNS names may resolve to private addresses that are usable only on the management LAN or an approved private connection.
+- APP01, GAME01 and TWITCH01 use key-only SSH and deny root login.
+- Windows servers use domain authentication, NLA, SMB signing and the security baseline recorded in [security-hardening.md](security-hardening.md).
+- Never reuse old certificate pins or private keys from historical migration artifacts.

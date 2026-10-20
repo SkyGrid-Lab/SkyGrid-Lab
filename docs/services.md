@@ -1,30 +1,43 @@
-# Service directory
+# Current service directory
 
-All public administration requires the protection configured for that service. Internal names can resolve to private addresses and are not necessarily usable directly from a home network.
+Last live check: **20 October 2026**. “Healthy” below means the service answered its expected HTTP or monitoring check during that verification; it is not a permanent guarantee.
 
-| Service | Entry point | Implemented state | Source |
-| --- | --- | --- | --- |
-| Portal | https://skygridlab.com | v24; public read-only telemetry and protected administration | `skygridlab-portal/dist/` |
-| vCenter | https://vcsa01.skygridlab.com | Actual VCSA UI, canonical PNID, Domain Admin MFA; user confirmed login works | `scripts/Publish-SkyGridAccessGate.py` |
-| Authentication | https://auth.skygridlab.com | Authelia with AD LDAPS, Domain Admin policy and user TOTP; Remember me disabled | `scripts/Install-SkyGridAccessGate.py` |
-| Veeam | Portal Administration | Protected Guacamole Windows desktop; three nightly jobs/14 restore points | `scripts/SkyGrid-VeeamCollector.ps1` |
-| Files / Git | https://drive.skygridlab.com / https://git.skygridlab.com | Domain-authenticated embedded services | Portal and service tooling |
-| Games | https://games.skygridlab.com | Pelican; separate local admin account, no AD SSO | `scripts/Install-SkyGridPelican.sh` |
-| Java Minecraft | skygridlab.com | Public Java connection; separate Java world | Game routing sources |
-| Bedrock Minecraft | play.skygridlab.com:19132 | Public Bedrock connection; separate world, no crossplay bridge | Game routing sources |
-| Twitch miner | https://twitch.skygridlab.com | Domain Admin MFA proxy to private miner; interactive browser test not separately demonstrated | `scripts/Publish-SkyGridTwitch.py` |
-| Colibri AI | https://ai.skygridlab.com | Qwen3.6 inference tested, MFA protection and portal link; CPU very slow (223 seconds for 8 tokens) | `scripts/Install-SkyGridColibri.py` |
-| Mail | hunter.adams@skygridlab.com | Exchange outbound SMTP2GO and inbound EDGE gateway tested | Mail scripts |
-| Monitoring / Govee | Portal Operations | 12 systems; three sensors with real private history | Collector sources |
-| Starlink | Portal telemetry | Public read-only; controls Domain Admin restricted | Starlink access sources |
+## User-facing services
 
-## Limits and deferred work
+| Service | Entry point | Verified state |
+| --- | --- | --- |
+| Portal | https://skygridlab.com | Healthy; public information and protected administration |
+| Mail | https://mail.skygridlab.com/owa | Healthy; SKYGRID-EX01 is the only active Exchange server |
+| Files | https://drive.skygridlab.com | Healthy |
+| Git | https://git.skygridlab.com | Healthy; current infrastructure documentation is in `SkyGrid-Lab/SkyGrid-Lab` |
+| Pelican | https://games.skygridlab.com | Healthy; separate Pelican account |
+| Twitch miner 1 | https://twitch.skygridlab.com | Healthy; protected administration |
+| Twitch miner 2 | https://twitch2.skygridlab.com | Healthy; protected administration |
+| Authentication | https://auth.skygridlab.com | Healthy; protects selected administrative routes |
+| Monitoring and sensors | Portal Operations | Directory, mail, storage, Git, and games reported healthy |
 
-- Existing six initial VM backups and DC01 file checksum recovery passed. This does not prove isolated VM boot or AD/Exchange application recovery.
-- Repository is on the same vSAN cluster. A separate off-cluster copy is deferred.
-- GAME01 was added to the Services backup job; its first restore point and metrics inclusion have not been verified.
-- Colibri user MFA browser chat, Twitch interaction and VCSA VM web console were not separately validated.
-- External alert delivery is not configured. V28CM02 branding result remains awaiting user confirmation.
+Minecraft connection details remain on the portal. Java and Bedrock use separate worlds.
 
-Twitch installation and manual maintenance: [original creation guide](twitch/creation.md).
+## Infrastructure management
 
+| Component | Current state |
+| --- | --- |
+| ESXI01 | Direct interface at `https://192.168.1.137/ui/` answered successfully from the management LAN |
+| VCSA01 / public vCenter route | Not reachable during the 20 October audit; use ESXI01 directly until vCenter is intentionally restored |
+| Veeam / independent VM backups | No current successful reporting was verified during this audit. Treat VM workloads as lacking a verified independent backup until a fresh job and restore test are recorded |
+| Starlink telemetry | Public read-only telemetry remains part of the portal; controls require administrator authorization |
+
+## Retired or historical
+
+- **Colibri AI** and `ai.skygridlab.com` are retired. Colibri scripts remain only as historical build records.
+- **SKYGRID-EX02** is retired from active mail flow and monitoring expectations. Its Exchange server object remains pending a supported recovery/uninstall workflow.
+- The three-host vSphere topology, old VCSA migration procedure, and October 2026 migration package are historical records, not current runbooks.
+- `skygridlab-portal/dist/` is a source snapshot. Production publication is managed separately.
+
+## Known gaps
+
+- A separate off-host/off-cluster VM backup with a demonstrated restore is not currently verified.
+- VCSA availability and any dependent integrations need deliberate recovery or retirement.
+- External alert delivery is not currently documented as verified.
+
+For safe operating steps, use the [operations guide](operations.md). For older implementation details, use the [historical script map](script-map.md).

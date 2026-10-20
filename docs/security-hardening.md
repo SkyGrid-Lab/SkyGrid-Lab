@@ -17,7 +17,7 @@ Last verified: **20 October 2026**
 
 - APP01, GAME01, and TWITCH01 use key-only SSH and deny root SSH login.
 - SSH authentication attempts, login grace time, idle sessions, concurrent sessions, agent forwarding, X11 forwarding, and tunneling are restricted.
-- UFW, Fail2ban, and unattended upgrades are active on all three hosts.
+- UFW, Fail2ban, and unattended upgrades are active on APP01, GAME01, and TWITCH01.
 - TCP SYN-cookie protection is enabled; ICMP redirects and source routing are disabled; loose reverse-path filtering preserves VPN compatibility; kernel address/debug exposure is restricted.
 - SSH configuration is syntax-validated before every reload.
 

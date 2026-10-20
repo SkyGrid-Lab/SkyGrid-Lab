@@ -1,4 +1,6 @@
-# SkyGrid hardware migration package
+# Archived SkyGrid hardware migration package
+
+> Historical record only. This package describes the October 2026 preparation state before the completed Dell Precision 5820 consolidation. It includes retired EX02 and Colibri assumptions and must not be used as the current recovery runbook without a fresh inventory.
 
 Destination: **V28CM02 F:\SkyGrid-Migration-2026-10-08**. Existing drive contents are preserved.
 

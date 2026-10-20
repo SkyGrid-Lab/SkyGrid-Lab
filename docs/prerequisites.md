@@ -16,7 +16,7 @@ Linux collectors read protected configuration outside this source tree. Guacamol
 - Python, Node.js/npm, Git, SSH, Docker/Compose, Caddy, WireGuard and nftables/UFW where the relevant script requires them.
 - The `work/vcenter-sso-trust` Go helper includes its module files; the C# SSO client is source only.
 
-Veeam 13 was not selected because this lab uses vSphere 6.7. The installed build is 12.3.2.4854. Some scripts document failed prerequisites, filename-case fixes or earlier installer attempts; their presence is not a recommendation to rerun them.
+Historical Veeam work selected build 12.3.2.4854 rather than Veeam 13 because the former environment used vSphere 6.7. This is not a statement of current backup coverage or a current installation recommendation. Some scripts document failed prerequisites, filename-case fixes or earlier installer attempts; their presence is not a recommendation to rerun them.
 
 ## Running scripts
 

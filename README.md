@@ -1,6 +1,6 @@
 # SkyGrid Lab
 
-Source and operating guides for the SkyGrid domain and services. Updated **20 October 2026**, including the Dell Precision 5820 migration, portal **v38**, service consolidation, and the current domain/host security baseline. This is an archive of the actual build, not a program that should be run from beginning to end.
+Source, current operating guidance, and historical build records for the SkyGrid domain. Updated **20 October 2026** after a live service and repository audit. Start with the short current-state documents below; treat implementation scripts and migration material as historical unless a current runbook explicitly references them.
 
 ## Start here
 
@@ -9,7 +9,7 @@ Source and operating guides for the SkyGrid domain and services. Updated **20 Oc
 | Find a service and its current status | [Service directory](docs/services.md) |
 | Maintain or troubleshoot a service | [Operations guide](docs/operations.md) |
 | Understand the network and access paths | [Architecture](docs/architecture.md) |
-| Find a particular script | [Complete file index](docs/file-index.md) |
+| Find a particular historical script | [Complete file index](docs/file-index.md) |
 | Prepare credentials and dependencies | [Prerequisites](docs/prerequisites.md) |
 | Review recent completed work and limitations | [Change log](docs/changes.md) |
 | Review the current security baseline | [Security hardening](docs/security-hardening.md) |
@@ -26,3 +26,7 @@ Source and operating guides for the SkyGrid domain and services. Updated **20 Oc
 - `client-private-access/`: optional native WireGuard helpers. Public browser management does not require a device VPN.
 
 Credentials, private keys, runtime configuration, installers, captured logs and screenshots are excluded. Environment-specific names and addresses are retained. Secret placeholders must be supplied securely at runtime. Cloning this repository executes nothing.
+
+## Current-state rule
+
+Only `README.md`, `docs/services.md`, `docs/architecture.md`, `docs/operations.md`, `docs/security-hardening.md`, and the newest section of `docs/changes.md` should be treated as current operational guidance. Everything else records implementation or recovery history and may reference retired systems.

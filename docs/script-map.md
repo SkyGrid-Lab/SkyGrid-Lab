@@ -50,7 +50,9 @@ Reporting: `scripts/SkyGrid-VeeamCollector.ps1`, `work/Install-VbrReporting.temp
 
 ## Portal and tests
 
-`skygridlab-portal/dist/` is the current portal. Older `Add-*`, `Expand-*`, `Integrate-*` and `Update-*` tools record the implementation history. Do not apply an older patcher to the current portal without reviewing its expected input.
+`skygridlab-portal/dist/` is a historical portal snapshot, not the production publication source. Older `Add-*`, `Expand-*`, `Integrate-*` and `Update-*` tools record implementation history. Do not apply an older patcher to the current portal.
+
+Colibri installation and publication scripts are retained only to explain the retired build. They are not current service-management entrypoints.
 
 JavaScript tests require Node.js and jsdom. Python collectors need the packages used by their respective services. Tests which access live infrastructure require separate credentials and must be intentionally selected.
 
