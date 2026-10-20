@@ -55,7 +55,7 @@ function Wait-ForPoweredOff {
 function Import-MachineCredential {
     param([Parameter(Mandatory)][string]$Path)
 
-    Add-Type -AssemblyName System.Security
+    Add-Type -AssemblyName System.Security -ErrorAction Stop
     $record = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
     if (-not $record.userName -or -not $record.protectedPassword) {
         throw "Invalid machine credential record: $Path"
