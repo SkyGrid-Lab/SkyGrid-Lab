@@ -1,5 +1,9 @@
 # Completed changes through 20 October 2026
 
+## 21 October 2026
+
+- Prepared ESXI01 for Active Directory integration by replacing public/router DNS with both SkyGrid domain controllers and setting its management FQDN/search suffix to `ESXI01.ad.skygridlab.com`; the domain join remains gated on a securely captured administrator credential.
+
 ## 20 October 2026
 
 - Added a reusable UTIL01 installer that starts Desktop Commander Remote automatically at administrator logon, detects the command-line based agent without spawning duplicates, records a local startup log, and falls back to the per-user Startup folder when scheduled-task creation is unavailable.
