@@ -18,13 +18,6 @@ function Resolve-DesktopCommanderLaunch {
         return [pscustomobject]@{ Path = (Resolve-Path -LiteralPath $ExecutablePath).Path; Arguments = $Arguments }
     }
 
-    $running = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match 'desktop.*commander|commander.*desktop' -and $_.ExecutablePath } |
-        Select-Object -First 1
-    if ($running) {
-        return [pscustomobject]@{ Path = $running.ExecutablePath; Arguments = '' }
-    }
-
     $shortcutRoots = @(
         [Environment]::GetFolderPath('StartMenu'),
         [Environment]::GetFolderPath('CommonStartMenu'),
@@ -63,7 +56,7 @@ $arguments = '__ARGUMENTS__'
 $log = '__LOG__'
 try {
     $existing = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-        Where-Object { $_.ExecutablePath -eq $exe } |
+        Where-Object { $_.CommandLine -match 'desktop.?commander.+remote' } |
         Select-Object -First 1
     if (-not $existing) {
         if ($arguments) { Start-Process -FilePath $exe -ArgumentList $arguments -WindowStyle Hidden }
@@ -89,15 +82,27 @@ $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument (
 )
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
-$principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Highest
-
-Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Force | Out-Null
-Start-ScheduledTask -TaskName $taskName
+$principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
+$installMode = 'Scheduled task'
+try {
+    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Force | Out-Null
+    Start-ScheduledTask -TaskName $taskName
+}
+catch {
+    $startupDirectory = [Environment]::GetFolderPath('Startup')
+    $startupCommand = Join-Path $startupDirectory 'SkyGrid Desktop Commander Remote.cmd'
+    '@echo off' + [Environment]::NewLine +
+        'start "" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcherPath + '"' |
+        Set-Content -LiteralPath $startupCommand -Encoding Ascii
+    $installMode = 'Startup folder'
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File $launcherPath
+}
 Start-Sleep -Seconds 3
 
 [pscustomobject]@{
     TaskName   = $taskName
-    State      = (Get-ScheduledTask -TaskName $taskName).State
+    InstallMode = $installMode
+    State      = if ($installMode -eq 'Scheduled task') { (Get-ScheduledTask -TaskName $taskName).State } else { 'Installed' }
     Executable = $launch.Path
     Launcher   = $launcherPath
     Log        = $logPath
