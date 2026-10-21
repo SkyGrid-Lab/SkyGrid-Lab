@@ -2,7 +2,7 @@
 
 ## 21 October 2026
 
-- Prepared ESXI01 for Active Directory integration by replacing public/router DNS with both SkyGrid domain controllers and setting its management FQDN/search suffix to `ESXI01.ad.skygridlab.com`; the domain join remains gated on a securely captured administrator credential.
+- Joined ESXI01 to `ad.skygridlab.com`, replaced public/router DNS with both SkyGrid domain controllers, registered `ESXI01.ad.skygridlab.com` in internal DNS, and verified domain login through the automatically authorized `ESX Admins` security group. The temporary join credential was removed after verification.
 
 ## 20 October 2026
 
