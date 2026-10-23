@@ -46,8 +46,18 @@ This guide contains current, safe operating rules. Files under `scripts/`, `work
 - ESXI01 at `.137` is the verified management endpoint. VCSA01 was unavailable during the last audit; do not run old PNID/certificate migration scripts as a repair shortcut.
 - The protected portal shutdown control uses the fail-closed sequence in [domain-shutdown.md](domain-shutdown.md). It stops guests gracefully and leaves ESXI01 powered on in maintenance mode.
 - A snapshot is a rollback point, not an independent backup.
-- Do not claim VM backup coverage from old Veeam schedules or migration manifests. Require a recent successful job, an independent copy, and a documented restore test.
+- The Veeam job completed a successful full backup on 22 October 2026. Treat the separate emergency copy as protected only after source/destination counts and bytes match, `.vbm`, `.vbk`, and `.vib` files are present, and destination permissions are verified.
+- Continue to require a recent successful job, an independent copy, and a documented restore test before claiming recoverability. A completed copy alone is not a restore test.
+- Watch SSD `PHYM816201EH1P9DGN` for increases above the 23 October baseline of 22 failed commands and 20 failed reads. Any increase or new matching vmkernel errors requires workload protection and replacement planning.
 - Preserve the EX02 recovery databases and audit evidence until the supported Exchange cleanup is complete.
+
+## Automated security patching
+
+- Windows security updates run weekly on Saturday in this order: DC02 at 02:00, DC01 at 03:00, EX01 at 04:00, and UTIL01 at 06:00.
+- SEC01 runs the Linux security playbook weekly on Sunday at approximately 03:15 with a randomized delay. Targets are processed one at a time.
+- Neither workflow automatically reboots servers. Review reboot-required state and service validation before scheduling a restart.
+- Linux prechecks require connectivity, at least 2 GiB of free root-disk space, and a clean package database. Postchecks require no failed services plus active Wazuh and VMware guest tools.
+- ChatGPT01 is not enrolled until its guest tools and network identity are available.
 
 ## Monitoring, telemetry and sensors
 

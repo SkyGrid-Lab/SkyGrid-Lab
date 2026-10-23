@@ -1,6 +1,6 @@
 # Security hardening baseline
 
-Last verified: **20 October 2026**
+Last verified: **23 October 2026**
 
 ## Windows domain
 
@@ -35,5 +35,12 @@ Last verified: **20 October 2026**
 - Exchange recovery databases and prior EX02 audit evidence remain preserved.
 - LDAP signing/channel binding and legacy TLS removal require a compatibility audit before enforcement.
 - The legacy SKYGRID-EX02 Exchange server object and regenerated EX02-named monitoring mailboxes should be removed only through a supported Exchange recovery/uninstall workflow.
+
+## Patch governance
+
+- Windows servers use staggered weekly security-update tasks so both domain controllers are not serviced simultaneously.
+- SEC01 applies Linux security updates serially to APP01, GAME01, TWITCH01, and itself.
+- Patch workflows do not reboot automatically; they record or expose reboot-required state for a controlled maintenance decision.
+- Linux patching fails closed when connectivity, free-space, package-database, Wazuh, VMware guest-tools, or system-service checks fail.
 
 This document records verified state and outcomes. It intentionally excludes passwords, private keys, tokens, and captured runtime logs.

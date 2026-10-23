@@ -1,4 +1,12 @@
-# Completed changes through 20 October 2026
+# Completed changes through 23 October 2026
+
+## 23 October 2026
+
+- Completed a successful full Veeam backup of the SkyGrid VM set and started an independent emergency copy to removable local storage. The copy is resumable and is being verified by file count, total bytes, metadata, and backup-chain file types before it is accepted.
+- Enabled staged weekly security patching: Windows servers install approved security and critical updates on Saturday in dependency-aware windows, while SEC01 updates Linux hosts sequentially on Sunday. Automatic reboots remain disabled and post-update service validation is required.
+- Enrolled APP01, GAME01, TWITCH01, and SEC01 in the Linux patch workflow and verified Ansible connectivity to every managed Linux target.
+- Investigated ESXi storage errors affecting SSD serial `PHYM816201EH1P9DGN`. The device recorded 22 failed commands and 20 failed reads during the incident; the counters have not increased and no later matching vmkernel errors have appeared since 22 October at 20:37 EDT.
+- Kept the affected SSD under observation and preserved independent backups. A stable counter does not clear the hardware fault; replacement remains appropriate if errors recur.
 
 ## 21 October 2026
 
