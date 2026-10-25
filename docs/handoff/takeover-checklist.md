@@ -10,8 +10,8 @@ Use this checklist to make ChatGPT01 the primary SkyGrid administration workstat
 4. Open that folder as the Codex project. Codex should discover the root `AGENTS.md` automatically.
 5. Sign in to GitHub through Git Credential Manager. Do not paste a token into chat, a script, or a repository remote URL.
 6. Connect the approved remote-administration tool and verify that it can reach UTIL01. Keep any unauthenticated bridge bound to localhost only.
-7. Establish new ChatGPT01-specific SSH keys where direct Linux access is required. Add only the public keys to target hosts.
-8. Do not copy UTIL01 DPAPI `.clixml` files to ChatGPT01; they are machine/account bound. Keep UTIL01 as the credential broker or re-enroll credentials securely on ChatGPT01.
+7. ChatGPT01's restricted local vault is `C:\ProgramData\SkyGrid\CredentialVault`. APP01, GAME01, TWITCH01, ESXI01, Gitea, and Cloudflare credentials were enrolled directly on ChatGPT01; the SEC01 SSH key was transferred through certificate encryption.
+8. Do not copy UTIL01 DPAPI `.clixml` files to ChatGPT01; they are machine/account bound. Re-enroll changed credentials using the **Enroll SkyGrid Credentials** desktop shortcut.
 9. Verify HTTPS monitoring on UTIL01 port `8091`, AD replication, Exchange services, core public routes, backup state, and storage counters before making changes.
 10. Enroll ChatGPT01 into monitoring and the patching workflow only after a backup/rollback path exists.
 

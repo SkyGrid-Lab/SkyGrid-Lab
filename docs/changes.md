@@ -3,6 +3,7 @@
 ## 24 October 2026
 
 - Added a sanitized, repository-native control handoff for ChatGPT01, including root `AGENTS.md` operating rules, a current-state record, a takeover and acceptance checklist, and reusable administration prompts. Credentials and other secret material remain excluded.
+- Created a restricted, DPAPI-protected credential vault on ChatGPT01. Verified locally decryptable records for APP01, GAME01, TWITCH01, ESXI01, Gitea, and Cloudflare; transferred the SEC01 SSH key through a temporary certificate-encrypted envelope; and removed the transfer certificate and envelope afterward. No secret values were added to Git.
 - Designated GitHub as the canonical durable knowledge source while retaining the internal Gitea repository as a fallback mirror.
 - Verified the first controlled Windows security-patching cycle completed successfully on DC02, DC01, EX01, and UTIL01 with healthy postchecks and no required reboot.
 - Completed and verified the independent emergency Veeam-chain copy: 38 files totaling 254,072,838,297 bytes, with backup metadata and chain files present, zero reported copy failures, restricted destination permissions, and no temporary drive mapping left behind. A restore test remains outstanding.

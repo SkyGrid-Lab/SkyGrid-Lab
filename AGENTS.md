@@ -13,6 +13,7 @@ This repository is the durable operational knowledge base for the SkyGrid Lab do
 
 - Never commit passwords, access tokens, API keys, private keys, cookies, runtime `.env` files, decrypted archives, or credential exports.
 - Administrative secrets belong in the approved protected store on UTIL01 or must be entered interactively by the administrator.
+- ChatGPT01 stores its enrolled credentials under `C:\ProgramData\SkyGrid\CredentialVault`. Use `Get-SkyGridCredential.ps1` to obtain a `PSCredential` in memory; never print, serialize, or copy its password into chat, logs, scripts, or Git.
 - DPAPI-protected records are tied to the creating Windows account or machine. Do not treat them as portable backups.
 - Begin with read-only checks. Before a material change, identify the exact target, backup or rollback path, and dependent services.
 - Do not delete, rebuild, force-power-off, rotate credentials, change public DNS, or alter mail flow unless the user clearly authorizes that action.
@@ -27,6 +28,7 @@ This repository is the durable operational knowledge base for the SkyGrid Lab do
 - EX01 is the only active Exchange server. EX02 is retired and must not be restored to mail flow or force-deleted from Active Directory.
 - Colibri AI and `ai.skygridlab.com` are retired.
 - The monitoring API on UTIL01 uses HTTPS on port `8091`; plain HTTP resets by design.
+- ChatGPT01 has machine/user-bound records for APP01, GAME01, TWITCH01, ESXI01, Gitea, and Cloudflare, plus a restricted SEC01 SSH key. Their presence is not proof that the remote password or key remains valid; verify authentication when needed without displaying the secret.
 - GitHub is the canonical repository. The internal Gitea repository is a fallback mirror. Confirm both refs before and after a deliberate dual push.
 - The affected SSD baseline is 22 failed commands and 20 failed reads for serial `PHYM816201EH1P9DGN`. Any increase or matching new ESXi errors requires protection of workloads and replacement planning.
 

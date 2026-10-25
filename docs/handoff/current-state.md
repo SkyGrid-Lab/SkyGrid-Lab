@@ -61,9 +61,13 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 ## Credential routing
 
 - Protected Linux credentials and SSH material are stored on UTIL01 under `C:\ProgramData\SkyGrid\Credentials`.
+- ChatGPT01 now has its own DPAPI-protected vault at `C:\ProgramData\SkyGrid\CredentialVault`, accessible only to `ChatGPT01\hunte`, local Administrators, and SYSTEM.
+- Verified decryptable ChatGPT01 records: APP01 (`skygrid`), GAME01 (`skygrid`), TWITCH01 (`ubuntu`), ESXI01 (`root`), Gitea, and Cloudflare. The SEC01 private SSH key was transferred through a temporary certificate-encrypted envelope and is present in the same restricted vault.
+- Use `C:\ProgramData\SkyGrid\CredentialVault\Get-SkyGridCredential.ps1 -Name <record>` to load a credential in memory. Never display or log its password.
 - Known record names include `APP01.clixml`, `GAME01.clixml`, `TWITCH01.clixml`, `SEC01_ed25519`, and the ESXi machine-scoped credential record.
 - Record names are routing information, not proof that a credential remains valid. Verify access without exposing secret values.
 - DPAPI records are not portable. Prefer a separate SSH key per VM and keep private keys out of this repository.
+- The temporary certificate and encrypted transfer envelope used for ChatGPT01 enrollment were removed after verification.
 - Git authentication should use the platform credential manager or a narrowly scoped, revocable credential. A temporary migration token was not required and should be revoked if it still exists.
 
 ## Last verified service state
@@ -76,7 +80,7 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 
 ## Outstanding work
 
-1. Reconfirm Remote Desktop Commander access to UTIL01.
+1. Validate each ChatGPT01 credential against its target when that target is next administered; vault decryption alone does not verify a remote login.
 2. Review the first SEC01 Linux patch report and reboot-required state for every target.
 3. Recheck the affected SSD counters and recent vmkernel storage errors.
 4. Perform and document a Veeam restore test.
