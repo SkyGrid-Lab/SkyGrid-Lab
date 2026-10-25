@@ -1,0 +1,38 @@
+# ChatGPT01 takeover checklist
+
+Use this checklist to make ChatGPT01 the primary SkyGrid administration workstation without transferring unsafe or machine-bound secrets.
+
+## One-time setup on ChatGPT01
+
+1. Install Git, the current Codex desktop application, and VMware guest tools.
+2. Give ChatGPT01 a stable hostname, address, DNS registration, and time synchronization.
+3. Clone `https://github.com/SkyGrid-Lab/SkyGrid-Lab` into a dedicated working folder.
+4. Open that folder as the Codex project. Codex should discover the root `AGENTS.md` automatically.
+5. Sign in to GitHub through Git Credential Manager. Do not paste a token into chat, a script, or a repository remote URL.
+6. Connect the approved remote-administration tool and verify that it can reach UTIL01. Keep any unauthenticated bridge bound to localhost only.
+7. Establish new ChatGPT01-specific SSH keys where direct Linux access is required. Add only the public keys to target hosts.
+8. Do not copy UTIL01 DPAPI `.clixml` files to ChatGPT01; they are machine/account bound. Keep UTIL01 as the credential broker or re-enroll credentials securely on ChatGPT01.
+9. Verify HTTPS monitoring on UTIL01 port `8091`, AD replication, Exchange services, core public routes, backup state, and storage counters before making changes.
+10. Enroll ChatGPT01 into monitoring and the patching workflow only after a backup/rollback path exists.
+
+## First prompt on ChatGPT01
+
+Use the reusable prompt in the repository root at `PROMPTS.md`. The agent must read `AGENTS.md` and the handoff documents before taking action.
+
+## Authority transfer
+
+- Use one primary control session for production changes. Do not have two agents independently mutate the same service.
+- Git is the durable change ledger. Pull before work, make one coherent change, verify it, update documentation, and push afterward.
+- The human administrator remains the approval authority for destructive actions, credential changes, public DNS, mail-flow changes, forced power operations, and permanent deletion.
+- Keep the existing Codex workstation available until ChatGPT01 completes a read-only health audit and one low-risk, fully verified change.
+
+## Acceptance test
+
+ChatGPT01 can be considered ready to take over when it can:
+
+- clone and read the repository and its `AGENTS.md`;
+- access UTIL01 through the approved administration path;
+- perform read-only health checks across monitoring, AD, Exchange, Git, games, backups, and ESXi storage;
+- create a documentation-only test commit and push it to the intended remote;
+- retrieve secrets only through the approved protected path without printing or committing them;
+- produce a dated audit result in `docs/changes.md`.

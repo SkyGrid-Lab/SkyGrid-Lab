@@ -7,6 +7,7 @@ Source, current operating guidance, and historical build records for the SkyGrid
 | I want to… | Read |
 | --- | --- |
 | Find a service and its current status | [Service directory](docs/services.md) |
+| Transfer administration to a new Codex workstation | [Current handoff](docs/handoff/current-state.md) and [takeover checklist](docs/handoff/takeover-checklist.md) |
 | Maintain or troubleshoot a service | [Operations guide](docs/operations.md) |
 | Understand the network and access paths | [Architecture](docs/architecture.md) |
 | Find a particular historical script | [Complete file index](docs/file-index.md) |
@@ -25,8 +26,8 @@ Source, current operating guidance, and historical build records for the SkyGrid
 - `outputs/desktop-package/`: desktop/GPO entrypoints; artwork and Rainmeter binaries are not bundled.
 - `client-private-access/`: optional native WireGuard helpers. Public browser management does not require a device VPN.
 
-Credentials, private keys, runtime configuration, installers, captured logs and screenshots are excluded. Environment-specific names and addresses are retained. Secret placeholders must be supplied securely at runtime. Cloning this repository executes nothing.
+Credentials, private keys, runtime configuration, installers, captured logs and screenshots are excluded. Environment-specific names and addresses are retained. Secret placeholders must be supplied securely at runtime. Cloning this repository executes nothing. Codex-compatible working instructions are in the root [AGENTS.md](AGENTS.md), with reusable startup prompts in [PROMPTS.md](PROMPTS.md).
 
 ## Current-state rule
 
-Only `README.md`, `docs/services.md`, `docs/architecture.md`, `docs/operations.md`, `docs/security-hardening.md`, and the newest section of `docs/changes.md` should be treated as current operational guidance. Everything else records implementation or recovery history and may reference retired systems.
+Only `README.md`, `AGENTS.md`, `docs/handoff/`, `docs/services.md`, `docs/architecture.md`, `docs/operations.md`, `docs/security-hardening.md`, and the newest section of `docs/changes.md` should be treated as current operational guidance. Everything else records implementation or recovery history and may reference retired systems.

@@ -1,0 +1,86 @@
+# SkyGrid current control handoff
+
+Prepared: **24 October 2026** (`America/New_York`)
+
+This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
+
+## Infrastructure
+
+- Primary virtualization host: `ESXI01.ad.skygridlab.com` / `192.168.1.137`.
+- Administrative, monitoring, backup, and credential-routing host: `SKYGRID-UTIL01`.
+- Domain controllers: `SKYGRID-DC01` and `SKYGRID-DC02`.
+- Active Exchange server: `SKYGRID-EX01`. EX02 is retired and must not be reintroduced into mail flow.
+- Linux application hosts: `SKYGRID-APP01`, `SKYGRID-GAME01`, `TWITCH01`, and `SKYGRID-SEC01`.
+- SEC01 address: `192.168.1.158`.
+- Monitoring API: HTTPS on UTIL01 port `8091`; plain HTTP resets by design.
+- Remote Desktop Commander previously connected to UTIL01 as device `1f96cba8-a5d9-4b30-92dc-492ea5239eae`. Reconfirm connectivity before relying on it.
+
+## Source control
+
+- Canonical: `https://github.com/SkyGrid-Lab/SkyGrid-Lab`.
+- Fallback mirror: `https://git.skygridlab.com/SkyGrid-Lab/SkyGrid-Lab.git`.
+- GitHub and Gitea were aligned at commit `143e07b918f291985eb5a70c93e179c58f5011e5` before this handoff update.
+- A Windows administrative checkout existed at `C:\Users\hunte\Documents\Codex\2026-10-23\skygrid-git-update`; that local path is not expected to exist on ChatGPT01.
+- Never commit secrets or machine-bound credential exports.
+
+## Backup state
+
+- Veeam completed the requested full VM backup successfully on 22 October 2026.
+- Emergency copy: `G:\SkyGrid-Emergency-Backup\SkyGrid Nightly VM Backup`.
+- Verified snapshot: 38 files, 254,072,838,297 bytes (236.62 GiB), including `.vbm`, `.vbk`, and `.vib` files.
+- Robocopy reported zero mismatches and zero failures. Explicit Everyone access and the temporary `Z:` mapping were removed.
+- Eight newer scheduled incrementals were created on UTIL01 after the emergency copy began and are not part of that snapshot.
+- A restore test is still required before claiming full recoverability.
+
+## Storage incident
+
+- SSD serial `PHYM816201EH1P9DGN` recorded 22 failed commands and 20 failed reads, with zero failed writes.
+- The last matching ESXi errors observed were on 22 October 2026 at about 20:37 EDT.
+- Counters had not increased at the last audit. Stable counters do not prove the device healthy.
+- Recheck the counters and vmkernel logs before storage-heavy maintenance. Plan replacement if either counter increases or matching errors return.
+
+## Security patching
+
+### Windows
+
+- Scheduled task: `SkyGrid Controlled Security Updates`.
+- Saturday order: DC02 02:00, DC01 03:00, EX01 04:00, UTIL01 06:00.
+- The first production cycle on 24 October 2026 completed successfully on all four servers.
+- Each installed the current Microsoft Defender security-intelligence update; all task results were `0`, and no reboot was required.
+- Postchecks showed zero AD replication failures, required Exchange services running, and healthy directory, mail, storage, Git, and games monitoring.
+
+### Linux
+
+- SEC01 timer: `skygrid-security-patch.timer`.
+- First production cycle was scheduled for Sunday, 25 October 2026 at approximately 03:26 EDT.
+- Serial target order: APP01, GAME01, TWITCH01, then SEC01.
+- The workflow does not reboot automatically.
+- Prechecks cover connectivity, root-disk free space, and package-database consistency. Postchecks cover failed services, Wazuh, and VMware guest tools.
+- ChatGPT01 was not enrolled because its guest tools and network identity were not yet available.
+
+## Credential routing
+
+- Protected Linux credentials and SSH material are stored on UTIL01 under `C:\ProgramData\SkyGrid\Credentials`.
+- Known record names include `APP01.clixml`, `GAME01.clixml`, `TWITCH01.clixml`, `SEC01_ed25519`, and the ESXi machine-scoped credential record.
+- Record names are routing information, not proof that a credential remains valid. Verify access without exposing secret values.
+- DPAPI records are not portable. Prefer a separate SSH key per VM and keep private keys out of this repository.
+- Git authentication should use the platform credential manager or a narrowly scoped, revocable credential. A temporary migration token was not required and should be revoked if it still exists.
+
+## Last verified service state
+
+- Monitoring reported healthy directory, mail, storage, Git, and games on 24 October 2026.
+- AD replication showed zero failures between DC01 and DC02.
+- `MSExchangeADTopology`, `MSExchangeIS`, `MSExchangeTransport`, and `W3SVC` were running on EX01.
+- Colibri AI and `ai.skygridlab.com` are retired.
+- EX02 remains retired; remove remaining Exchange objects only through a supported Exchange recovery or uninstall workflow.
+
+## Outstanding work
+
+1. Reconfirm Remote Desktop Commander access to UTIL01.
+2. Review the first SEC01 Linux patch report and reboot-required state for every target.
+3. Recheck the affected SSD counters and recent vmkernel storage errors.
+4. Perform and document a Veeam restore test.
+5. Decide whether to copy the eight newer incrementals to independent storage.
+6. Enroll ChatGPT01 in monitoring and patching only after its stable identity, guest tools, and rollback path are verified.
+
+Update this file whenever any statement above materially changes. Include the date and supporting evidence in `docs/changes.md`.

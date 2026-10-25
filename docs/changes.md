@@ -1,4 +1,11 @@
-# Completed changes through 23 October 2026
+# Completed changes through 24 October 2026
+
+## 24 October 2026
+
+- Added a sanitized, repository-native control handoff for ChatGPT01, including root `AGENTS.md` operating rules, a current-state record, a takeover and acceptance checklist, and reusable administration prompts. Credentials and other secret material remain excluded.
+- Designated GitHub as the canonical durable knowledge source while retaining the internal Gitea repository as a fallback mirror.
+- Verified the first controlled Windows security-patching cycle completed successfully on DC02, DC01, EX01, and UTIL01 with healthy postchecks and no required reboot.
+- Completed and verified the independent emergency Veeam-chain copy: 38 files totaling 254,072,838,297 bytes, with backup metadata and chain files present, zero reported copy failures, restricted destination permissions, and no temporary drive mapping left behind. A restore test remains outstanding.
 
 ## 23 October 2026
 
