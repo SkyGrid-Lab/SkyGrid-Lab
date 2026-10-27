@@ -1,4 +1,11 @@
-# Completed changes through 24 October 2026
+# Completed changes through 26 October 2026
+
+## 26 October 2026
+
+- Investigated two deferred EDGE01 messages and confirmed SMTP timeouts through UTIL01. EDGE01 Postfix and WireGuard were active, the configured relay was `10.90.0.2:2526`, and EX01 answered on `192.168.1.152:25`; UTIL01 had no SMTP bridge listener despite running IP Helper and WireGuard services.
+- Restarted only UTIL01's IP Helper service after checking dependencies. The existing `10.90.0.2:2526` listener returned and supplied SKYGRID-EX01's valid SMTP greeting. No port-forward configuration, firewall rules, credentials, or retired EX02 routes were changed.
+- Verified from EDGE01 at 21:48 EDT that the restored bridge returned EX01's SMTP greeting; `postqueue -f` succeeded and the subsequent queue query reported zero messages with no errors at approximately 21:49 EDT. This confirms the two previously observed messages are no longer deferred on EDGE01; final mailbox delivery was not independently checked.
+- The missing listener has recurred after earlier bridge repairs. Review boot/service ordering and listener health monitoring separately; a running IP Helper service alone is not proof that the SMTP listener exists.
 
 ## 24 October 2026
 
