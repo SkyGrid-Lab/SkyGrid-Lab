@@ -1,4 +1,10 @@
-# Completed changes through 26 October 2026
+# Completed changes through 27 October 2026
+
+## 27 October 2026
+
+- Updated the MSI-managed Cloudflare Tunnel connector on SKYGRID-EX01 from `2026.9.3` to `2026.10.5` using the official Windows amd64 MSI after validating its published SHA256 (`13de1bd2d40f0d896fc7875d663f9180c1bace50981349cd323f50711643d01d`).
+- Preserved the existing Cloudflared service command and tunnel credentials. The installer exited `0`, the service restarted successfully, and no reboot was requested. A copy of the previous executable remains under `C:\ProgramData\SkyGrid\CloudflaredUpdate\20261027-153211` on EX01.
+- Verified the Cloudflare dashboard reports `skygrid-exchange` Healthy with one SKYGRID-EX01 Windows amd64 replica on `2026.10.5`. Public OWA returned HTTP 302 and Autodiscover returned the expected unauthenticated HTTP 401 after the update. The two published routes were unchanged. No administrative passwords or tunnel tokens were saved in this repository.
 
 ## 26 October 2026
 
