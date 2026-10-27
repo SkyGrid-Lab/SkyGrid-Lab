@@ -1,6 +1,6 @@
 # SkyGrid current control handoff
 
-Prepared: **24 October 2026** (`America/New_York`)
+Prepared: **24 October 2026**; mail recovery update: **26 October 2026** (`America/New_York`)
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
@@ -69,6 +69,13 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 - DPAPI records are not portable. Prefer a separate SSH key per VM and keep private keys out of this repository.
 - The temporary certificate and encrypted transfer envelope used for ChatGPT01 enrollment were removed after verification.
 - Git authentication should use the platform credential manager or a narrowly scoped, revocable credential. A temporary migration token was not required and should be revoked if it still exists.
+
+## Mail bridge recovery — 26 October 2026
+
+- Two EDGE01 messages were deferred while UTIL01 lacked its SMTP bridge listener, despite running IP Helper and WireGuard services. EX01 itself answered on `192.168.1.152:25`.
+- Restarting only UTIL01's IP Helper restored the existing `10.90.0.2:2526` listener. EDGE01 then received EX01's SMTP greeting through the tunnel, the authorized queue retry succeeded, and the queue reported zero messages with no query errors at about 21:49 EDT.
+- No firewall, routing configuration, credentials, or retired EX02 routes were changed. Final mailbox receipt was not independently checked.
+- The listener failure has recurred; review service ordering and listener-specific health monitoring. Check the actual listener and SMTP banner rather than relying on service state alone.
 
 ## Last verified service state
 
