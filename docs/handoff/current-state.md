@@ -1,6 +1,6 @@
 # SkyGrid current control handoff
 
-Prepared: **24 October 2026**; mail recovery update: **26 October 2026** (`America/New_York`)
+Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel update: **27 October 2026** (`America/New_York`)
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
@@ -76,6 +76,13 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 - Restarting only UTIL01's IP Helper restored the existing `10.90.0.2:2526` listener. EDGE01 then received EX01's SMTP greeting through the tunnel, the authorized queue retry succeeded, and the queue reported zero messages with no query errors at about 21:49 EDT.
 - No firewall, routing configuration, credentials, or retired EX02 routes were changed. Final mailbox receipt was not independently checked.
 - The listener failure has recurred; review service ordering and listener-specific health monitoring. Check the actual listener and SMTP banner rather than relying on service state alone.
+
+## Cloudflare Tunnel connector — 27 October 2026
+
+- The `skygrid-exchange` tunnel connector runs as the MSI-managed Cloudflared Windows service on SKYGRID-EX01, separately from Oracle EDGE01 and its WireGuard SMTP path.
+- Upgraded from `2026.9.3` to `2026.10.5` using the checksum-verified official MSI. The existing service command and tunnel credentials were preserved; no reboot was required.
+- Cloudflare reports Healthy with one Windows amd64 replica on the new version. Public `mail.skygridlab.com/owa/` returned HTTP 302 and Autodiscover returned expected unauthenticated HTTP 401.
+- Previous executable backup: `C:\ProgramData\SkyGrid\CloudflaredUpdate\20261027-153211` on EX01. Future upgrades should use the MSI installation path rather than blindly replacing a package-managed binary.
 
 ## Last verified service state
 
