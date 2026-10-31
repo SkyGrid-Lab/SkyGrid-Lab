@@ -90,7 +90,14 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 - APP01, GAME01, TWITCH01 and SEC01 ED25519 keys are verified and installed on UTIL01 and ChatGPT01, with IP and hostname aliases and pre-change backups. SEC01 was independently verified at the recovery console; the other three matched prior trust and their local fingerprints through authenticated automation sessions.
 - SEC01's Linux account is `skygrid`; its original seed locks password login and uses SSH keys. The Domain Admin credentials in VM notes do not establish a valid Linux console login.
 - Wazuh manager/indexer/dashboard were active after recovery. ChatGPT01's strict-key SSH works; UTIL01's later SSH timeout remains unexplained.
-- EDGE01 is not independently verified yet and is excluded from trusted pins. ESXI01 SSH is off/refused; do not enable it solely to collect a fingerprint without an approved need. This register does not certify TLS/RDP/WinRM certificates.
+- EDGE01 was subsequently independently verified through the signed-in Oracle console; its network fingerprint matches. Trust-store/register enrollment remains pending. ESXI01 SSH is off/refused; do not enable it solely to collect a fingerprint without an approved need. This register does not certify TLS/RDP/WinRM certificates.
+
+
+## Wazuh public access preparation — 31 October 2026
+
+- Installed APP01's dedicated `skygrid-wazuh-transit.service` after confirming its existing key-based `skygrid` account has passwordless sudo. The root-owned helper adds only tagged forwarding/source-NAT rules from EDGE `10.90.0.1` to SEC01 `192.168.1.158:443`, with established TCP443 return traffic. Firewall state was backed up at `/var/backups/skygrid/wazuh-transit-20261031T205429Z`; the unit is enabled/active and its `ExecStop` removes only its own rules. Oracle Run Command then confirmed EDGE-to-SEC01 TCP443 reachable. Git returned 200; files, games, Twitch and mail returned expected 302 redirects after the change.
+- Independently verified EDGE01 ED25519 fingerprint through Oracle Run Command: `SHA256:0KVpaXGp5ZGBmqXmUAFiLZQUeDanK7+0XQAeAqyPHww`, matching the prior network observation. Trust-store/register enrollment is still pending.
+- `security.skygridlab.com` is not published: the EX01 Cloudflare proposal was never saved, and no Wazuh Caddy/DNS route has been added. EDGE's `ocarun` command account requires a sudo password, and Caddy starts from protected `/etc/caddy/Caddyfile`. Existing EDGE administrator SSH access has not been recovered. The APP01 access limitation stated during investigation was disproved by the live sudo check; it must not be treated as a blocker.
 
 ## Last verified service state
 
