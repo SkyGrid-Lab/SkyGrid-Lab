@@ -99,6 +99,8 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 - Independently verified EDGE01 ED25519 fingerprint through Oracle Run Command: `SHA256:0KVpaXGp5ZGBmqXmUAFiLZQUeDanK7+0XQAeAqyPHww`, matching the prior network observation. Trust-store/register enrollment is still pending.
 - `security.skygridlab.com` is not published: the EX01 Cloudflare proposal was never saved, and no Wazuh Caddy/DNS route has been added. EDGE's `ocarun` command account requires a sudo password, and Caddy starts from protected `/etc/caddy/Caddyfile`. Existing EDGE administrator SSH access has not been recovered. The APP01 access limitation stated during investigation was disproved by the live sudo check; it must not be treated as a blocker.
 
+- With explicit user approval, enabled Oracle's Bastion plugin on EDGE01 and verified it Running. Created `SkyGridEdgeAdminTemp20261031` in SKYGRID-VCN/SKYGRID-PUBLIC-SUBNET, allowlisted only `47.132.201.121/32`, maximum session TTL 60 minutes, FQDN/SOCKS5 disabled. Bastion OCID: `ocid1.bastion.oc1.iad.amaaaaaa767yckiagfa2gik5xiosooixhuekwoqaivdnfwz6gdhbcuja4tpa`. A dedicated temporary private key is restricted on UTIL01 at `C:\ProgramData\SkyGrid\Credentials\EDGE01_bastion_20261031_ed25519`. The managed session form targets existing user `ubuntu`, private IP `10.0.0.242`, port 22; its public-key entry/submission is pending user handoff. No managed SSH session, reboot, Wazuh public route or DNS change has occurred. Remove the temporary session/Bastion after work and review restoring the plugin's prior disabled state.
+
 ## Last verified service state
 
 - Monitoring reported healthy directory, mail, storage, Git, and games on 24 October 2026.
