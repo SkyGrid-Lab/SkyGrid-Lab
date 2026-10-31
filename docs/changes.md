@@ -1,4 +1,11 @@
-# Completed changes through 27 October 2026
+# Completed changes through 31 October 2026
+
+## 31 October 2026
+
+- Verified SEC01's changed ED25519 host fingerprint directly through its ESXi VM 15 recovery console after an authorized graceful restart. The recovery filesystem stayed read-only; no passwords, SSH authorized keys, or sshd settings were changed. Normal startup was resumed and all three Wazuh services were active on an authenticated ChatGPT01 SSH check.
+- Reconciled the verified SEC01 key on UTIL01 and installed a shared four-host ED25519 trust baseline on UTIL01 and ChatGPT01, with pre-change backups and IP/hostname aliases. APP01, GAME01, and TWITCH01 matched existing trust; SEC01's automation connected to all three with strict checking and confirmed their local fingerprints.
+- Added `docs/ssh-host-fingerprints.md` and `config/ssh_known_hosts.verified` as the durable public-key baseline and handover procedure. EDGE01 remains independently unverified and was not trusted; ESXI01 SSH was disabled/refused, so no SSH key was enrolled there. Windows/TLS certificate fingerprints are outside this SSH check.
+- UTIL01's Windows ssh-keyscan reported an unsupported KEX method. Used an isolated Paramiko diagnostic runtime for observations without disabling host verification. UTIL01-to-SEC01 SSH later timed out while ChatGPT01-to-SEC01 worked; this client-specific issue remains unresolved.
 
 ## 27 October 2026
 
