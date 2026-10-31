@@ -1,0 +1,5 @@
+# Verified public SSH host keys; see docs/ssh-host-fingerprints.md.
+192.168.1.155,skygrid-app01,skygrid-app01.ad.skygridlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2y8n0RXtjBYdMJiQ6kg3eNYtolAjt5InU8AaTX0Fiq
+192.168.1.157,skygrid-game01,skygrid-game01.ad.skygridlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG6/cPlquynuM0eigvM2w1pbeAcGC7tDgY/XaxHCuJtw
+192.168.1.35,twitch01,twitch01.ad.skygridlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDkfv/EfWPMZeV1G5RuO3Mx6v3/2303BfbmjYRZtPwN8
+192.168.1.158,skygrid-sec01,skygrid-sec01.ad.skygridlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHYEJ+kcMWhayju5tmToJmFCxBu58uzxKd6otJ1K25KA
