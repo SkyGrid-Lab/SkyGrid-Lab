@@ -84,6 +84,14 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 - Cloudflare reports Healthy with one Windows amd64 replica on the new version. Public `mail.skygridlab.com/owa/` returned HTTP 302 and Autodiscover returned expected unauthenticated HTTP 401.
 - Previous executable backup: `C:\ProgramData\SkyGrid\CloudflaredUpdate\20261027-153211` on EX01. Future upgrades should use the MSI installation path rather than blindly replacing a package-managed binary.
 
+## SSH trust handover — 31 October 2026
+
+- Use [the fingerprint register](../ssh-host-fingerprints.md) and `config/ssh_known_hosts.verified` as the dated SSH baseline.
+- APP01, GAME01, TWITCH01 and SEC01 ED25519 keys are verified and installed on UTIL01 and ChatGPT01, with IP and hostname aliases and pre-change backups. SEC01 was independently verified at the recovery console; the other three matched prior trust and their local fingerprints through authenticated automation sessions.
+- SEC01's Linux account is `skygrid`; its original seed locks password login and uses SSH keys. The Domain Admin credentials in VM notes do not establish a valid Linux console login.
+- Wazuh manager/indexer/dashboard were active after recovery. ChatGPT01's strict-key SSH works; UTIL01's later SSH timeout remains unexplained.
+- EDGE01 is not independently verified yet and is excluded from trusted pins. ESXI01 SSH is off/refused; do not enable it solely to collect a fingerprint without an approved need. This register does not certify TLS/RDP/WinRM certificates.
+
 ## Last verified service state
 
 - Monitoring reported healthy directory, mail, storage, Git, and games on 24 October 2026.
