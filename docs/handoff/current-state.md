@@ -36,7 +36,7 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 
 - SSD serial `PHYM816201EH1P9DGN` recorded 22 failed commands and 20 failed reads, with zero failed writes.
 - The last matching ESXi errors observed were on 22 October 2026 at about 20:37 EDT.
-- Counters had not increased at the last audit. Stable counters do not prove the device healthy.
+- Historical checkpoint: counters had not increased at that audit. On 1 November 2026 they increased to 23 failed commands /20 failed reads /one failed write operation. See the latest kernel-rollout/storage stop below. Stable later counters do not clear the incident.
 - Recheck the counters and vmkernel logs before storage-heavy maintenance. Plan replacement if either counter increases or matching errors return.
 
 ## Security patching
@@ -110,6 +110,12 @@ Replaced ESXI01's old User-PC.localdomain TLS certificate with an explicitly aut
 ## Private CA pilot — 1 November 2026
 
 Built the open-source private CA as a restricted pilot: offline ROOTCA01 off/disconnected, CA01 on .176, ACME issuance/renewal and corrected database name policy verified, revoked certificates rejected, and Windows online-revocation chain test passed with temporary trust removed afterward. User confirmed the router DHCP reservation. Domain DNS/GPO and production certificate enrollment are not activated. External G: backup is unavailable; encrypted archive and root PEM are now saved in V28CM02's desktop SkyGrid-CA-Recovery folder with a matching archive SHA256 and restricted ACLs. Passphrase remains separate in the protected vault; portable passphrase backup and an offline restoration test are still pending. Public certificates and [private CA runbook](../private-ca.md) are in GitHub; encrypted keys/passphrases remain protected outside Git.
+
+## Kernel rollout and new storage stop — 1 November 2026, 19:42 UTC checkpoint
+
+The user waived the current off-host-backup prerequisite specifically for GAME01/APP01. GAME01 installed and booted 7.0.0-42.42; application services and Minecraft status/world startup checks passed, but pre-stop world-save completion was not confirmed. APP01 installed the same kernel but did not reboot: the SSD guard detected **23 failed commands / 20 failed reads / one failed write operation** on serial PHYM816201EH1P9DGN (previous baseline 22/20/0). All eight APP01 containers and required services were restored on running 7.0.0-38; PostgreSQL/Nextcloud/Gitea checks passed. Git returned 200; drive/Wazuh/mail returned expected 302 redirects. The idle cron container required a targeted kill after verifying no active PHP jobs; no VM was forcibly powered off.
+
+Further package work, APP01's reboot and obsolete-kernel cleanup are stopped for storage diagnosis, workload protection and replacement planning. FailedBlocksRead/Written remain zero; cause and data-loss implications are not established. Local rollback artifacts and 7.0.0-38 fallback remain; no new independent backup was made under the exception. Wazuh now reports **1,381 Critical package findings**: GAME01/APP01 546 each, TWITCH01 246, EX01 39, UTIL01 four. Added installed-kernel detections increased the count; no blanket CVE closure is claimed. See [rollout evidence](../maintenance/2026-11-01-kernel-rollout.md). Earlier readiness statements below describe earlier checkpoints.
 
 ## Latest resumed maintenance — 1 November 2026 afternoon
 
