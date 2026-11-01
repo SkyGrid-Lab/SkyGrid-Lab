@@ -1,4 +1,8 @@
-# Completed changes through 31 October 2026
+# Completed changes through 1 November 2026
+
+## 1 November 2026
+
+- Scheduled maintenance ran 1 November: verified and repaired Linux patch selection (SEC01 wrongly entered the remote-agent playbook), with backups and syntax/service/public-route checks. Node security MSI staged and verified but not installed. Package batches deferred: active backup job, unverified independent UTIL01 recovery and ESXi TLS trust failure preventing current SSD/console checks. Wazuh Critical count remains 1,313. No package installations or restarts occurred. Full evidence: [maintenance result](maintenance/2026-11-01-vulnerability-remediation.md). One-time Codex heartbeat removed; existing server patch timers unchanged.
 
 ## 31 October 2026
 
