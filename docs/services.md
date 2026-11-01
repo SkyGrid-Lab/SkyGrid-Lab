@@ -13,6 +13,7 @@ Last live check: **20 October 2026**. “Healthy” below means the service answ
 | Pelican | https://games.skygridlab.com | Healthy; separate Pelican account |
 | Twitch miner 1 | https://twitch.skygridlab.com | Healthy; protected administration |
 | Twitch miner 2 | https://twitch2.skygridlab.com | Healthy; protected administration |
+| Wazuh security dashboard | https://security.skygridlab.com | Verified 31 October 2026; HTTPS login loads and dashboard requires authentication |
 | Authentication | https://auth.skygridlab.com | Healthy; protects selected administrative routes |
 | Monitoring and sensors | Portal Operations | Directory, mail, storage, Git, and games reported healthy |
 
