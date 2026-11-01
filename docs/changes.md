@@ -2,6 +2,8 @@
 
 ## 31 October 2026
 
+- Planned the full indexed vulnerability backlog (29,273 package findings across all severities) and created an active one-time Codex maintenance start approximately four hours after user authorization, around 02:06 EST / 07:06 UTC on 1 November. Added docs/vulnerability-maintenance-plan.md with ordered batches, preconditions, timer coordination, rollback and verification. No production packages or services were changed during scheduling/planning.
+
 - Began Wazuh-driven vulnerability remediation with a read-only live baseline: 1,313 Critical package findings / 306 distinct CVE IDs. Added a read-only exporter and [remediation runbook](vulnerability-remediation.md). Verified Linux running kernels/cached update candidates and simulated targeted kernel updates; verified UTIL01 Node 24.22.0 and Veeam binary/inventory version discrepancy. Protected baseline saved on SEC01 with mode 0600. No patches, reboots, kernel removals or service restarts occurred. Coverage and scheduled-report freshness gaps remain documented.
 
 - Published Wazuh at https://security.skygridlab.com after explicit user approval. Public Cloudflare DNS and the internal AD-integrated skygridlab.com zone point the hostname to EDGE01 (129.213.59.247). DC02 received the ForestDnsZones partition successfully and its DNS service was refreshed from AD; both domain controllers resolve the record.
