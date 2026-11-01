@@ -66,11 +66,11 @@ Protected ChatGPT01 files:
 - The credential helper also has CA01, ROOTCA01, PKI_ISSUERKEY, PKI_PROVISIONER and the interactively enrolled/validated DOMAINADMIN record. Never display their contents.
 - Runtime scripts and seed files under C:\ProgramData\SkyGrid\PKI\Build are protected implementation artifacts, not repository runbooks to rerun blindly.
 
-The documented external G: backup drive is unavailable. The user requested the encrypted recovery package on V28CM02's desktop. AD still resolves V28CM02 to 192.168.1.108, while the user supplied current IP 192.168.2.236. SMB/WinRM were unreachable from both administration machines; a Desktop Commander connection is being arranged. No desktop copy or off-ESXi recovery is claimed yet.
+The documented external G: backup drive is unavailable. At the user's request, the encrypted recovery archive and encrypted root PEM were saved on physical Dell Latitude 5491 V28CM02 (current IP 192.168.2.236) in C:\Users\admin\OneDrive\Desktop\SkyGrid-CA-Recovery through authenticated Desktop Commander connections. Archive SHA256 matches the source above. Encrypted PEM SHA256: 03127C91F0ACA7E97DCEA2A95625E58216E14ACE94969F19949674C5051C3DA4. Folder access is restricted to its local owner, Administrators and SYSTEM. README and SHA256 files accompany the archive; the passphrase was not copied. This establishes an off-ESXi encrypted file copy, not a restoration test or a portable passphrase backup. AD still holds the old .108 address; no domain DNS or workstation-trust repair was attempted.
 
 Before domain rollout:
 
-1. Complete and hash-verify the off-ESXi encrypted recovery copy. Arrange a separately recoverable passphrase and test restoration/decryption on an offline system.
+1. The off-ESXi encrypted recovery copy is hash-verified on V28CM02. Still arrange a separately recoverable passphrase and test restoration/decryption on an offline system.
 2. Verify the router reservation and prepare internal pki.ad.skygridlab.com and skygrid-ca01.ad.skygridlab.com records for .176, with exact record backups and DC replication checks.
 3. Pilot permanent root trust on UTIL01 and ChatGPT01, then create/review/link a dedicated root-trust GPO. Validate resulting policy and trust on a domain member.
 4. Provide a stable, normally validated TLS enrollment endpoint, scoped client enrollment, monitored CRL/renewal and issuer database/key backups.
