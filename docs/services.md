@@ -28,6 +28,10 @@ Minecraft connection details remain on the portal. Java and Bedrock use separate
 | Veeam / independent VM backups | No current successful reporting was verified during this audit. Treat VM workloads as lacking a verified independent backup until a fresh job and restore test are recorded |
 | Starlink telemetry | Public read-only telemetry remains part of the portal; controls require administrator authorization |
 
+## Private CA pilot — 1 November 2026
+
+SKYGRID-CA01 (192.168.1.176) runs a tested Smallstep issuing service restricted to the two administration machines. SKYGRID-ROOTCA01 is powered off with its NIC disconnected. Domain root trust and production certificate enrollment are pending verified external recovery; this service is not domain-wide yet. See [private CA runbook](private-ca.md).
+
 ## Retired or historical
 
 - **Colibri AI** and `ai.skygridlab.com` are retired. Colibri scripts remain only as historical build records.
