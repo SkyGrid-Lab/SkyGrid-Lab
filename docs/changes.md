@@ -2,6 +2,8 @@
 
 ## 31 October 2026
 
+- Began Wazuh-driven vulnerability remediation with a read-only live baseline: 1,313 Critical package findings / 306 distinct CVE IDs. Added a read-only exporter and [remediation runbook](vulnerability-remediation.md). Verified Linux running kernels/cached update candidates and simulated targeted kernel updates; verified UTIL01 Node 24.22.0 and Veeam binary/inventory version discrepancy. Protected baseline saved on SEC01 with mode 0600. No patches, reboots, kernel removals or service restarts occurred. Coverage and scheduled-report freshness gaps remain documented.
+
 - Published Wazuh at https://security.skygridlab.com after explicit user approval. Public Cloudflare DNS and the internal AD-integrated skygridlab.com zone point the hostname to EDGE01 (129.213.59.247). DC02 received the ForestDnsZones partition successfully and its DNS service was refreshed from AD; both domain controllers resolve the record.
 - Activated the validated persistent Caddy route on EDGE01 with a graceful reload. Path: public HTTPS -> EDGE Caddy -> WireGuard/APP01's scoped source-NAT/forwarding -> SEC01 192.168.1.158:443. Caddy trusts /etc/caddy/trust/wazuh-root-ca.pem and validates the origin certificate's 127.0.0.1 IP SAN; TLS verification remains enabled. Wazuh's own login is retained; no indexer, manager API, or agent ports were published.
 - Caddy obtained a public certificate. Verified root HTTP302 to login, login HTTP200, protected /app/wazuh HTTP302 to login, and the actual browser login page. Git returned 200; drive/games/Twitch/mail returned their expected 302 redirects and Autodiscover returned unauthenticated 401. No server reboot occurred.
