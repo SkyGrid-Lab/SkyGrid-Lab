@@ -103,6 +103,11 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 
 The earlier EX01 tunnel proposal was never activated. Wazuh uses the Oracle EDGE application gateway; Exchange remains independent of this route.
 
+## Authorized maintenance start — 31 October 2026
+
+- User authorized planning the full vulnerability backlog and starting implementation four hours later. One-time Codex maintenance wake-up is active in this chat for approximately 02:06 EST / 07:06 UTC on 1 November; necessary planned graceful restarts are within that maintenance scope.
+- Follow [the complete staged maintenance plan](../vulnerability-maintenance-plan.md). Verify backups/storage/access, coordinate the existing 03:22 EST Linux timer, then Node.js and a Linux pilot before serial rollout. Exchange/Veeam require verified applicability and recovery before installation. No production package changes have been made in the planning session.
+
 ## Vulnerability remediation baseline — 31 October 2026
 
 - [Runbook and first batches](../vulnerability-remediation.md); read-only exporter: `scripts/security/export-wazuh-critical.py`.
