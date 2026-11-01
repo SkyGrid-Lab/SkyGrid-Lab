@@ -109,7 +109,7 @@ Replaced ESXI01's old User-PC.localdomain TLS certificate with an explicitly aut
 
 ## Private CA pilot — 1 November 2026
 
-Built the open-source private CA as a restricted pilot: offline ROOTCA01 off/disconnected, CA01 on .176, ACME issuance/renewal and corrected database name policy verified, revoked certificates rejected, and Windows online-revocation chain test passed with temporary trust removed afterward. User confirmed the router DHCP reservation. Domain DNS/GPO and production certificate enrollment are not activated. External G: backup is unavailable; requested V28CM02 desktop recovery copy is pending a reachable Desktop Commander device. Public certificates and [private CA runbook](../private-ca.md) are in GitHub; encrypted keys/passphrases remain protected outside Git.
+Built the open-source private CA as a restricted pilot: offline ROOTCA01 off/disconnected, CA01 on .176, ACME issuance/renewal and corrected database name policy verified, revoked certificates rejected, and Windows online-revocation chain test passed with temporary trust removed afterward. User confirmed the router DHCP reservation. Domain DNS/GPO and production certificate enrollment are not activated. External G: backup is unavailable; encrypted archive and root PEM are now saved in V28CM02's desktop SkyGrid-CA-Recovery folder with a matching archive SHA256 and restricted ACLs. Passphrase remains separate in the protected vault; portable passphrase backup and an offline restoration test are still pending. Public certificates and [private CA runbook](../private-ca.md) are in GitHub; encrypted keys/passphrases remain protected outside Git.
 
 ## Latest maintenance result — 1 November 2026
 
