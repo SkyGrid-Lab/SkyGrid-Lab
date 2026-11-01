@@ -41,6 +41,25 @@ Between GAME01's completed reboot and APP01's pre-reboot check, SSD serial PHYM8
 
 APP01's root filesystem remains writable and sampled guest kernel logs show no storage/filesystem errors. This does not clear the host storage event or prove absence of data loss. The first failed-write operation is a new event; the 22/20 baseline must not be silently reset. Package work and kernel cleanup are stopped pending storage diagnosis, workload protection and replacement planning. The backup repository and guests share DATASTORE; no independent recoverability is established.
 
+### Storage log classification
+
+The active ESXi vmkernel log confirms **2026-11-01 19:19:33.350 UTC (14:19:33 EST)**: command **0x2a** failed against serial **PHYM816201EH1P9DGN**, path **vmhba0:C0:T1:L0**, with H:0x0 D:0x2 P:0x0 and sense **0x4/0x44/0x0**. Broadcom classifies this sense as **Hardware Error / Internal Target Failure** ([vendor explanation](https://knowledge.broadcom.com/external/article/401022/cannot-create-a-vmfs-datastore-on-local.html)). This is confirmed host storage evidence; it does not isolate the SSD, controller, connection or firmware as the root cause, nor establish permanent data corruption.
+
+The same datastore's SSD ending 00CQ has an older **27 October 02:04:55 UTC** read-command failure (0x28), also sense 0x4/0x44. Current counters across the four extents:
+
+| SSD serial | Failed commands | Failed reads | Failed writes |
+| --- | ---: | ---: | ---: |
+| PHYM816201EH1P9DGN | 23 | 20 | 1 |
+| PHYM8162006C1P9DGN | 2 | 0 | 0 |
+| PHYM816200CQ1P9DGN | 4 | 2 | 0 |
+| PHYM816200E61P9DGN | 2 | 0 | 0 |
+
+All four currently report zero failed blocks read/written. The older second-device error is not evidence of a new increase during this batch. A 31 October log entry also reported a DATASTORE file IO out-of-space event; current free space was previously verified around 5.65 TB, so the historical event's scope/cause needs separate investigation.
+
+Diagnostics used authenticated, certificate-validated vSphere APIs; ESXi SSH was not enabled. DiagnosticManager reads require a null host argument when connected directly to ESXi and return at most 1,000 lines per page; initial boot-log pages were not treated as current storage evidence. Latest log endpoint was line 68,131.
+
+**Required next action:** provide independent recovery capacity and arrange diagnosis/replacement of the shared storage path before discretionary package/reboot work. Do not remove or reformat an extent of the spanned DATASTORE in place; plan a verified workload migration/recovery procedure first.
+
 ## Refreshed Wazuh evidence
 
 Protected snapshot on SEC01: /var/lib/skygrid-security/reports/vulnerability-kernel-rollout-20261101.json, captured **2026-11-01 19:42:24 UTC**.
@@ -49,7 +68,7 @@ Critical package findings: **1,381** (GAME01 546, APP01 546, TWITCH01 246, EX01 
 
 ## Next work
 
-1. Diagnose the new SSD counter event, protect workloads and plan replacement; current evidence does not establish media corruption versus a transient command failure.
+1. Diagnose the confirmed hardware/internal-target write failure, protect workloads and plan replacement/migration; exact hardware root cause and any permanent data loss are not established.
 2. Resume APP01's pending reboot only after the new hardware condition is resolved or separately assessed; preserve 38 fallback.
 3. Correct Minecraft wrapper shutdown and cron signal handling in separate changes.
 4. Reassess exact obsolete kernels only after storage and boot health permit, then refresh Wazuh.
