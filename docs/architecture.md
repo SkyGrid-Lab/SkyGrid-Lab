@@ -1,8 +1,10 @@
 # Current architecture and access
 
-Last reconciled: **20 October 2026**.
+Base topology reconciled: **20 October 2026**; Wazuh access verified **31 October 2026**.
 
-Public HTTPS reaches Oracle EDGE at `129.213.59.247`. EDGE exposes selected services and forwards private traffic across the infrastructure tunnel. Public browser users do not need a client VPN. Administrative routes retain their own authentication requirements.
+Application HTTPS reaches Oracle EDGE at `129.213.59.247`. EDGE exposes selected services and forwards private traffic across the infrastructure tunnel. Public browser users do not need a client VPN. Administrative routes retain their own authentication requirements.
+
+Mail and Autodiscover HTTPS use the separate Cloudflare connector on EX01. Wazuh at `security.skygridlab.com` uses EDGE Caddy and the scoped APP01 private transit to SEC01 HTTPS443, with the private CA and origin certificate name verified. Public and internal DNS point this hostname to EDGE; Wazuh authentication remains required.
 
 ## Active systems
 
@@ -15,6 +17,7 @@ Public HTTPS reaches Oracle EDGE at `129.213.59.247`. EDGE exposes selected serv
 | SKYGRID-GAME01 | `192.168.1.157` | Pelican and Minecraft workloads |
 | TWITCH01 | `192.168.1.35` | Two Twitch miner instances |
 | ESXI01 | `192.168.1.137` | Current standalone hypervisor and direct management interface |
+| SKYGRID-SEC01 | `192.168.1.158` | Wazuh manager, indexer and dashboard; only the authenticated dashboard is published through EDGE |
 | EDGE01 | public `129.213.59.247` | HTTPS gateway, mail edge and private tunnel endpoint |
 
 ## Unavailable, retired or unverified components
