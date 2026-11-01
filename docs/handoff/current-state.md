@@ -103,6 +103,17 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 
 The earlier EX01 tunnel proposal was never activated. Wazuh uses the Oracle EDGE application gateway; Exchange remains independent of this route.
 
+## Vulnerability remediation baseline — 31 October 2026
+
+- [Runbook and first batches](../vulnerability-remediation.md); read-only exporter: `scripts/security/export-wazuh-critical.py`.
+- Verified 1,313 indexed Critical package findings / 306 distinct CVEs. APP01/GAME01/TWITCH01 each contribute 423 kernel package findings; EX01 contributes 39 findings across three CVEs; UTIL01 contributes five across three CVEs.
+- Node.js 24.22.0 is installed on UTIL01; upstream 24.22.1 fixes the reported Brotli CVE. Its running processes support remote administration, so preserve independent access and plan process restarts.
+- Veeam component inventory reports 12.3.2.3617 while observed service/manager binaries and main product report 12.3.2.4934; reconcile all components before claiming resolution or reinstalling.
+- Linux targeted kernel-update simulation succeeded using cached Ubuntu candidates (running 7.0.0-38, candidate 7.0.0-42); vendor CVE coverage, fresh metadata, backup/storage checks and serial boot validation remain required.
+- Protected full baseline: `/var/lib/skygrid-security/reports/vulnerability-baseline-20261031.json` (0600) on SEC01. No patches, reboots or package removals were performed during this assessment.
+- Seven remote agents are Active; SEC01 is local, but has no records in this vulnerability state index. EDGE01, ESXi and ChatGPT01 are absent from the enrolled agent list; do not interpret missing findings as clean coverage.
+- Timer last trigger says 25 October, while successful-report symlink is still 22 October; investigate scheduled-run reporting before relying on historical success.
+
 ## Last verified service state
 
 - Monitoring reported healthy directory, mail, storage, Git, and games on 24 October 2026.
