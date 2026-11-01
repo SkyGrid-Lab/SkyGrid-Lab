@@ -103,6 +103,10 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 
 The earlier EX01 tunnel proposal was never activated. Wazuh uses the Oracle EDGE application gateway; Exchange remains independent of this route.
 
+## ESXi certificate trust restored — 1 November 2026
+
+Replaced ESXI01's old User-PC.localdomain TLS certificate with an explicitly authorized, correctly named standalone self-signed certificate (FQDN/short name/IP SANs), and installed exact public-certificate trust on UTIL01 and ChatGPT01. Fresh HTTPS by IP/FQDN passes on both; PowerCLI connects with certificate action Fail and all nine VMs remain powered on. Host-local certificate/key rollback copies retained, host config persisted, SSH stopped/TCP22 closed, no host/VM reboot. Management certificate blocker resolved; no security packages patched in this change. See [certificate register](../certificate-trust.md) and the public PEM under config/certificates. Certificate expires 3 February 2029. Earlier trust-blocked maintenance statements below are historical; continue verifying remaining patch prerequisites.
+
 ## Latest maintenance result — 1 November 2026
 
 Scheduled maintenance ran 1 November: verified and repaired Linux patch selection (SEC01 wrongly entered the remote-agent playbook), with backups and syntax/service/public-route checks. Node security MSI staged and verified but not installed. Package batches deferred: active backup job, unverified independent UTIL01 recovery and ESXi TLS trust failure preventing current SSD/console checks. Wazuh Critical count remains 1,313. No package installations or restarts occurred. Full evidence: [maintenance result](../maintenance/2026-11-01-vulnerability-remediation.md). The one-time heartbeat is removed; previous active-schedule statements below are historical. Existing server patch timers remain configured. Revalidate backup completion and ESXi trust before package maintenance.
