@@ -1,5 +1,7 @@
 # Management certificate trust
-Verified 1 November 2026, approximately 16:30 UTC / 11:30 EST.
+Domain enrollment verified **3 November 2026**. UTIL01/DC01/DC02/EX01 now use private-CA management certificates with tested automatic renewal; DC LDAP/GC TLS also passed. See the [active certificate table and rollback](maintenance/2026-11-03-domain-certificates.md). Root/intermediate distribution uses the dedicated domain GPO; no NTAuth change. Use FQDNs for these management endpoints.
+
+The ESXi details below record its retained standalone certificate; it is now distributed through the same verified domain trust policy in addition to the original direct admin trust.
 
 ## ESXI01
 - Management host: `ESXI01.ad.skygridlab.com`, IP `192.168.1.137`.
@@ -13,11 +15,11 @@ Verified 1 November 2026, approximately 16:30 UTC / 11:30 EST.
 - Public certificate: [PEM](../config/certificates/esxi01-standalone-20261101.pem). No private key is in Git.
 
 ## Trust installation and verification
-Installed only the public host certificate into LocalMachine Root on UTIL01 and ChatGPT01. Copies are under `C:\ProgramData\SkyGrid\Certificates\ESXI01-20261101\esxi01-standalone.cer`; pre-change root thumbprint inventories are alongside them.
+Initially installed only the public host certificate into LocalMachine Root on UTIL01 and ChatGPT01. The subsequent domain GPO and V28CM02 trust deployment extended this exact-host trust. Copies are under `C:\ProgramData\SkyGrid\Certificates\ESXI01-20261101\esxi01-standalone.cer`; pre-change root thumbprint inventories are alongside them.
 A vendor-style staged CA/leaf chain was evaluated but not activated because Windows reported unknown revocation status. Its temporary CA trust was removed; the final exact self-signed host certificate passed normal X509Chain.Build on both Windows hosts. The legacy vCenter CA was retained.
 
 Fresh HTTPS requests to both IP and FQDN returned HTTP 200 from both administration machines. ChatGPT01 PowerCLI connected successfully with `InvalidCertificateAction=Fail` and enumerated the host and all nine powered-on VMs. No generic Ignore setting, hostname bypass, or permanent PowerCLI certificate exception was required.
-Other computers and devices do not automatically inherit this private trust. Independently verify the SHA256 value before installing the public certificate elsewhere.
+Domain members now inherit this exact-host trust through the dedicated GPO. Non-domain devices still need explicit verified trust. Independently verify the SHA256 value before installing the public certificate elsewhere.
 
 ## Host change and rollback
 - Backups remain **on ESXi only**, under `/vmfs/volumes/DATASTORE/.skygrid-cert-backups/20261101/before/`: original rui.crt, rui.key and castore.pem. Directory mode 0700; private key restricted to root.
