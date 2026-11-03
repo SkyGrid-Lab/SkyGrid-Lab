@@ -1,6 +1,6 @@
 # Current service directory
 
-Last live check: **20 October 2026**. “Healthy” below means the service answered its expected HTTP or monitoring check during that verification; it is not a permanent guarantee.
+Latest service maintenance: **3 November 2026**; see [installed patches and validation](maintenance/2026-11-03-service-patches-deployed.md). Baseline service-directory audit: **20 October 2026**. “Healthy” below means the service answered its expected HTTP or monitoring check during that verification; it is not a permanent guarantee.
 
 ## User-facing services
 
@@ -25,7 +25,7 @@ Minecraft connection details remain on the portal. Java and Bedrock use separate
 | --- | --- |
 | ESXI01 | Direct interface at `https://192.168.1.137/ui/` answered successfully from the management LAN |
 | VCSA01 / public vCenter route | Not reachable during the 20 October audit; use ESXI01 directly until vCenter is intentionally restored |
-| Veeam / independent VM backups | ESXi certificate connection refreshed and inventory/host rescan verified 3 November. Latest backup retries failed before that repair; a new successful independent backup/restore remains unverified. Shared-storage protection hold remains; see service patching report |
+| Veeam / independent VM backups | ESXi certificate connection refreshed and inventory/host rescan verified 3 November. Latest backup retries failed before that repair; a new successful independent backup/restore remains unverified. User authorized continued patching despite the storage incident; see current deployment evidence |
 | Starlink telemetry | Public read-only telemetry remains part of the portal; controls require administrator authorization |
 
 ## Private domain CA — verified 3 November 2026
