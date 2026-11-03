@@ -15,7 +15,7 @@ This guide contains current, safe operating rules. Files under `scripts/`, `work
 - Portal, mail, files, Git, Pelican, and both Twitch routes should answer HTTPS checks.
 - The monitoring API should report `directory`, `mail`, `storage`, `git`, and `games` healthy.
 - AD replication must show zero failures between DC01 and DC02.
-- Exchange required services must be running and the transport queue should normally be empty.
+- Exchange required services must be running, the transport queue should normally be empty, and production mailbox connectivity must pass. A mounted database flag, running Store service or OWA login page alone is not proof of mailbox delivery. See the [3 November Store/MAPI incident](incidents/2026-11-03-mailbox-connectivity.md).
 - ESXI01 is currently managed directly at `https://192.168.1.137/ui/`; do not assume VCSA is available.
 
 ## Identity, DNS and Windows servers
