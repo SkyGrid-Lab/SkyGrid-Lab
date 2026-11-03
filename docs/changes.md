@@ -1,4 +1,9 @@
-# Completed changes through 1 November 2026
+# Completed changes through 3 November 2026
+
+## 3 November 2026
+
+- Completed the authorized domain TLS rollout begun on 1 November: private-CA RDP/WinRM certificates and tested automatic renewal on UTIL01/DC01/DC02/EX01, plus DC LDAP/GC TLS. Published domain trust/internal CA DNS and updated application/container LDAP trust without weakening verification. Gitea LDAP-source authentication and Nextcloud LDAP tests passed; public site certificates and Exchange bindings were retained. EX01 uses a native-CSR renewal service after PFX-import/new-task errors; its real renewal passed. No server reboot or package update. See [deployment, evidence and rollback](maintenance/2026-11-03-domain-certificates.md).
+- Saved a consistent updated encrypted issuer snapshot on V28CM02; hash, decryption and required archive contents passed there. Root-key recovery/public-key matching passed previously; full isolated CA restore/portable recovery remain open. SSD counters stayed 23/20/1 and the patch/reboot hold remains.
 
 ## 1 November 2026
 
