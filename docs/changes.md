@@ -2,6 +2,8 @@
 
 ## 3 November 2026
 
+- Resumed service-remediation readiness: live index 781 Critical /6,173 High /20,891 total findings; 97.4% of total are kernel-image detections. Fixed Veeam's verified ESXi certificate mismatch with the supported same-host connection refresh; fresh inventory/host rescan passed. Staged signature/hash-verified Python 3.15.2 and .NET 8.0.33 upgrade/rollback media. No new packages/reboots; storage and independent-recovery gates remain. User confirmed Exchange 2019 licensing only. Published [3–8 November execution order, evidence and blockers](maintenance/2026-11-03-service-patching.md) and public installer manifest; no scanner suppression or inventory falsification.
+
 - Restored Exchange mailbox access and delivered all four original queued messages (DELIVER records, zero queues, MAPI and Test-Mailflow Success). EX01 matches Microsoft's KB5126655/RPC issue. Backed up the RPC setting, staged DWORD EpmapSavedContextCap=65536, and gracefully restarted Health Manager only; Store/Transport stayed running. No reboot/database repair. The vendor-required reboot and long-term mitigation validation remain pending storage/recovery readiness; [evidence, rollback and remaining activation](incidents/2026-11-03-mailbox-connectivity.md).
 
 - Post-certificate checks found a separate mailbox-delivery incident: four queued messages, production database Mounted=true but MAPI connectivity failing, required services/worker running. Public/transport certificate identity remains unchanged. No database or Exchange recovery mutation was attempted; [incident and recovery boundary](incidents/2026-11-03-mailbox-connectivity.md) records the unresolved state.
