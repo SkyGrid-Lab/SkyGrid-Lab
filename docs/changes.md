@@ -2,6 +2,8 @@
 
 ## 3 November 2026
 
+- Restored Exchange mailbox access and delivered all four original queued messages (DELIVER records, zero queues, MAPI and Test-Mailflow Success). EX01 matches Microsoft's KB5126655/RPC issue. Backed up the RPC setting, staged DWORD EpmapSavedContextCap=65536, and gracefully restarted Health Manager only; Store/Transport stayed running. No reboot/database repair. The vendor-required reboot and long-term mitigation validation remain pending storage/recovery readiness; [evidence, rollback and remaining activation](incidents/2026-11-03-mailbox-connectivity.md).
+
 - Post-certificate checks found a separate mailbox-delivery incident: four queued messages, production database Mounted=true but MAPI connectivity failing, required services/worker running. Public/transport certificate identity remains unchanged. No database or Exchange recovery mutation was attempted; [incident and recovery boundary](incidents/2026-11-03-mailbox-connectivity.md) records the unresolved state.
 
 - Completed the authorized domain TLS rollout begun on 1 November: private-CA RDP/WinRM certificates and tested automatic renewal on UTIL01/DC01/DC02/EX01, plus DC LDAP/GC TLS. Published domain trust/internal CA DNS and updated application/container LDAP trust without weakening verification. Authenticated Gitea API access for an LDAP-linked account and Nextcloud LDAP tests passed; public site certificates and Exchange bindings were retained. EX01 uses a native-CSR renewal service after PFX-import/new-task errors; its real renewal passed. No server reboot or package update. See [deployment, evidence and rollback](maintenance/2026-11-03-domain-certificates.md).
