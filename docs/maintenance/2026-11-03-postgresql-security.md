@@ -1,6 +1,6 @@
 # PostgreSQL security maintenance — 3 November 2026
 
-## In progress — rollback verified, installer launched
+## Verified result — 23:57 UTC
 
 Authorized continuation of planned service patching under the user's existing SSD-risk exception. Exact target: UTIL01 PostgreSQL **15.18 → 15.19-5**, same major branch; Veeam product remains 12.3.2.4934. Do not overlap installers or run another maintenance controller.
 
@@ -23,6 +23,20 @@ Official get.enterprisedb.com PostgreSQL downloads, valid EnterpriseDB Corporati
 
 A slow initial PowerShell download was canceled; a bounded curl download succeeded. No package installer was canceled. Installer arguments follow the vendor's unattended procedure, excluding pgAdmin and Stack Builder.
 
-## Completion checks pending
+## Completion checks passed
 
-Installer exit and actual SQL version, graceful boot, Veeam original services/job schedules, database/extensions, backup inventory, SMTP bridge, monitoring/public routes, Wazuh active/fresh inventory and exact findings comparison. No finding closure claimed yet. If installation/database validation fails, inspect the saved result/error before any retry; retain archive and old installer. Restore original enabled jobs/configuration only after database/Veeam health is established.
+Installer exit **0**. Actual SQL reports PostgreSQL **15.19**, and refreshed package inventory reports **15.19-5**. Graceful reboot completed at **23:51:24 UTC**. Original Veeam running services, nightly job enabled state and encrypted configuration-backup schedule restored; one-time installer task removed. Veeam hierarchy/rescan passes (host +11 VMs), and a **new encrypted configuration backup after the update succeeded**: SKYGRID-UTIL01_2026-11-03_18-56-57.bco, 421,732 bytes.
+
+Existing SMTP listener startup issue recurred after reboot: WireGuard ready, IP Helper running, listener absent. Refreshing IP Helper restored the existing bridge and SMTP220 greeting; no routing change. All five monitoring groups healthy, public security/mail/drive/games302 and Git200, Exchange MAPI Success and queues empty, all seven Wazuh agents Active. No optional Wazuh restart or forced service/process stop.
+
+Initial reboot validation compared UTC-deserialized JSON with local wall-clock DateTime and falsely rejected the new boot. Both operands are now normalized to UTC; no second reboot occurred. Postcheck exit0 at23:54:18 UTC.
+
+Fresh Wazuh export **/var/lib/skygrid-security/reports/service-patch-after-20261103T235341Z.json**: **23,952 total; 884 Critical /7,011 High /4,262 Medium /834 Low /10,961 unrated**. All **26 PostgreSQL findings cleared (17 High /6 Medium /3 Low)**. Cumulative across this evening's runtime/Tools/PostgreSQL work: **54 closed, zero added**, 35 High /15 Medium /4 Low. Critical count remains884; no suppression or inventory edits.
+
+## Linux follow-up
+
+Successfully refreshed official Ubuntu metadata serially on SEC01 and APP01/GAME01/TWITCH01. No newer configured kernel candidate: SEC01 installed/running6.8.0-147; other three installed7.0.0-42.42, with GAME/TWITCH running42 and APP still38 pending activation. SEC01 ansible-core/python3-pip/python3-wheel candidates equal installed versions. No available kernel upgrade claimed for unresolved Critical detections; retain running/fallback images.
+
+## Historical completion checklist (now passed)
+
+Installer exit and actual SQL version, graceful boot, Veeam original services/job schedules, database/extensions, backup inventory, SMTP bridge, monitoring/public routes, Wazuh active/fresh inventory and exact findings comparison. Closure now confirmed by the version/inventory evidence above. If installation/database validation fails, inspect the saved result/error before any retry; retain archive and old installer. Restore original enabled jobs/configuration only after database/Veeam health is established.
