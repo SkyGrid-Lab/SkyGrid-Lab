@@ -17,7 +17,7 @@ UTIL01 protected C:\ProgramData\SkyGrid\Maintenance\UTIL01-Runtimes-20261103 con
 
 No package transactions overlapped. The Windows Installer service remained running after Python, but its InProgress registry key was absent and execution mutex unheld; process existence alone was corrected as an overly broad concurrency guard. No installer process was killed.
 
-## Next serial batch
+## Initial next-batch checkpoint (superseded by verified results below)
 
 DC02 VMware Tools 12.5.4 security pilot is prepared with configuration/registry/driver/network inventory, retained 12.5.1 installer and a ChatGPT01 backup copy. AD replication has zero failures; ESXi certificate validation remains Fail and authenticated guest operations work. A guest-local one-time task couples installation with a graceful reboot to handle possible VMXNET3 network interruption. Verify its completed result, running version, services, replication and fresh findings before any further host.
 
@@ -30,3 +30,7 @@ Installed VMware Tools **12.5.1 build 24649672 → 12.5.4 build 24964629**, sign
 Wazuh refresh at 23:12:50 UTC shows four additional findings gone: total **23,986**, High **7,034**, Medium **4,270**, Critical still **884**. This brings observed closure to **20** package findings (12 High /7 Medium /1 Low). DC01 is next, serially.
 
 Vendor installation/restart guidance: [Broadcom KB376237](https://knowledge.broadcom.com/external/article/376237/installing-vmware-tools-on-a-vmware-vsph.html); [VMXNET3 interruption/restart guidance KB446180](https://knowledge.broadcom.com/external/article/446180/virtual-machine-experiences-immediate-ne.html). The task couples suppressed installer reboot with a local graceful reboot in the same execution block. Retained installer/configuration/registry/network/driver rollback material is protected under DC02-Tools-20261103 on DC02 and DC02-ToolsRecovery-20261103 on ChatGPT01; same storage failure domain.
+
+## DC01 Tools — verified 23:15 UTC
+
+Installed the same verified Tools 12.5.4 build 24964629, installer exit 0, graceful reboot to 23:14:34 UTC. WinRM TLS and ESXi guest operations work. Required services and dcdiag checks pass; replication zero failures in both directions. One-time task removed; Wazuh refreshed. Protected targeted rollback resources retained on DC01 and ChatGPT01 under corresponding DC01-Tools directories. UTIL01 is next only after confirming no active Veeam/patch transaction.
