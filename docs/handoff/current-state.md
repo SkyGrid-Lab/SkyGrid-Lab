@@ -12,6 +12,10 @@ User explicitly instructed: "Continue working, disregard the ssd issue." Continu
 
 Installed UTIL01 Python 3.15.2/.NET 8.0.33 and Tools 12.5.4 on DC02/DC01/UTIL01 serially; graceful restarts verified. Refreshed Wazuh: 23,978 total, 884 Critical /7,028 High; 28 findings cleared (18 High /9 Medium /1 Low), Critical unchanged. All seven agents Active; directory diagnostics/replication, monitoring, public routes, Exchange MAPI/queues and Veeam rescan pass. Existing SMTP listener restored after boot by refreshing IP Helper once WireGuard was ready; no routing changes. Wazuh slow stop recovered with normal start. Same-domain targeted rollback copies retained. Next: Veeam/PostgreSQL configuration/database backup and applicability batch, separate EX01/Exchange licensed path, Linux vendor-fix/pending activation and coverage work. User's SSD exception supersedes older blanket holds. [Evidence and next batches](../maintenance/2026-11-03-service-patches-deployed.md).
 
+## PostgreSQL batch completed — 3 November 2026, 23:57 UTC
+
+UTIL01 PostgreSQL 15.18 →15.19-5 installed, actual SQL/new boot verified. Original Veeam services/schedules restored; fresh encrypted configuration backup and inventory rescan succeed. Logical/config backups and stopped-cluster archive hash-verified on UTIL01/ChatGPT01 (same ESXi domain). All seven agents Active; mail/bridge/monitoring/public checks pass. Wazuh: 26 more findings cleared (17 High /6 Medium /3 Low); total23,952, Critical884 /High7,011. Evening cumulative54 cleared, zero added. Fresh Ubuntu metadata offers no newer configured kernel; APP01 remains38 with42 installed pending activation. [Evidence](../maintenance/2026-11-03-postgresql-security.md).
+
 ## Infrastructure
 
 - Primary virtualization host: `ESXI01.ad.skygridlab.com` / `192.168.1.137`.
