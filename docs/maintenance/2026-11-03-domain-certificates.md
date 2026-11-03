@@ -46,7 +46,7 @@ Exchange's public IIS certificate remains AD05169BEC79CDD40233E41E5597ED9CCA7BD2
 
 Authelia previously trusted DC01's old self-signed certificate directly. Added the new root alongside its old anchor and restarted only the authentication container normally. LDAP TLS verification/server name checking remains enabled. Its readiness passed after the DC01 certificate change.
 
-Gitea, Nextcloud and cron also had baked-in LDAP trust. Added the new root to their current trust stores and retained their old anchors. Gitea restarted normally; Nextcloud reloaded Apache gracefully. Verified authenticated Gitea API access through LDAP source 1 and Nextcloud's ldap:test-config s01. Nextcloud retained turnOffCertCheck=0.
+Gitea, Nextcloud and cron also had baked-in LDAP trust. Added the new root to their current trust stores and retained their old anchors. Gitea restarted normally; Nextcloud reloaded Apache gracefully. Verified authenticated Gitea API access for an LDAP-linked account (source 1) and Nextcloud's ldap:test-config s01. Nextcloud retained turnOffCertCheck=0.
 
 Persistence was completed on 3 November:
 - Public trust files under /opt/skygrid/pki-trust.
@@ -75,3 +75,7 @@ The original root archive/hash remains recorded in the [CA runbook](../private-c
 All nine public service HTTPS names passed normal TLS validation. UTIL01's monitoring API certificate passed locally using files.skygridlab.com; its direct LAN connection from ChatGPT01 timed out, so that timeout was not represented as a certificate failure. ESXi's valid standalone certificate remains unchanged and domain-trusted; its CA enrollment/automatic replacement is separate future work.
 
 ROOTCA01 remained off with its NIC disconnected. SSD counters stayed **23 failed commands /20 failed reads /one failed write**, with zero failed blocks reported. The storage incident is not cleared; package/reboot maintenance remains paused. CA file recovery does not establish full VM/application recoverability.
+
+## Separate mailbox postcheck incident
+
+Subsequent read-only checks found four delivery messages in Retry: the production database reports Mounted=true but MAPI connectivity fails, despite required services/worker running. Internal transport still uses public certificate AD05169BEC79CDD40233E41E5597ED9CCA7BD2CF and Default Frontend retains its existing public TLS identity. No database/Exchange recovery change occurred. This limits mail-health claims; see [incident evidence](../incidents/2026-11-03-mailbox-connectivity.md).
