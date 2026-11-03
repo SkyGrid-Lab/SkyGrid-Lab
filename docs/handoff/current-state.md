@@ -8,6 +8,10 @@ This is the sanitized operational handoff for a new administrator or agent. It i
 
 User explicitly instructed: "Continue working, disregard the ssd issue." Continue authorized service patching despite the recorded SSD incident; do not keep using that incident as a blanket stop. Begin with reversible UTIL01 Python/.NET maintenance, current configuration/file backups, retained verified rollback installers, independent ChatGPT01 administration and serial validation. Available copies on UTIL01/ChatGPT01 share the ESXi failure domain and must not be described as independent recovery. The physical backup destination remains offline. Preserve data, avoid forced power operations/simultaneous reboots, coordinate active jobs, and retain vendor applicability/licensing requirements (including Exchange 2019-only entitlement). Record installed/running versions and refreshed findings after each batch.
 
+## Runtime patches deployed — 3 November 2026, 23:10 UTC
+
+UTIL01 Python 3.15.2 and all three .NET shared runtimes 8.0.33 installed and validated without reboot. Wazuh refreshed: 16 findings cleared (9 High /6 Medium /1 Low), total 23,990; Critical remains 884. Monitoring reports all five groups healthy; Exchange MAPI passes. Targeted rollback copies verified on UTIL01 and ChatGPT01, sharing ESXi storage. DC02 Tools security pilot is now running with a guest-local graceful restart; verify outcome before any following host. [Deployment evidence](../maintenance/2026-11-03-service-patches-deployed.md).
+
 ## Infrastructure
 
 - Primary virtualization host: `ESXI01.ad.skygridlab.com` / `192.168.1.137`.
