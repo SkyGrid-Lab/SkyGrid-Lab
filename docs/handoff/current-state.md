@@ -107,9 +107,13 @@ The earlier EX01 tunnel proposal was never activated. Wazuh uses the Oracle EDGE
 
 Replaced ESXI01's old User-PC.localdomain TLS certificate with an explicitly authorized, correctly named standalone self-signed certificate (FQDN/short name/IP SANs), and installed exact public-certificate trust on UTIL01 and ChatGPT01. Fresh HTTPS by IP/FQDN passes on both; PowerCLI connects with certificate action Fail and all nine VMs remain powered on. Host-local certificate/key rollback copies retained, host config persisted, SSH stopped/TCP22 closed, no host/VM reboot. Management certificate blocker resolved; no security packages patched in this change. See [certificate register](../certificate-trust.md) and the public PEM under config/certificates. Certificate expires 3 February 2029. Earlier trust-blocked maintenance statements below are historical; continue verifying remaining patch prerequisites.
 
-## Mail delivery incident — 3 November 2026
+## Mail delivery recovery — 3 November 2026, 06:36 UTC
 
-Certificate renewal/TLS verification passed, but mailbox delivery is not healthy: four messages remain in EX01 Retry queue 3. MailboxDatabase01 serves six mailboxes and reports Mounted=true while MAPI connectivity fails with MailboxOfflineException; required services and Store worker run. Transport/public IIS certificates remain the existing public identity. No database remount/repair or Exchange restart was attempted. Validate recovery and investigate Store/RPC/Windows errors; see [incident evidence](../incidents/2026-11-03-mailbox-connectivity.md). The SSD/independent-backup limitations remain open.
+Mailbox connectivity and delivery are restored. EX01 has affected Windows Server 2022 update KB5126655, no prior RPC cap, ec=1142/0x6D8 and event 1006: consistent with Microsoft's October RPC Endpoint Mapper issue. Backed up the RPC registry state, set EpmapSavedContextCap DWORD 65536, and gracefully restarted only Health Manager. Store/Transport stayed running; no reboot, database repair/remount or mail-routing/certificate change occurred.
+
+All four original queued messages have DELIVER records, both queues are empty, repeated MAPI tests and Test-Mailflow pass, and required services run. The registry mitigation is **staged, not confirmed active**: Microsoft's prescribed server reboot remains pending the storage/recovery hold. Do not claim recurrence prevention or configure blind periodic service restarts. See [recovery evidence and rollback](../incidents/2026-11-03-mailbox-connectivity.md).
+
+Latest Veeam retry is Failed with unavailable/skipped VM reports; independent current mailbox recovery remains unverified. SSD ...1EH remains 23/20/1; additional datastore/other-extent errors are recorded in the incident. Protect storage and validate recovery before the controlled EX01 restart, then recheck actual mailbox delivery and event/queue trends.
 
 ## Domain CA enrollment completed — 3 November 2026
 
