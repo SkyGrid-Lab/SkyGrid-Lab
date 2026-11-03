@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## Authorized maintenance exception — 3 November 2026
+
+User explicitly instructed: "Continue working, disregard the ssd issue." Continue authorized service patching despite the recorded SSD incident; do not keep using that incident as a blanket stop. Begin with reversible UTIL01 Python/.NET maintenance, current configuration/file backups, retained verified rollback installers, independent ChatGPT01 administration and serial validation. Available copies on UTIL01/ChatGPT01 share the ESXi failure domain and must not be described as independent recovery. The physical backup destination remains offline. Preserve data, avoid forced power operations/simultaneous reboots, coordinate active jobs, and retain vendor applicability/licensing requirements (including Exchange 2019-only entitlement). Record installed/running versions and refreshed findings after each batch.
+
 ## Infrastructure
 
 - Primary virtualization host: `ESXI01.ad.skygridlab.com` / `192.168.1.137`.
