@@ -28,9 +28,9 @@ Minecraft connection details remain on the portal. Java and Bedrock use separate
 | Veeam / independent VM backups | No current successful reporting was verified during this audit. Treat VM workloads as lacking a verified independent backup until a fresh job and restore test are recorded |
 | Starlink telemetry | Public read-only telemetry remains part of the portal; controls require administrator authorization |
 
-## Private CA pilot — 1 November 2026
+## Private domain CA — verified 3 November 2026
 
-SKYGRID-CA01 (192.168.1.176) runs a tested Smallstep issuing service restricted to the two administration machines. SKYGRID-ROOTCA01 is powered off with its NIC disconnected. Domain root trust and production certificate enrollment are pending verified external recovery; this service is not domain-wide yet. See [private CA runbook](private-ca.md).
+CA01 (.176) issues 30-day server TLS certificates through its restricted ACME endpoint. ROOTCA01 remains off/disconnected. Domain GPO distributes root/intermediate trust and ESXi's exact standalone certificate. UTIL01/DC01/DC02/EX01 have tested automatic management-certificate renewal; both DCs also serve validated LDAP/GC TLS. EX01 uses a native-CSR service, the other three use SYSTEM tasks. Linux/application trust and off-ESXi encrypted CA recovery are verified. New-machine enrollment, full isolated restoration and portable recovery-key backup remain separate follow-up work. See [CA runbook](private-ca.md) and [deployment evidence](maintenance/2026-11-03-domain-certificates.md).
 
 ## Retired or historical
 
