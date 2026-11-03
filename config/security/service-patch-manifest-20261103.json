@@ -1,0 +1,61 @@
+{
+  "staged_at_utc": "2026-11-03",
+  "status": "staged-not-installed",
+  "verification": "All Authenticode signatures valid; Python 3.15.2 SHA256 matches python.org; all .NET SHA512 values match Microsoft release metadata. Python 3.15.0 rollback checksum is recorded with valid publisher signature.",
+  "artifacts": [
+    {
+      "Name": "python-3.15.2-amd64.exe",
+      "Version": "3.15.2",
+      "URL": "https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe",
+      "SHA256": "06E225A228191B0F4D1DCF6905FBB21BF9F6970D13A2EC63137AB9BEE76F15AA",
+      "SignatureStatus": "Valid",
+      "Signer": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US",
+      "Purpose": "staged upgrade"
+    },
+    {
+      "Name": "python-3.15.0-amd64.exe",
+      "Version": "3.15.0",
+      "URL": "https://www.python.org/ftp/python/3.15.0/python-3.15.0-amd64.exe",
+      "SHA256": "67D9A63EB145A34AA939F02EADBF8C57F21FCDD6DECB901CCAC578D2D1F01D6F",
+      "SignatureStatus": "Valid",
+      "Signer": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US",
+      "Purpose": "rollback installer"
+    },
+    {
+      "Name": "aspnetcore-runtime-8.0.33-win-x64.exe",
+      "Version": "8.0.33",
+      "URL": "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/8.0.33/aspnetcore-runtime-8.0.33-win-x64.exe",
+      "SHA512": "55B42C43233F0453A6B7D7F98439B99CC7155A08B9A785407C3FBC036668B60FCC365A6D6DB2FC92D472FE339DD316720708A34E220CC9568E356F9AEFA0EBBB",
+      "SignatureStatus": "Valid",
+      "Signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "Purpose": "staged upgrade"
+    },
+    {
+      "Name": "windowsdesktop-runtime-8.0.33-win-x64.exe",
+      "Version": "8.0.33",
+      "URL": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.33/windowsdesktop-runtime-8.0.33-win-x64.exe",
+      "SHA512": "B622106783DEE5E1CE993EC849ECD43FA147C6230DAECF910348F6ADCD28F63ABF39CF6DB832A6A2684941C19A9321816E9CBC9DBE8C4A8BB2D7E46487AB3890",
+      "SignatureStatus": "Valid",
+      "Signer": "CN=.NET, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "Purpose": "staged upgrade"
+    },
+    {
+      "Name": "aspnetcore-runtime-8.0.27-win-x64.exe",
+      "Version": "8.0.27",
+      "URL": "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/8.0.27/aspnetcore-runtime-8.0.27-win-x64.exe",
+      "SHA512": "18987311E2FD612D57EBECCEBE965F912A412AE56B93D28C6559335E2E3F00B3222F6DC1C034EE1BC6AAC305254E77AA35A73BC4CAB9EDAADF6E1225625A06F2",
+      "SignatureStatus": "Valid",
+      "Signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "Purpose": "rollback installer"
+    },
+    {
+      "Name": "windowsdesktop-runtime-8.0.27-win-x64.exe",
+      "Version": "8.0.27",
+      "URL": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.27/windowsdesktop-runtime-8.0.27-win-x64.exe",
+      "SHA512": "EAE15CC2594BDB22AFD6A7DCA1E998674E0F7CC734F65334A4D3B641A8121D3EEAF2F4E1E194A417C1A667EC0A978850C3CFFE3931F3667F11CF3E62621D5649",
+      "SignatureStatus": "Valid",
+      "Signer": "CN=.NET, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "Purpose": "rollback installer"
+    }
+  ]
+}
