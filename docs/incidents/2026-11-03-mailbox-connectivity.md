@@ -1,5 +1,7 @@
 # Mailbox connectivity failure — 3 November 2026
 
+**Latest status:** mailbox access and all four queued deliveries recovered at 06:36 UTC. Registry mitigation is staged; vendor-prescribed reboot remains pending storage/recovery readiness. See Recovery below. Earlier findings describe the outage.
+
 Detected during post-certificate dependency checks. The domain certificate rollout and four real automatic-renewal tests completed; mailbox delivery is **not healthy**.
 
 ## Verified findings
