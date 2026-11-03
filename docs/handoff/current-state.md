@@ -107,6 +107,14 @@ The earlier EX01 tunnel proposal was never activated. Wazuh uses the Oracle EDGE
 
 Replaced ESXI01's old User-PC.localdomain TLS certificate with an explicitly authorized, correctly named standalone self-signed certificate (FQDN/short name/IP SANs), and installed exact public-certificate trust on UTIL01 and ChatGPT01. Fresh HTTPS by IP/FQDN passes on both; PowerCLI connects with certificate action Fail and all nine VMs remain powered on. Host-local certificate/key rollback copies retained, host config persisted, SSH stopped/TCP22 closed, no host/VM reboot. Management certificate blocker resolved; no security packages patched in this change. See [certificate register](../certificate-trust.md) and the public PEM under config/certificates. Certificate expires 3 February 2029. Earlier trust-blocked maintenance statements below are historical; continue verifying remaining patch prerequisites.
 
+## SEC01 vulnerability coverage — 3 November 2026, 19:22 UTC
+
+Enabled the manager self-scan on SEC01 (agent 000), validated configuration and gracefully restarted Wazuh manager only. After the final alignment, repeated queries retained **3,145 SEC01 findings (103 Critical)**. Expanded total: **884 Critical /7,046 High /24,006 package findings**. These newly visible records are not new vulnerabilities caused by the change; earlier counts below have narrower scope.
+
+Both /var/ossec/etc/internal_options.conf and local_internal_options.conf specify vulnerability-detection.disable_scan_manager=0. Keep the persistent override and recheck both effective settings after upgrades. Agent 000's IT Hygiene package index still has zero records despite 789 local package rows; that separate inventory issue remains open. All seven remote agents and three central services are active, indexer green, public security route healthy. [Exact evidence, backup/rollback and new package backlog](../maintenance/2026-11-03-sec01-self-scan.md).
+
+No packages/host reboots this continuation. Storage/recovery gates remain unchanged; V28CM02 is offline and G: unavailable. Mail remains recovered and Veeam hierarchy/rescan works. Pending installer batches and Exchange licensing boundary remain as below.
+
 ## Service remediation resumed — 3 November 2026, daytime
 
 Fresh index: **781 Critical /6,173 High /20,891 total package findings**. Kernel images account for 20,352 total/738 Critical; service findings and vendor applicability are separated in [the 3–8 November work plan](../maintenance/2026-11-03-service-patching.md). No new package installation/reboot this session: SSD protection/recovery hold remains.
