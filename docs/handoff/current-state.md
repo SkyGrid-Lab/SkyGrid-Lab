@@ -107,6 +107,14 @@ The earlier EX01 tunnel proposal was never activated. Wazuh uses the Oracle EDGE
 
 Replaced ESXI01's old User-PC.localdomain TLS certificate with an explicitly authorized, correctly named standalone self-signed certificate (FQDN/short name/IP SANs), and installed exact public-certificate trust on UTIL01 and ChatGPT01. Fresh HTTPS by IP/FQDN passes on both; PowerCLI connects with certificate action Fail and all nine VMs remain powered on. Host-local certificate/key rollback copies retained, host config persisted, SSH stopped/TCP22 closed, no host/VM reboot. Management certificate blocker resolved; no security packages patched in this change. See [certificate register](../certificate-trust.md) and the public PEM under config/certificates. Certificate expires 3 February 2029. Earlier trust-blocked maintenance statements below are historical; continue verifying remaining patch prerequisites.
 
+## Service remediation resumed — 3 November 2026, daytime
+
+Fresh index: **781 Critical /6,173 High /20,891 total package findings**. Kernel images account for 20,352 total/738 Critical; service findings and vendor applicability are separated in [the 3–8 November work plan](../maintenance/2026-11-03-service-patching.md). No new package installation/reboot this session: SSD protection/recovery hold remains.
+
+Repaired Veeam's ESXi fingerprint mismatch by independently validating the known ESXi certificate and refreshing the same supported connection/port with credentials retained. A fresh hierarchy query and host rescan passed (one host +11 VMs). This is inventory recovery, not a new successful independent backup/restore. Existing Veeam binary build is 12.3.2.4934; old component inventory remains disputed.
+
+Verified/signed Python 3.15.2 and .NET 8.0.33 installers plus prior-version rollback installers are staged on ChatGPT01. V28CM02 is offline and external G: unavailable; targeted independent recovery copies and storage protection are still needed before installation. User confirmed Exchange 2019 licensing only; SE entitlement/support path is unresolved, so no Exchange product upgrade. Mail MAPI/queues remain healthy; RPC reboot activation is still pending. [Evidence, exact gates and daily order](../maintenance/2026-11-03-service-patching.md).
+
 ## Mail delivery recovery — 3 November 2026, 06:36 UTC
 
 Mailbox connectivity and delivery are restored. EX01 has affected Windows Server 2022 update KB5126655, no prior RPC cap, ec=1142/0x6D8 and event 1006: consistent with Microsoft's October RPC Endpoint Mapper issue. Backed up the RPC registry state, set EpmapSavedContextCap DWORD 65536, and gracefully restarted only Health Manager. Store/Transport stayed running; no reboot, database repair/remount or mail-routing/certificate change occurred.
