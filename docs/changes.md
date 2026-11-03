@@ -2,6 +2,8 @@
 
 ## 3 November 2026
 
+- Under the user's explicit SSD-risk exception, installed UTIL01 Python 3.15.2 and .NET 8.0.33; validation/dependent monitoring passed, no reboot. Fresh Wazuh confirms 16 findings cleared (9 High, 6 Medium, 1 Low). Protected targeted rollback copies hash-verified on UTIL01/ChatGPT01, sharing ESXi storage. [Deployment evidence](maintenance/2026-11-03-service-patches-deployed.md).
+
 - Enabled SEC01/Wazuh-manager vulnerability self-scanning and verified 3,145 persistent findings (103 Critical), expanding totals to 884 Critical /7,046 High /24,006 findings. Backed up configuration, validated it and gracefully restarted manager service only; remote agents, indexer/dashboard and public route remain healthy. Agent 000 IT Hygiene package indexing is still unresolved. No package installation/host reboot or scanner suppression; [coverage evidence and rollback](maintenance/2026-11-03-sec01-self-scan.md). Storage/independent-recovery gates remain open.
 
 - Resumed service-remediation readiness: live index 781 Critical /6,173 High /20,891 total findings; 97.4% of total are kernel-image detections. Fixed Veeam's verified ESXi certificate mismatch with the supported same-host connection refresh; fresh inventory/host rescan passed. Staged signature/hash-verified Python 3.15.2 and .NET 8.0.33 upgrade/rollback media. No new packages/reboots; storage and independent-recovery gates remain. User confirmed Exchange 2019 licensing only. Published [3–8 November execution order, evidence and blockers](maintenance/2026-11-03-service-patching.md) and public installer manifest; no scanner suppression or inventory falsification.
