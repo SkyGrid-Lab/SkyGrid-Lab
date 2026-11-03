@@ -7,7 +7,7 @@ Last live check: **20 October 2026**. “Healthy” below means the service answ
 | Service | Entry point | Verified state |
 | --- | --- | --- |
 | Portal | https://skygridlab.com | Healthy; public information and protected administration |
-| Mail | https://mail.skygridlab.com/owa | Healthy; SKYGRID-EX01 is the only active Exchange server |
+| Mail | https://mail.skygridlab.com/owa | Mailbox access/delivery recovered 3 November: four queued messages DELIVER-confirmed, MAPI/mail-flow tests pass. RPC mitigation staged; controlled reboot pending storage/recovery readiness. EX01 remains the only active server |
 | Files | https://drive.skygridlab.com | Healthy |
 | Git | https://git.skygridlab.com | Healthy; current infrastructure documentation is in `SkyGrid-Lab/SkyGrid-Lab` |
 | Pelican | https://games.skygridlab.com | Healthy; separate Pelican account |
