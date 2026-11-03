@@ -1,9 +1,8 @@
 # Service patching readiness — 3 November 2026
 
-## Latest execution — 3 November 2026, 23:10 UTC
+## Completed service batch — 3 November 2026, 23:25 UTC
 
-User explicitly authorized continued patching despite the SSD issue, superseding the historical blanket hold below. UTIL01 Python 3.15.2 and .NET 8.0.33 are installed/validated without reboot. Fresh Wazuh confirms 16 findings cleared (9 High /6 Medium /1 Low), total 23,990, Critical 884. Same-domain targeted rollback copies are verified; independent recovery remains unverified. DC02 Tools pilot is executing with a graceful restart; verify completion before following hosts. Exchange licensing and vendor applicability remain separate requirements. [Current deployment evidence](2026-11-03-service-patches-deployed.md).
-
+Installed UTIL01 Python 3.15.2/.NET 8.0.33 and Tools 12.5.4 on DC02/DC01/UTIL01 serially; graceful restarts verified. Refreshed Wazuh: 23,978 total, 884 Critical /7,028 High; 28 findings cleared (18 High /9 Medium /1 Low), Critical unchanged. All seven agents Active; directory diagnostics/replication, monitoring, public routes, Exchange MAPI/queues and Veeam rescan pass. Existing SMTP listener restored after boot by refreshing IP Helper once WireGuard was ready; no routing changes. Wazuh slow stop recovered with normal start. Same-domain targeted rollback copies retained. Next: Veeam/PostgreSQL configuration/database backup and applicability batch, separate EX01/Exchange licensed path, Linux vendor-fix/pending activation and coverage work. User's SSD exception supersedes older blanket holds. [Evidence and next batches](2026-11-03-service-patches-deployed.md).
 ## Coverage follow-up — 19:22 UTC
 
 SEC01 manager self-scan is now enabled and repeatedly returns **3,145 findings, including 103 Critical**. Expanded global totals are **884 Critical /7,046 High /24,006 findings**. The 14:46 tables below preserve the earlier scope, not the latest total. The manager's running kernel accounts for 3,136 new detections; nine application detections add Ansible/pip/wheel work. Agent 000 IT Hygiene package indexing remains unresolved. No package installation/host reboot in this continuation; the storage/recovery and Exchange licensing gates remain. [Self-scan evidence and rollback](2026-11-03-sec01-self-scan.md).
