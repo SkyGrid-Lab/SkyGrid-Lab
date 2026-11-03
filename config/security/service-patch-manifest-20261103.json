@@ -1,6 +1,6 @@
 {
   "staged_at_utc": "2026-11-03",
-  "status": "staged-not-installed",
+  "status": "UTIL01-runtime-upgrades-installed-validated",
   "verification": "All Authenticode signatures valid; Python 3.15.2 SHA256 matches python.org; all .NET SHA512 values match Microsoft release metadata. Python 3.15.0 rollback checksum is recorded with valid publisher signature.",
   "artifacts": [
     {
@@ -10,7 +10,7 @@
       "SHA256": "06E225A228191B0F4D1DCF6905FBB21BF9F6970D13A2EC63137AB9BEE76F15AA",
       "SignatureStatus": "Valid",
       "Signer": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US",
-      "Purpose": "staged upgrade"
+      "Purpose": "installed UTIL01 upgrade; validated"
     },
     {
       "Name": "python-3.15.0-amd64.exe",
@@ -28,7 +28,7 @@
       "SHA512": "55B42C43233F0453A6B7D7F98439B99CC7155A08B9A785407C3FBC036668B60FCC365A6D6DB2FC92D472FE339DD316720708A34E220CC9568E356F9AEFA0EBBB",
       "SignatureStatus": "Valid",
       "Signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
-      "Purpose": "staged upgrade"
+      "Purpose": "installed UTIL01 upgrade; validated"
     },
     {
       "Name": "windowsdesktop-runtime-8.0.33-win-x64.exe",
@@ -37,7 +37,7 @@
       "SHA512": "B622106783DEE5E1CE993EC849ECD43FA147C6230DAECF910348F6ADCD28F63ABF39CF6DB832A6A2684941C19A9321816E9CBC9DBE8C4A8BB2D7E46487AB3890",
       "SignatureStatus": "Valid",
       "Signer": "CN=.NET, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
-      "Purpose": "staged upgrade"
+      "Purpose": "installed UTIL01 upgrade; validated"
     },
     {
       "Name": "aspnetcore-runtime-8.0.27-win-x64.exe",
@@ -57,5 +57,7 @@
       "Signer": "CN=.NET, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
       "Purpose": "rollback installer"
     }
-  ]
+  ],
+  "installed_at_utc": "2026-11-03",
+  "evidence": "docs/maintenance/2026-11-03-service-patches-deployed.md"
 }
