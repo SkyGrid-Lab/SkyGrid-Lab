@@ -1,5 +1,9 @@
 # Service patching readiness — 3 November 2026
 
+## Coverage follow-up — 19:22 UTC
+
+SEC01 manager self-scan is now enabled and repeatedly returns **3,145 findings, including 103 Critical**. Expanded global totals are **884 Critical /7,046 High /24,006 findings**. The 14:46 tables below preserve the earlier scope, not the latest total. The manager's running kernel accounts for 3,136 new detections; nine application detections add Ansible/pip/wheel work. Agent 000 IT Hygiene package indexing remains unresolved. No package installation/host reboot in this continuation; the storage/recovery and Exchange licensing gates remain. [Self-scan evidence and rollback](2026-11-03-sec01-self-scan.md).
+
 ## Result
 
 Resumed the service remediation work under the user's authorization. **No new package installation or reboot was performed:** the shared-storage protection/recovery gate remains open. Fixed Veeam's ESXi connection failure, refreshed the vulnerability baseline, validated runtime dependencies, and staged verified upgrade/rollback installers. The [week's execution order](#execution-order-for-3-8-november) is conditional on each batch passing its prerequisites.
