@@ -1,5 +1,10 @@
 # Current service directory
 
+## Active APP01 recovery — 4 November 2026, 00:24 UTC
+
+APP01 booted42 but suffered two sda target-read failures, ext4 journal abort/read-only protection. SSD ...1EH now25 failed commands/22 reads/1 write (was23/20/1). APP01 shut down normally through OS; ESXi confirms PoweredOff, event4Nov00:22:34UTC. No forced power-off, mounted fsck, writable remount or data/image deletion. Public Git/drive/games/security502; APP01 auth/remote unavailable. Mail MAPI/queues pass; SEC01 central services active but public transit unavailable. Preboot application archive/SQL and runtime metadata hash-verified on SEC01 and ChatGPT01, same ESXi hardware domain; V28CM02 offline, user asked for independent destination. Offline storage/filesystem recovery is required for APP01; kernel batch not accepted complete. UTIL01 PostgreSQL batch remains verified:26 more findings cleared, evening cumulative54, last snapshot23,952 total/884 Critical/7,011 High. [Incident and recovery evidence](maintenance/2026-11-03-app01-kernel-activation.md).
+
+
 Latest service maintenance: **3 November 2026**; see [installed patches and validation](maintenance/2026-11-03-service-patches-deployed.md). Baseline service-directory audit: **20 October 2026**. “Healthy” below means the service answered its expected HTTP or monitoring check during that verification; it is not a permanent guarantee.
 
 ## User-facing services
@@ -8,14 +13,14 @@ Latest service maintenance: **3 November 2026**; see [installed patches and vali
 | --- | --- | --- |
 | Portal | https://skygridlab.com | Healthy; public information and protected administration |
 | Mail | https://mail.skygridlab.com/owa | Mailbox access/delivery recovered 3 November: four queued messages DELIVER-confirmed, MAPI/mail-flow tests pass. RPC mitigation staged; controlled reboot pending storage/recovery readiness. EX01 remains the only active server |
-| Files | https://drive.skygridlab.com | Healthy |
-| Git | https://git.skygridlab.com | Healthy; current infrastructure documentation is in `SkyGrid-Lab/SkyGrid-Lab` |
-| Pelican | https://games.skygridlab.com | Healthy; separate Pelican account |
+| Files | https://drive.skygridlab.com | Unavailable/502 after APP01 filesystem failure; host powered off for recovery |
+| Git | https://git.skygridlab.com | Unavailable/502; APP01 offline. GitHub remains canonical and available |
+| Pelican | https://games.skygridlab.com | Public route502 during APP01 dependency outage; GAME01 itself was not restarted in this batch |
 | Twitch miner 1 | https://twitch.skygridlab.com | Healthy; protected administration |
 | Twitch miner 2 | https://twitch2.skygridlab.com | Healthy; protected administration |
-| Wazuh security dashboard | https://security.skygridlab.com | Verified 31 October 2026; HTTPS login loads and dashboard requires authentication |
-| Authentication | https://auth.skygridlab.com | Healthy; protects selected administrative routes |
-| Monitoring and sensors | Portal Operations | Directory, mail, storage, Git, and games reported healthy |
+| Wazuh security dashboard | https://security.skygridlab.com | Public route502: APP01 transit offline. SEC01 manager/indexer/dashboard remain active |
+| Authentication | https://auth.skygridlab.com | APP01-hosted authentication unavailable; dependent protected routes affected |
+| Monitoring and sensors | Portal Operations | Earlier all-healthy result superseded by APP01 outage; do not infer workload health from stale collectors |
 
 Minecraft connection details remain on the portal. Java and Bedrock use separate worlds.
 
