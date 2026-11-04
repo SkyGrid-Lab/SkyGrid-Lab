@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## ACTIVE APP01 RECOVERY — 4 November 2026, 00:15 UTC
+
+APP01 booted42 after verified cold application backup, but two new sda target-read failures caused ext4 journal abort/read-only state. ESXi SSD ...1EH counters25/22/1 (was23/20/1). Git502; Nextcloud/cron stopped, other containers partially restored but not accepted healthy. Wazuh public route/mail still respond. **Do not force remount, fsck mounted root, remove images/data or repeat reboot blindly.** Verified preboot application archive/SQL/metadata secured on SEC01; protected ChatGPT01 copy in progress; all copies share ESXi hardware. V28CM02 offline; user asked to bring it online for independent copy. Focus this batch on recovery; previous healthy APP01 statements below are superseded. [Incident, exact backup paths/hashes and authority](../maintenance/2026-11-03-app01-kernel-activation.md).
+
 ## Authorized maintenance exception — 3 November 2026
 
 User explicitly instructed: "Continue working, disregard the ssd issue." Continue authorized service patching despite the recorded SSD incident; do not keep using that incident as a blanket stop. Begin with reversible UTIL01 Python/.NET maintenance, current configuration/file backups, retained verified rollback installers, independent ChatGPT01 administration and serial validation. Available copies on UTIL01/ChatGPT01 share the ESXi failure domain and must not be described as independent recovery. The physical backup destination remains offline. Preserve data, avoid forced power operations/simultaneous reboots, coordinate active jobs, and retain vendor applicability/licensing requirements (including Exchange 2019-only entitlement). Record installed/running versions and refreshed findings after each batch.
