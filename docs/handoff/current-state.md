@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## Storage verification — 4 November 2026, 16:10 UTC
+
+All five drives rechecked: no increase in failed-command/read/write counters since 03:00 UTC; ...1EH remains 26/23/1. Current VMkernel logs independently confirm AHCI port resets and failed reads at 00:11:52/00:12:36/01:37:58 UTC; another extent has a separate write-timeout/abort sequence. Faulty component remains unisolated (SSD, SATA data/power path, controller or driver). The earlier ESXi 99/100 and 100/100 wear scores are **not independently verified remaining-life percentages**; direct vendor attribute-ID/full-width SMART validation is pending. ESXi exposes summary reads only; no packaged smartctl detected. No erase, trim, counter reset, driver/firmware change or outage. [Evidence and prepared non-destructive offline procedure](../maintenance/2026-11-04-drive-diagnostics.md). Physical live-boot access and a planned VM outage require user coordination before execution; keep services online meanwhile.
+
 ## APP01/GAME01 continuation — 4 November 2026
 
 APP01 powered on once and boot-time fsck recovered the journal/corrected filesystem errors before mounting root writable. Running kernel 7.0.0-42; all eight containers run, configured health checks pass, Nextcloud maintenance=false/no DB upgrade needed, LDAP/database/transit checks pass. Git200; drive/games/security/Twitch/mail302. GAME01 already on42: services healthy, panel302/Wings401, Minecraft1.21.1 status handshake succeeds; no restart needed. Seven Wazuh agents Active; findings unchanged23,952/884 Critical/7,011 High.

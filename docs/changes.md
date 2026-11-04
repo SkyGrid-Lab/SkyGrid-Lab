@@ -2,6 +2,8 @@
 
 ## 4 November 2026 (UTC)
 
+- Read-only validation of all five SSDs: failure counters unchanged across 03:00–16:10 UTC. Correlated real AHCI reset/read-failure records for APP01 and a separate write-timeout/abort on another extent. Qualified earlier wear-score interpretation: direct vendor-ID verification remains pending; exact root component not isolated. Prepared a serial-checked/unmounted-only Linux SMART collector and optional one-drive short-test procedure; syntax checked, not executed on hardware. No cleanup, erase, firmware/driver change or outage. [Evidence and next diagnostic](maintenance/2026-11-04-drive-diagnostics.md).
+
 - Restored APP01 on kernel 7.0.0-42 after boot-time fsck corrected journal/filesystem errors; eight containers, Nextcloud/database/LDAP/transit/public routes verified. GAME01 already on42; services and Minecraft1.21.1 status pass, no restart. Independent encrypted preboot recovery copy on V28CM02 passed all six ciphertext/plaintext hashes and archive-path checks. SSD fault persists: one new read failure, now26/23/1, stable final sample. No new packages, fallback removal or finding suppression; Wazuh unchanged23,952/884 Critical/7,011 High. [Evidence and next order](maintenance/2026-11-04-app01-game01-recovery.md).
 
 ## 3 November 2026
