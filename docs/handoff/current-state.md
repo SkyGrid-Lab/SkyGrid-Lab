@@ -4,9 +4,9 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
-## ACTIVE APP01 RECOVERY — 4 November 2026, 00:15 UTC
+## Active APP01 recovery — 4 November 2026, 00:24 UTC
 
-APP01 booted42 after verified cold application backup, but two new sda target-read failures caused ext4 journal abort/read-only state. ESXi SSD ...1EH counters25/22/1 (was23/20/1). Git502; Nextcloud/cron stopped, other containers partially restored but not accepted healthy. Wazuh public route/mail still respond. **Do not force remount, fsck mounted root, remove images/data or repeat reboot blindly.** Verified preboot application archive/SQL/metadata secured on SEC01; protected ChatGPT01 copy in progress; all copies share ESXi hardware. V28CM02 offline; user asked to bring it online for independent copy. Focus this batch on recovery; previous healthy APP01 statements below are superseded. [Incident, exact backup paths/hashes and authority](../maintenance/2026-11-03-app01-kernel-activation.md).
+APP01 booted42 but suffered two sda target-read failures, ext4 journal abort/read-only protection. SSD ...1EH now25 failed commands/22 reads/1 write (was23/20/1). APP01 shut down normally through OS; ESXi confirms PoweredOff, event4Nov00:22:34UTC. No forced power-off, mounted fsck, writable remount or data/image deletion. Public Git/drive/games/security502; APP01 auth/remote unavailable. Mail MAPI/queues pass; SEC01 central services active but public transit unavailable. Preboot application archive/SQL and runtime metadata hash-verified on SEC01 and ChatGPT01, same ESXi hardware domain; V28CM02 offline, user asked for independent destination. Offline storage/filesystem recovery is required for APP01; kernel batch not accepted complete. UTIL01 PostgreSQL batch remains verified:26 more findings cleared, evening cumulative54, last snapshot23,952 total/884 Critical/7,011 High. [Incident and recovery evidence](../maintenance/2026-11-03-app01-kernel-activation.md).
 
 ## Authorized maintenance exception — 3 November 2026
 
