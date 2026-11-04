@@ -1,5 +1,9 @@
 # APP01 kernel activation — 3 November 2026 maintenance window
 
+## Continuation — 4 November 2026
+
+APP01 is back in service on42 after boot-time fsck corrected errors; application/database/LDAP/transit/public-route checks pass. Independent encrypted preboot recovery on V28CM02 passed all hashes/decryption/archive-path checks at02:12:54UTC. **SSD fault remains**, with another read failure and counters26/23/1. Preserve original disk and plan healthy-storage recovery; this is service restoration, not a durable storage fix. [Current recovery result and remaining work](2026-11-04-app01-game01-recovery.md). Earlier outage/shutdown evidence below is historical.
+
 ## Current result — APP01 powered off for recovery, 4 November 00:24 UTC
 
 **APP01 is not in service.** Kernel42 booted, but actual disk failures aborted its root filesystem journal. Public Git, drive, games and security endpoints return502; APP01 authentication/remote services are unavailable. Mail remains302 and Exchange MAPI/queues pass. SEC01 manager/indexer/dashboard are active; its public route depends on APP01 transit.

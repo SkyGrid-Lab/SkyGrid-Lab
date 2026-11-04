@@ -1,4 +1,8 @@
-# Completed changes through 3 November 2026
+# Completed changes through 4 November 2026
+
+## 4 November 2026 (UTC)
+
+- Restored APP01 on kernel 7.0.0-42 after boot-time fsck corrected journal/filesystem errors; eight containers, Nextcloud/database/LDAP/transit/public routes verified. GAME01 already on42; services and Minecraft1.21.1 status pass, no restart. Independent encrypted preboot recovery copy on V28CM02 passed all six ciphertext/plaintext hashes and archive-path checks. SSD fault persists: one new read failure, now26/23/1, stable final sample. No new packages, fallback removal or finding suppression; Wazuh unchanged23,952/884 Critical/7,011 High. [Evidence and next order](maintenance/2026-11-04-app01-game01-recovery.md).
 
 ## 3 November 2026
 

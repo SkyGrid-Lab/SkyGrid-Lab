@@ -4,7 +4,13 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
-## Active APP01 recovery — 4 November 2026, 00:24 UTC
+## APP01/GAME01 continuation — 4 November 2026
+
+APP01 powered on once and boot-time fsck recovered the journal/corrected filesystem errors before mounting root writable. Running kernel 7.0.0-42; all eight containers run, configured health checks pass, Nextcloud maintenance=false/no DB upgrade needed, LDAP/database/transit checks pass. Git200; drive/games/security/Twitch/mail302. GAME01 already on42: services healthy, panel302/Wings401, Minecraft1.21.1 status handshake succeeds; no restart needed. Seven Wazuh agents Active; findings unchanged23,952/884 Critical/7,011 High.
+
+**Storage remains unresolved:** APP01 logged another target-read failure; SSD ...1EH now26 failed commands/23 reads/one write, stable in final02:00UTC sample. Only the original four-extent datastore exists. Working services/fsck do not establish a durable hardware repair; preserve/clone original disk and recover to healthy replacement storage. Do not repeatedly boot it or remove a datastore extent. User confirmed V28CM02 online and external drive no longer available. Independent encrypted preboot application/SQL/runtime recovery copy on V28CM02 passed all six encrypted/decrypted hashes and archive-path validation at02:12:54UTC; private key retained there. This is targeted recovery, not a full VM restore test. [Continuation evidence and next order](../maintenance/2026-11-04-app01-game01-recovery.md).
+
+## Prior APP01 shutdown incident — 4 November 2026, 00:24 UTC (superseded by continuation above)
 
 APP01 booted42 but suffered two sda target-read failures, ext4 journal abort/read-only protection. SSD ...1EH now25 failed commands/22 reads/1 write (was23/20/1). APP01 shut down normally through OS; ESXi confirms PoweredOff, event4Nov00:22:34UTC. No forced power-off, mounted fsck, writable remount or data/image deletion. Public Git/drive/games/security502; APP01 auth/remote unavailable. Mail MAPI/queues pass; SEC01 central services active but public transit unavailable. Preboot application archive/SQL and runtime metadata hash-verified on SEC01 and ChatGPT01, same ESXi hardware domain; V28CM02 offline, user asked for independent destination. Offline storage/filesystem recovery is required for APP01; kernel batch not accepted complete. UTIL01 PostgreSQL batch remains verified:26 more findings cleared, evening cumulative54, last snapshot23,952 total/884 Critical/7,011 High. [Incident and recovery evidence](../maintenance/2026-11-03-app01-kernel-activation.md).
 
