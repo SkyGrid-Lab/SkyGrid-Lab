@@ -1,6 +1,18 @@
 # APP01 kernel activation — 3 November 2026 maintenance window
 
-## In progress
+## Active recovery incident — 4 November 00:15 UTC
+
+APP01 booted kernel **7.0.0-42**, but postboot application restoration failed on Nextcloud's Docker rootfs /var with EIO. Guest kernel reports two **critical target READ errors on sda**, followed by ext4 directory-read failure, journal abort and filesystem read-only protection. Docker/containerd writes now return EROFS. Do not force a writable remount, run fsck on the mounted root, delete container data or blindly repeat boots.
+
+ESXi's affected SSD ...1EH now reports **25 failed commands /22 failed reads /one failed write**, versus23/20/1 before this continuation. This independently confirms two additional host read failures; exact hardware component cause and permanent data-loss scope remain unestablished. This is an active APP01 failure, not a reinstatement of the historical blanket SSD patch hold.
+
+Public Git now502; Nextcloud and cron stopped. Other containers partially restarted but are **not accepted healthy** on the read-only filesystem. Wazuh public route still302 and mail OWA302. PostgreSQL security batch on UTIL01 remains verified.
+
+Before reboot, all eight APP01 containers stopped cleanly (six exit0, cron/Guacamole web143). Verified archive **770,159,432 bytes**, SHA256 **1c4bb070ba896465125a24e66a7543f28b83d01851f5f53503b5230a61df4c77**, containing /etc and /opt/skygrid, /opt/skygrid-access, /opt/skygrid-remote. PostgreSQL logical dump **7,921,779 bytes**, SHA256 **8ec747b6f058aaef756460a441bff1827545dc0a2d1f729f1ad2174c940ae6f8**.
+
+Both files and private runtime/boot metadata copied and hash-verified off APP01 onto SEC01 at /var/lib/skygrid-security/reports/APP01-recovery-20261104 (root-only); ChatGPT01 protected copy in progress. These VMs share ESXi storage, so this is protection against APP01 filesystem repair, not independent hardware recovery. Physical V28CM02 remains offline; requested it online for an independent recovery copy. No mounted filesystem repair, forced remount, forced VM power operation, data/image removal or rebuild performed.
+
+## Initial activation preparation (historical)
 
 Resume the already-authorized installed kernel7.0.0-42.42 activation on APP01 (currently7.0.0-38). User explicitly waived the SSD blanket hold; prior APP01 off-host-backup exception remains documented. No new kernel package is available after a successful current official Ubuntu repository refresh. Preserve38 fallback; no image removal or forced VM power operation.
 
