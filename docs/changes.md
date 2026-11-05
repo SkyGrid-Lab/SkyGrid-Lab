@@ -2,6 +2,8 @@
 
 ## 5 November 2026 (UTC)
 
+- Ran the user-scoped unauthenticated public SkyGrid attack simulation: forced public-DNS HTTPS paths after detecting internal split DNS, 42 bounded requests plus selected EDGE ports/TLS/SMTP checks. No tested auth bypass or secret-file leak; confirmed mail Cloudflare endpoint accepts TLS1.0/1.1. Wazuh captured three public-pass GAME01 probe alerts, including level6 XSS-pattern detection. EDGE/app coverage and external notification remain unverified; SSH reachable from test source, allowlist scope unknown. No production configuration changes. [Evidence, limits and priorities](maintenance/2026-11-05-public-attack-simulation.md).
+
 - Recovered GAME01 Minecraft to user-selected official ATM10 8.5: replaced mixed569-JAR active set with verified official468, preserving all original mods and stopped world/config recovery archive. Fixed obsolete Ars Polymorphia crash and panel-stop restart loop; cleaned stale quest definitions with prior copy retained. Two starts/status handshakes and normal all-dimension save/stop (exit0) passed. Corrected pack metadata and tested/deployed updater preservation/launcher repair. Clients require8.5. Physical-storage incident remains open. [Evidence and rollback](maintenance/2026-11-05-minecraft-modpack-recovery.md).
 
 ## 4 November 2026 (UTC)

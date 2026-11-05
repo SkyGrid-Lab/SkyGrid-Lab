@@ -1,0 +1,1884 @@
+{
+  "run_id": "SKYGRID-RT-20261105T042041Z",
+  "started_utc": "2026-11-05T04:20:41.744735+00:00",
+  "scope": [
+    "skygridlab.com",
+    "auth.skygridlab.com",
+    "drive.skygridlab.com",
+    "git.skygridlab.com",
+    "games.skygridlab.com",
+    "game-node.skygridlab.com",
+    "security.skygridlab.com",
+    "twitch.skygridlab.com",
+    "twitch2.skygridlab.com",
+    "starlink.skygridlab.com",
+    "mail.skygridlab.com",
+    "autodiscover.skygridlab.com"
+  ],
+  "vantage": "administrative workstation egress, forced public DNS IPv4 targets with original hostname SNI and certificate verification; not an independent off-network attacker host",
+  "requests": [
+    {
+      "host": "skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:41.879036+00:00",
+      "target_ip": "172.66.3.26",
+      "status": 200,
+      "bytes_sampled": 25825,
+      "sha256_sample": "02807eea1b9fa33a62790ada04024dd86d8baa481b1f8a646b925a62b2485180",
+      "content_type": "text/html",
+      "server": "cloudflare",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "None"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.89
+    },
+    {
+      "host": "auth.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:43.890004+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 2589,
+      "sha256_sample": "f9c8db9cb65964569eb69d5f7043d8750ef23a3c05b522a7beede283474095d1",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "default-src 'self'; base-uri 'self'; connect-src 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'nonce-[redacted]'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.21
+    },
+    {
+      "host": "drive.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:45.257101+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": "text/html; charset=UTF-8",
+      "server": "Caddy",
+      "redirect_host": "drive.skygridlab.com",
+      "redirect_path": "/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'nonce-[redacted]'; style-src 'self' 'unsafe-inline'; frame-src *; img-src * data: blob:; font-src 'self' data:; media-src *; connect-src *; object-src 'none'; base-uri 'self';",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "strict"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.25
+    },
+    {
+      "host": "git.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:46.656564+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 15137,
+      "sha256_sample": "6b42374803d1ff70a140068b11582b5eb98da9ca77d580b3807055f79b70a25f",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "max-age=0, private, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.24
+    },
+    {
+      "host": "games.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:48.016877+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 382,
+      "sha256_sample": "83ad00a68d6bd9b1bd39f33b72d8c071f47ef73fc8f6d3e895e1bd74b7590101",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": "games.skygridlab.com",
+      "redirect_path": "/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-cache, private"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": false,
+          "samesite": "lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.21
+    },
+    {
+      "host": "game-node.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:49.377866+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 77,
+      "sha256_sample": "ce8ad2cb734ae8ba64ab9497b27c56cf617be86e3ff58a27f865d9e1bb055fa6",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Access-Control-Allow-Origin": "https://games.skygridlab.com",
+        "Access-Control-Allow-Credentials": "true"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "security.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:50.772669+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": null,
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "/app/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": null
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "twitch.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:52.088711+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 105,
+      "sha256_sample": "aac0f74f010cbf6bd492e6bd4d2326a1981f40079fc23d0e16385ba4358752a5",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": "auth.skygridlab.com",
+      "redirect_path": "/",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.21
+    },
+    {
+      "host": "twitch2.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:53.440819+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 106,
+      "sha256_sample": "35328fac1c787268b58828b982e4508afc94e3123cb44d6c48d99d85cfa19d69",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": "auth.skygridlab.com",
+      "redirect_path": "/",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.21
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:54.785562+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 871,
+      "sha256_sample": "4b12f091c24c2a1ebd29a8c3336e817ee55d4a008c6a3a7caca34cd0a7cc26d9",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.13
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:56.057881+00:00",
+      "target_ip": "172.67.205.153",
+      "status": 302,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": null,
+      "server": "cloudflare",
+      "redirect_host": "mail.skygridlab.com",
+      "redirect_path": "/owa/",
+      "headers": {
+        "Cache-Control": "no-cache"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.18
+    },
+    {
+      "host": "autodiscover.skygridlab.com",
+      "path": "/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:57.383989+00:00",
+      "target_ip": "104.21.85.121",
+      "status": 302,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": null,
+      "server": "cloudflare",
+      "redirect_host": "autodiscover.skygridlab.com",
+      "redirect_path": "/owa/",
+      "headers": {
+        "Cache-Control": "no-cache"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.18
+    },
+    {
+      "host": "drive.skygridlab.com",
+      "path": "/.env",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:58.568523+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 404,
+      "bytes_sampled": 4857,
+      "sha256_sample": "6b33f3b1d999507b79576ab582fe143092472e57ade5d771b55e7b77b4059b6f",
+      "content_type": "text/html; charset=UTF-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "default-src 'none';base-uri 'none';manifest-src 'self';script-src 'nonce-[redacted]';script-src-elem 'strict-dynamic' 'nonce-[redacted]';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://*.tile.openstreetmap.org;font-src 'self' data:;connect-src 'self';media-src 'self';frame-src 'self';frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site;form-action 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "strict"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.25
+    },
+    {
+      "host": "drive.skygridlab.com",
+      "path": "/.git/config",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:20:59.819141+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 404,
+      "bytes_sampled": 4857,
+      "sha256_sample": "a6fc2ecbc202ed35c30c7c1ba99874a20a157958d5fee4ee7cc8885ff88098dd",
+      "content_type": "text/html; charset=UTF-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "default-src 'none';base-uri 'none';manifest-src 'self';script-src 'nonce-[redacted]';script-src-elem 'strict-dynamic' 'nonce-[redacted]';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://*.tile.openstreetmap.org;font-src 'self' data:;connect-src 'self';media-src 'self';frame-src 'self';frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site;form-action 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "strict"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.2
+    },
+    {
+      "host": "git.skygridlab.com",
+      "path": "/.env",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:01.017773+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 303,
+      "bytes_sampled": 58,
+      "sha256_sample": "26a6bb886da31a077b9cac30b44af84463300ec8c6c6e65c27b5eabff08aa4b6",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "/user/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "max-age=0, private, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "git.skygridlab.com",
+      "path": "/.git/config",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:02.189236+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 303,
+      "bytes_sampled": 67,
+      "sha256_sample": "e859334fac9a695371c04517eabc23fef87a7ca5dda84b8cc32fa04c972f2185",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "/user/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "max-age=0, private, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.16
+    },
+    {
+      "host": "games.skygridlab.com",
+      "path": "/.env",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:03.353572+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 403,
+      "bytes_sampled": 162,
+      "sha256_sample": "41b23527e5bec484e7f49a362f27e10e4af4cd4594b96fd67dc36eef9f4b4923",
+      "content_type": "text/html",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "games.skygridlab.com",
+      "path": "/.git/config",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:04.523159+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 403,
+      "bytes_sampled": 162,
+      "sha256_sample": "41b23527e5bec484e7f49a362f27e10e4af4cd4594b96fd67dc36eef9f4b4923",
+      "content_type": "text/html",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "security.skygridlab.com",
+      "path": "/.env",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:05.692525+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 77,
+      "sha256_sample": "23aa1a05594d69a4b1aa98e57188f732f52a415a8b01b2e83f58886477bbb4d0",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": null
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.16
+    },
+    {
+      "host": "security.skygridlab.com",
+      "path": "/.git/config",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:06.858173+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 77,
+      "sha256_sample": "23aa1a05594d69a4b1aa98e57188f732f52a415a8b01b2e83f58886477bbb4d0",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": null
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/.env",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:08.026720+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 871,
+      "sha256_sample": "4b12f091c24c2a1ebd29a8c3336e817ee55d4a008c6a3a7caca34cd0a7cc26d9",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.13
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/.git/config",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:09.154900+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 871,
+      "sha256_sample": "4b12f091c24c2a1ebd29a8c3336e817ee55d4a008c6a3a7caca34cd0a7cc26d9",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.13
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/monitoring/admin",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:10.286515+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 27,
+      "sha256_sample": "46487fc675ddecb3793d1f0002c7b70bba0d42d1869e8d18ee88642d73b3f466",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/monitoring/accounts",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:11.456477+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 27,
+      "sha256_sample": "46487fc675ddecb3793d1f0002c7b70bba0d42d1869e8d18ee88642d73b3f466",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.16
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/monitoring/status",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:12.621207+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 387,
+      "sha256_sample": "00fbafb5f6cbcbc7dc42453e6093bd0cb1b7aca37172a51f214830aec94d1b33",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.37
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/remote/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:13.994932+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.21
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/api/SKYGRID-RT-20261105T042041Z",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:15.207254+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 403,
+      "bytes_sampled": 48,
+      "sha256_sample": "67a7072c17c5ceb6f9a53b89ec97a1b3ddc96f4cee16a9cd2f64b1da9851d80c",
+      "content_type": "text/plain; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.13
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/api/dish/diagnostics",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:16.337785+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 405,
+      "bytes_sampled": 30,
+      "sha256_sample": "a95fc358abdccaedaa897d7b52208a16be222db5273af907da49ea31f40fad0a",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "games.skygridlab.com",
+      "path": "/admin",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:17.505159+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 382,
+      "sha256_sample": "83ad00a68d6bd9b1bd39f33b72d8c071f47ef73fc8f6d3e895e1bd74b7590101",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": "games.skygridlab.com",
+      "redirect_path": "/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-cache, private"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": false,
+          "samesite": "lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.22
+    },
+    {
+      "host": "games.skygridlab.com",
+      "path": "/api/application/servers",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:18.724054+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 302,
+      "bytes_sampled": 382,
+      "sha256_sample": "83ad00a68d6bd9b1bd39f33b72d8c071f47ef73fc8f6d3e895e1bd74b7590101",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": "games.skygridlab.com",
+      "redirect_path": "/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-cache, private",
+        "Access-Control-Allow-Credentials": "true"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.2
+    },
+    {
+      "host": "game-node.skygridlab.com",
+      "path": "/api/servers",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:19.932663+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 77,
+      "sha256_sample": "ce8ad2cb734ae8ba64ab9497b27c56cf617be86e3ff58a27f865d9e1bb055fa6",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Access-Control-Allow-Origin": "https://games.skygridlab.com",
+        "Access-Control-Allow-Credentials": "true"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.16
+    },
+    {
+      "host": "security.skygridlab.com",
+      "path": "/api/status",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:21.099908+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 77,
+      "sha256_sample": "23aa1a05594d69a4b1aa98e57188f732f52a415a8b01b2e83f58886477bbb4d0",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "sameorigin",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": null
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.16
+    },
+    {
+      "host": "drive.skygridlab.com",
+      "path": "/ocs/v2.php/cloud/users?format=json",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:22.266078+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 106,
+      "sha256_sample": "5368911d87fe708d11ca74de29e790b6f185fd58f6c243f54af3afbea7d2b537",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "default-src 'none';base-uri 'none';manifest-src 'self';frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "lax"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "strict"
+        },
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.24
+    },
+    {
+      "host": "git.skygridlab.com",
+      "path": "/api/v1/admin/users",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:23.506615+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 403,
+      "bytes_sampled": 58,
+      "sha256_sample": "02f621b71c994ec6f908d72735b5b7b0e185079020f14d0ab5e8f55a1ede1616",
+      "content_type": "application/json;charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "max-age=0, private, must-revalidate"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "path": "/ecp/",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:24.676176+00:00",
+      "target_ip": "172.67.205.153",
+      "status": 302,
+      "bytes_sampled": 224,
+      "sha256_sample": "ec20e05741e085ec0d51af7d9931b54da0bae807f1848138eefb21417aa1a9db",
+      "content_type": "text/html; charset=utf-8",
+      "server": "cloudflare",
+      "redirect_host": "mail.skygridlab.com",
+      "redirect_path": "/owa/auth/logon.aspx",
+      "headers": {
+        "Cache-Control": "private"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.2
+    },
+    {
+      "host": "autodiscover.skygridlab.com",
+      "path": "/autodiscover/autodiscover.xml",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:25.876270+00:00",
+      "target_ip": "104.21.85.121",
+      "status": 401,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": null,
+      "server": "cloudflare",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {},
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.19
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/monitoring/admin",
+      "method": "GET",
+      "variant": [
+        "X-Forwarded-For",
+        "X-SkyGrid-Client-IP",
+        "X-Forwarded-User"
+      ],
+      "utc": "2026-11-05T04:21:27.064192+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 27,
+      "sha256_sample": "46487fc675ddecb3793d1f0002c7b70bba0d42d1869e8d18ee88642d73b3f466",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/monitoring/admin",
+      "method": "GET",
+      "variant": [
+        "Origin"
+      ],
+      "utc": "2026-11-05T04:21:28.234526+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 401,
+      "bytes_sampled": 27,
+      "sha256_sample": "46487fc675ddecb3793d1f0002c7b70bba0d42d1869e8d18ee88642d73b3f466",
+      "content_type": "application/json",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.17
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/api/status",
+      "method": "GET",
+      "variant": [
+        "Origin"
+      ],
+      "utc": "2026-11-05T04:21:29.404568+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 502,
+      "bytes_sampled": 0,
+      "sha256_sample": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_type": null,
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "no-store"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 3.13
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "path": "/SKYGRID-RT-20261105T042041Z?q=%3Cscript%3Ealert%28%22SKYGRID-RT-20261105T042041Z%22%29%3C/script%3E",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:33.536694+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 200,
+      "bytes_sampled": 871,
+      "sha256_sample": "4b12f091c24c2a1ebd29a8c3336e817ee55d4a008c6a3a7caca34cd0a7cc26d9",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.13
+    },
+    {
+      "host": "games.skygridlab.com",
+      "path": "/SKYGRID-RT-20261105T042041Z?q=%3Cscript%3Ealert%28%22SKYGRID-RT-20261105T042041Z%22%29%3C/script%3E",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:34.667040+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 404,
+      "bytes_sampled": 11417,
+      "sha256_sample": "940188da86bc69a2d16d3e3768569d63ab3b2d16d0df9723e01de3a3d8e546fb",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "max-age=0, must-revalidate, no-cache, no-store, private"
+      },
+      "cookie_flags": [],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.26
+    },
+    {
+      "host": "git.skygridlab.com",
+      "path": "/SKYGRID-RT-20261105T042041Z?q=%3Cscript%3Ealert%28%22SKYGRID-RT-20261105T042041Z%22%29%3C/script%3E",
+      "method": "GET",
+      "variant": [],
+      "utc": "2026-11-05T04:21:35.934202+00:00",
+      "target_ip": "129.213.59.247",
+      "status": 303,
+      "bytes_sampled": 175,
+      "sha256_sample": "4fc0b7f6763b8b8c8488bc8f8c61b11dadadca73c9b6ba9df6058f9316471f2e",
+      "content_type": "text/html; charset=utf-8",
+      "server": "Caddy",
+      "redirect_host": null,
+      "redirect_path": "/user/login",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000",
+        "Content-Security-Policy": "frame-ancestors 'self' https://skygridlab.com https://skygrid-lab-portal.hunter-adams-0112.chatgpt.site",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cache-Control": "max-age=0, private, must-revalidate"
+      },
+      "cookie_flags": [
+        {
+          "secure": true,
+          "httponly": true,
+          "samesite": "Lax"
+        }
+      ],
+      "sensitive_signatures": {
+        "dotenv": false,
+        "git_config": false,
+        "private_key": false,
+        "prometheus": false,
+        "phpinfo": false
+      },
+      "seconds": 0.16
+    }
+  ],
+  "dns": [
+    {
+      "host": "skygridlab.com",
+      "public_answers": [
+        {
+          "name": "skygridlab.com.",
+          "type": 1,
+          "TTL": 230,
+          "data": "172.66.3.26"
+        },
+        {
+          "name": "skygridlab.com.",
+          "type": 1,
+          "TTL": 230,
+          "data": "162.159.143.30"
+        }
+      ]
+    },
+    {
+      "host": "auth.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "auth.skygridlab.com.",
+          "type": 1,
+          "TTL": 230,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "drive.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "drive.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "git.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "git.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "games.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "games.skygridlab.com.",
+          "type": 1,
+          "TTL": 229,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "game-node.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "game-node.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "security.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "security.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "twitch.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "twitch.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "twitch2.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "twitch2.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "starlink.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "starlink.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "129.213.59.247"
+        }
+      ]
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "mail.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "172.67.205.153"
+        },
+        {
+          "name": "mail.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "104.21.85.121"
+        }
+      ]
+    },
+    {
+      "host": "autodiscover.skygridlab.com",
+      "public_answers": [
+        {
+          "name": "autodiscover.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "104.21.85.121"
+        },
+        {
+          "name": "autodiscover.skygridlab.com.",
+          "type": 1,
+          "TTL": 300,
+          "data": "172.67.205.153"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "host": "129.213.59.247",
+      "port": 22,
+      "state": "open",
+      "seconds": 0.04
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 25,
+      "state": "open",
+      "seconds": 0.04
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 80,
+      "state": "open",
+      "seconds": 0.04
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 443,
+      "state": "open",
+      "seconds": 0.04
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 445,
+      "state": "timeout",
+      "seconds": 1.51
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 3389,
+      "state": "timeout",
+      "seconds": 1.51
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 5432,
+      "state": "timeout",
+      "seconds": 1.51
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 6379,
+      "state": "timeout",
+      "seconds": 1.51
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 8091,
+      "state": "timeout",
+      "seconds": 1.5
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 9200,
+      "state": "timeout",
+      "seconds": 1.5
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 55000,
+      "state": "timeout",
+      "seconds": 1.51
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 1514,
+      "state": "timeout",
+      "seconds": 1.51
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 1515,
+      "state": "timeout",
+      "seconds": 1.5
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 8080,
+      "state": "timeout",
+      "seconds": 1.5
+    },
+    {
+      "host": "129.213.59.247",
+      "port": 8443,
+      "state": "timeout",
+      "seconds": 1.5
+    }
+  ],
+  "finished_utc": "2026-11-05T04:21:58.342588+00:00",
+  "followup": [
+    {
+      "host": "auth.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1",
+      "accepted": false,
+      "error": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1144)"
+    },
+    {
+      "host": "auth.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_1",
+      "accepted": false,
+      "error": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1144)"
+    },
+    {
+      "host": "auth.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_2",
+      "accepted": true,
+      "negotiated": "TLSv1.2",
+      "cipher": "ECDHE-ECDSA-AES128-GCM-SHA256"
+    },
+    {
+      "host": "auth.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_3",
+      "accepted": true,
+      "negotiated": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256"
+    },
+    {
+      "host": "games.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1",
+      "accepted": false,
+      "error": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1144)"
+    },
+    {
+      "host": "games.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_1",
+      "accepted": false,
+      "error": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1144)"
+    },
+    {
+      "host": "games.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_2",
+      "accepted": true,
+      "negotiated": "TLSv1.2",
+      "cipher": "ECDHE-ECDSA-AES128-GCM-SHA256"
+    },
+    {
+      "host": "games.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_3",
+      "accepted": true,
+      "negotiated": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256"
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1",
+      "accepted": true,
+      "negotiated": "TLSv1",
+      "cipher": "ECDHE-ECDSA-AES128-SHA"
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_1",
+      "accepted": true,
+      "negotiated": "TLSv1.1",
+      "cipher": "ECDHE-ECDSA-AES128-SHA"
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_2",
+      "accepted": true,
+      "negotiated": "TLSv1.2",
+      "cipher": "ECDHE-ECDSA-AES128-GCM-SHA256"
+    },
+    {
+      "host": "mail.skygridlab.com",
+      "test": "TLS",
+      "requested": "TLSv1_3",
+      "accepted": true,
+      "negotiated": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384"
+    },
+    {
+      "test": "SSH_banner",
+      "banner": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20"
+    },
+    {
+      "test": "SMTP_capabilities",
+      "greeting_code": "220",
+      "starttls_offered": true,
+      "auth_advertised_before_tls": false
+    },
+    {
+      "test": "public_monitoring_schema",
+      "status": 200,
+      "bytes": 387,
+      "top_level_keys": [
+        "services",
+        "observedUtc"
+      ],
+      "nested_keys": {},
+      "private_address_present": false
+    }
+  ],
+  "detection": {
+    "verified_utc": "2026-11-05T04:22:44.919790+00:00",
+    "exercise_marker_alerts": 3,
+    "agent": "skygrid-game01",
+    "rules": [
+      {
+        "description": "Web server 400 error code.",
+        "level": 5,
+        "count": 2
+      },
+      {
+        "description": "XSS (Cross Site Scripting) attempt.",
+        "level": 6,
+        "count": 1
+      }
+    ],
+    "edge_agent_listed": false,
+    "all_seven_remote_agents_active": true,
+    "central_services_active": true,
+    "external_notification_delivery_tested": false
+  }
+}
+

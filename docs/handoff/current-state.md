@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## Public attack simulation — 5 November 2026 UTC
+
+Completed a bounded unauthenticated test of SkyGrid's public endpoints. No tested access-control bypass or secret-file disclosure; mail's Cloudflare front end accepts TLS1.0/1.1 and should be reviewed for minimumTLS1.2. Wazuh detected the GAME01 XSS-pattern probe; gateway/app coverage and external notification remain unverified. EDGE SSH reachable from tested egress; source restrictions unknown. Telemetry /api/status502 observed. No production configuration changes. Test used forced public DNS from the admin workstation, not an independent external source. [Findings, evidence and next order](../maintenance/2026-11-05-public-attack-simulation.md).
+
 ## Minecraft recovered — 5 November 2026 UTC (4 November local)
 
 GAME01 Java server now runs the official ATM10 **8.5**, Minecraft1.21.1 / NeoForge21.1.265. Fixed mixed-release mods/obsolete Ars Polymorphia crash; original mods and stopped world/config archive retained. First start, Minecraft status, normal panel stop (all dimensions saved, exit0), and second start/status verified. Updated pack metadata and patched updater to preserve old mods separately and disable ATM internal restart loops. Clients must use8.5. Backup shares ESXi storage; physical-storage issue remains open. [Evidence and recovery](../maintenance/2026-11-05-minecraft-modpack-recovery.md).
