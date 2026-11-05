@@ -1,4 +1,8 @@
-# Completed changes through 4 November 2026
+# Completed changes through 5 November 2026
+
+## 5 November 2026 (UTC)
+
+- Recovered GAME01 Minecraft to user-selected official ATM10 8.5: replaced mixed569-JAR active set with verified official468, preserving all original mods and stopped world/config recovery archive. Fixed obsolete Ars Polymorphia crash and panel-stop restart loop; cleaned stale quest definitions with prior copy retained. Two starts/status handshakes and normal all-dimension save/stop (exit0) passed. Corrected pack metadata and tested/deployed updater preservation/launcher repair. Clients require8.5. Physical-storage incident remains open. [Evidence and rollback](maintenance/2026-11-05-minecraft-modpack-recovery.md).
 
 ## 4 November 2026 (UTC)
 

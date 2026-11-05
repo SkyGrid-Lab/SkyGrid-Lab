@@ -14,7 +14,7 @@ Latest service maintenance: **3 November 2026**; see [installed patches and vali
 | Mail | https://mail.skygridlab.com/owa | Mailbox access/delivery recovered 3 November: four queued messages DELIVER-confirmed, MAPI/mail-flow tests pass. RPC mitigation staged; controlled reboot pending storage/recovery readiness. EX01 remains the only active server |
 | Files | https://drive.skygridlab.com | Restored: Nextcloud maintenance=false, no DB upgrade needed, database/LDAP checks pass; HTTPS302. Underlying SSD fault remains |
 | Git | https://git.skygridlab.com | Restored: HTTPS200, Gitea container running. GitHub remains canonical; underlying SSD fault remains |
-| Pelican | https://games.skygridlab.com | Restored: public panel302/Wings401; GAME01 services active, Minecraft1.21.1 status handshake succeeds. No GAME01 restart |
+| Pelican | https://games.skygridlab.com | Verified5NovUTC: official ATM10 8.5/Minecraft1.21.1; status responds, normal save/stop/restart passes; panel302/Wings401. Clients require8.5. [Recovery evidence](maintenance/2026-11-05-minecraft-modpack-recovery.md) |
 | Twitch miner 1 | https://twitch.skygridlab.com | Healthy; protected administration |
 | Twitch miner 2 | https://twitch2.skygridlab.com | Healthy; protected administration |
 | Wazuh security dashboard | https://security.skygridlab.com | Restored: public302, APP01 transit active; SEC01 manager/indexer/dashboard and seven remote agents Active |

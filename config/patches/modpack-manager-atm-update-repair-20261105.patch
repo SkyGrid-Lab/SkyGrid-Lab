@@ -1,0 +1,68 @@
+--- ModpackInstallService.php.before
++++ ModpackInstallService.php
+@@ -662,6 +662,7 @@
+         }
+ 
+         if (!($options['delete_existing'] ?? false)) {
++            $this->preservePreviousMods($record);
+             $record->appendLog('Skipping directory deletion ("Delete existing files" was not enabled).');
+             $record->update(['progress' => 24]);
+             $record->markStepDone('delete_files');
+@@ -674,6 +675,34 @@
+         $record->update(['progress' => 24]);
+         $record->markStepDone('delete_files');
+         $record->appendLog('Old files removed.');
++    }
++
++    /** Keep the previous mod set for rollback instead of mixing pack releases. */
++    private function preservePreviousMods(ModpackInstall $record): void
++    {
++        $entries = $this->fileRepo->getDirectory('/');
++        $names = array_column($entries, 'name');
++        if (!in_array('mods', $names, true)) {
++            return;
++        }
++
++        $previous = '.modpack-manager-previous-mods-' . (int) $record->id;
++        if (in_array($previous, $names, true)) {
++            throw new RuntimeException('Previous mod-set recovery folder already exists; no files were replaced.');
++        }
++
++        $this->fileRepo->renameFiles('/', [['from' => 'mods', 'to' => $previous]])->throw();
++        $record->appendLog('  Preserved previous /mods/ as /' . $previous . '/; incoming pack gets a fresh mod directory.');
++    }
++
++    /** Pack scripts must return control to Pelican after Java stops. */
++    private function bundledLauncherStartup(string $launcher, string $text): string
++    {
++        $startup = $launcher === 'run.sh'
++            ? 'bash run.sh nogui'
++            : ($this->launcherAcceptsArguments($text) ? 'bash startserver.sh nogui' : 'bash startserver.sh');
++
++        return str_contains($text, 'ATM10_RESTART') ? 'ATM10_RESTART=false ' . $startup : $startup;
+     }
+ 
+     private function cleanExistingServerRoot(ModpackInstall $record, array $options): void
+@@ -1382,9 +1411,7 @@
+                 $loader = $meta['loader'];
+                 $loaderVer = $meta['version'];
+                 $mc = $meta['mc'];
+-                $startup = $candidate === 'run.sh'
+-                    ? 'bash run.sh nogui'
+-                    : ($this->launcherAcceptsArguments($launcherText) ? 'bash startserver.sh nogui' : 'bash startserver.sh');
++                $startup = $this->bundledLauncherStartup($candidate, $launcherText);
+ 
+                 $runtime = $ready ? 'existing runtime verified' : 'launcher installs its runtime on first start';
+                 $record->appendLog("  Self-contained {$candidate} detected — {$runtime}.");
+@@ -1935,9 +1962,7 @@
+                 continue;
+             }
+ 
+-            $startup = $launcher === 'run.sh'
+-                ? 'bash run.sh nogui'
+-                : ($this->launcherAcceptsArguments($text) ? 'bash startserver.sh nogui' : 'bash startserver.sh');
++            $startup = $this->bundledLauncherStartup($launcher, $text);
+ 
+             $server->update(['startup' => $startup]);
+             $record->appendLog("  Pack launcher verified after reinstall; startup set to “{$startup}”.");
+

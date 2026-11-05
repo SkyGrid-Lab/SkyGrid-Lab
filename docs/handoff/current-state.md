@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## Minecraft recovered — 5 November 2026 UTC (4 November local)
+
+GAME01 Java server now runs the official ATM10 **8.5**, Minecraft1.21.1 / NeoForge21.1.265. Fixed mixed-release mods/obsolete Ars Polymorphia crash; original mods and stopped world/config archive retained. First start, Minecraft status, normal panel stop (all dimensions saved, exit0), and second start/status verified. Updated pack metadata and patched updater to preserve old mods separately and disable ATM internal restart loops. Clients must use8.5. Backup shares ESXi storage; physical-storage issue remains open. [Evidence and recovery](../maintenance/2026-11-05-minecraft-modpack-recovery.md).
+
 ## Storage verification — 4 November 2026, 16:10 UTC
 
 All five drives rechecked: no increase in failed-command/read/write counters since 03:00 UTC; ...1EH remains 26/23/1. Current VMkernel logs independently confirm AHCI port resets and failed reads at 00:11:52/00:12:36/01:37:58 UTC; another extent has a separate write-timeout/abort sequence. Faulty component remains unisolated (SSD, SATA data/power path, controller or driver). The earlier ESXi 99/100 and 100/100 wear scores are **not independently verified remaining-life percentages**; direct vendor attribute-ID/full-width SMART validation is pending. ESXi exposes summary reads only; no packaged smartctl detected. No erase, trim, counter reset, driver/firmware change or outage. [Evidence and prepared non-destructive offline procedure](../maintenance/2026-11-04-drive-diagnostics.md). Physical live-boot access and a planned VM outage require user coordination before execution; keep services online meanwhile.
