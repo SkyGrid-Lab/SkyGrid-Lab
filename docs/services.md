@@ -1,5 +1,9 @@
 # Current service directory
 
+## Network/host assessment — 5 November 2026 UTC
+
+Completed bounded network-wide checks and temporary standard-user authorization tests; APP01 containers and Minecraft remain online. Management reachability, ESXi lifecycle, legacy TLS and identity/logging gaps require follow-up. SSD ...1EH now27 failed commands/24 reads/onewrite, stable repeat; the physical fault is unresolved. The test account is disabled onbothDCs and its protected credential record remains after a blocked cleanup action. [Assessment, limits and next order](maintenance/2026-11-05-network-host-assessment.md).
+
 ## Recovery validation — 4 November 2026
 
 APP01 services restored on kernel 7.0.0-42 after boot-time journal/filesystem repair; GAME01 passes service/Minecraft status checks. **Physical storage remains faulty** (SSD ...1EH26/23/1); working routes do not establish a durable hardware repair. Independent encrypted preboot application/SQL/runtime recovery copy on V28CM02 passed all six encrypted/decrypted hashes and archive-path validation at02:12:54UTC; private key retained there. This is targeted recovery, not a full VM restore test. [Recovery evidence and remaining order](maintenance/2026-11-04-app01-game01-recovery.md).

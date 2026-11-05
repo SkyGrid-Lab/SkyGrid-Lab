@@ -1,0 +1,3486 @@
+{
+  "captured_utc": "2026-11-05T04:39:57.953304+00:00",
+  "status": "Completed bounded production-safe network/host and standard-user authorization assessment; remaining scope limits documented",
+  "scope": "SkyGrid-managed systems; router/personal devices excluded",
+  "administrative_audits_are_not_exploitation": true,
+  "limitations": [
+    "No independent Internet source",
+    "No credential dumping, exploit execution, password spraying, persistence or denial of service",
+    "No powered-on testing of offline ROOTCA01",
+    "EDGE authenticated host audit unavailable in this run",
+    "No network-wide IPv6/UDP coverage or exhaustive 65535-port scan",
+    "No CA enrollment/issuance abuse test or full recovery exercise",
+    "No vulnerability counts interpreted as proven exploitation",
+    "No unrestricted exploitation or exhaustive indirect AD attack-path coverage"
+  ],
+  "esxi": {
+    "utc": "2026-11-05T04:28:10.376501+00:00",
+    "version": {
+      "name": "VMware ESXi 7.0.3 build-24784741",
+      "version": "7.0.3",
+      "build": "24784741"
+    },
+    "lockdown": "lockdownDisabled",
+    "services": [
+      {
+        "key": "DCUI",
+        "running": true,
+        "policy": "on"
+      },
+      {
+        "key": "TSM",
+        "running": false,
+        "policy": "off"
+      },
+      {
+        "key": "TSM-SSH",
+        "running": false,
+        "policy": "off"
+      },
+      {
+        "key": "ntpd",
+        "running": true,
+        "policy": "on"
+      },
+      {
+        "key": "sfcbd-watchdog",
+        "running": false,
+        "policy": "on"
+      },
+      {
+        "key": "vpxa",
+        "running": false,
+        "policy": "on"
+      }
+    ],
+    "management_interfaces": [
+      {
+        "device": "vmk0",
+        "portgroup": "Management Network",
+        "ip": "192.168.1.137"
+      }
+    ],
+    "portgroups": [
+      {
+        "name": "VM Network",
+        "vlan": 0,
+        "vswitch": "vSwitch0",
+        "promiscuous": false,
+        "forged_transmits": false,
+        "mac_changes": false
+      },
+      {
+        "name": "Management Network",
+        "vlan": 0,
+        "vswitch": "vSwitch0",
+        "promiscuous": false,
+        "forged_transmits": false,
+        "mac_changes": false
+      }
+    ],
+    "advanced": {
+      "Annotations.WelcomeMessage": "",
+      "Config.HostAgent.plugins.solo.enableMob": false,
+      "DCUI.Access": "root",
+      "Security.AccountLockFailures": 5,
+      "Security.AccountUnlockTime": 900,
+      "Security.PasswordQualityControl": "retry=3 min=disabled,disabled,disabled,7,7",
+      "Syslog.global.logHost": "",
+      "UserVars.ESXiShellInteractiveTimeOut": 600,
+      "UserVars.ESXiShellTimeOut": 600,
+      "UserVars.HostClientWelcomeMessage": "Welcome to {{hostname}}",
+      "UserVars.SuppressShellWarning": 0,
+      "VMkernel.Boot.execInstalledOnly": false
+    },
+    "vms": [
+      {
+        "name": "TWITCH01",
+        "power": "poweredOn",
+        "ip": "192.168.1.35",
+        "guest": "Ubuntu Linux (64-bit)",
+        "hardware_version": "vmx-10",
+        "secure_boot": false,
+        "firmware": "bios",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-GAME01",
+        "power": "poweredOn",
+        "ip": "192.168.1.157",
+        "guest": "Ubuntu Linux (64-bit)",
+        "hardware_version": "vmx-10",
+        "secure_boot": false,
+        "firmware": "bios",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "ChatGPT01",
+        "power": "poweredOn",
+        "ip": "192.168.1.64",
+        "guest": "Microsoft Windows 10 (64-bit)",
+        "hardware_version": "vmx-19",
+        "secure_boot": true,
+        "firmware": "efi",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-UTIL01",
+        "power": "poweredOn",
+        "ip": "192.168.1.154",
+        "guest": "Microsoft Windows Server 2016 or later (64-bit)",
+        "hardware_version": "vmx-14",
+        "secure_boot": false,
+        "firmware": "efi",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-SEC01",
+        "power": "poweredOn",
+        "ip": "192.168.1.158",
+        "guest": "Ubuntu Linux (64-bit)",
+        "hardware_version": "vmx-19",
+        "secure_boot": false,
+        "firmware": "bios",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-CA01",
+        "power": "poweredOn",
+        "ip": "192.168.1.176",
+        "guest": "Ubuntu Linux (64-bit)",
+        "hardware_version": "vmx-10",
+        "secure_boot": false,
+        "firmware": "bios",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-ROOTCA01",
+        "power": "poweredOff",
+        "ip": null,
+        "guest": "Ubuntu Linux (64-bit)",
+        "hardware_version": "vmx-10",
+        "secure_boot": false,
+        "firmware": "bios",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-DC01",
+        "power": "poweredOn",
+        "ip": "192.168.1.150",
+        "guest": "Microsoft Windows Server 2016 or later (64-bit)",
+        "hardware_version": "vmx-14",
+        "secure_boot": false,
+        "firmware": "efi",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-DC02",
+        "power": "poweredOn",
+        "ip": "192.168.1.151",
+        "guest": "Microsoft Windows Server 2016 or later (64-bit)",
+        "hardware_version": "vmx-14",
+        "secure_boot": false,
+        "firmware": "efi",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-EX01",
+        "power": "poweredOn",
+        "ip": "192.168.1.152",
+        "guest": "Microsoft Windows Server 2016 or later (64-bit)",
+        "hardware_version": "vmx-14",
+        "secure_boot": false,
+        "firmware": "efi",
+        "networks": [
+          "VM Network"
+        ]
+      },
+      {
+        "name": "SKYGRID-APP01",
+        "power": "poweredOn",
+        "ip": "192.168.1.155",
+        "guest": "Ubuntu Linux (64-bit)",
+        "hardware_version": "vmx-10",
+        "secure_boot": false,
+        "firmware": "bios",
+        "networks": [
+          "VM Network"
+        ]
+      }
+    ],
+    "host_permissions": [
+      {
+        "principal": "root",
+        "role_id": -1,
+        "propagate": true,
+        "group": false
+      },
+      {
+        "principal": "dcui",
+        "role_id": -1,
+        "propagate": true,
+        "group": false
+      },
+      {
+        "principal": "SKYGRID\\esx^admins",
+        "role_id": -1,
+        "propagate": true,
+        "group": true
+      }
+    ],
+    "management_rules": [
+      {
+        "key": "sshServer",
+        "allowed_all": true,
+        "ip_addresses": [],
+        "ip_networks": []
+      },
+      {
+        "key": "vSphereClient",
+        "allowed_all": true,
+        "ip_addresses": [],
+        "ip_networks": []
+      },
+      {
+        "key": "webAccess",
+        "allowed_all": true,
+        "ip_addresses": [],
+        "ip_networks": []
+      }
+    ],
+    "boot_configuration": {
+      "Mode": "TPM",
+      "RequireExecutablesOnlyFromInstalledVIBs": "false",
+      "RequireSecureBoot": "true"
+    }
+  },
+  "host_audits": {
+    "pentest-app01-output.txt": {
+      "utc": "2026-11-05T04:29:42.423204+00:00",
+      "hostname": "skygrid-app01",
+      "kernel": "7.0.0-42-generic",
+      "os": {
+        "PRETTY_NAME": "\"Ubuntu 26.04.1 LTS\"",
+        "VERSION_ID": "\"26.04\""
+      },
+      "ssh": {
+        "logingracetime": "30",
+        "maxauthtries": "3",
+        "clientaliveinterval": "300",
+        "clientalivecountmax": "2",
+        "permitrootlogin": "no",
+        "pubkeyauthentication": "yes",
+        "passwordauthentication": "no",
+        "kbdinteractiveauthentication": "no",
+        "x11forwarding": "no",
+        "allowtcpforwarding": "yes",
+        "allowagentforwarding": "no",
+        "permittunnel": "no"
+      },
+      "services": {
+        "ufw": "active",
+        "fail2ban": "active",
+        "unattended-upgrades": "active",
+        "wazuh-agent": "active",
+        "docker": "active"
+      },
+      "file_modes": [
+        {
+          "path": "/etc/shadow",
+          "mode": "0o640",
+          "uid": 0,
+          "gid": 42
+        },
+        {
+          "path": "/etc/sudoers",
+          "mode": "0o440",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/lib/docker",
+          "mode": "0o710",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/run/docker.sock",
+          "mode": "0o660",
+          "uid": 0,
+          "gid": 112
+        },
+        {
+          "path": "/var/backups/skygrid",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0
+        }
+      ],
+      "containers": [
+        {
+          "name": "/skygrid-cron-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {
+            "80/tcp": null
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-gitea-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "root",
+          "published_ports": {
+            "22/tcp": null,
+            "3000/tcp": [
+              {
+                "HostIp": "10.90.0.3",
+                "HostPort": "13000"
+              }
+            ]
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-access",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "host",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {},
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-remote-web-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid-remote",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "guacamole",
+          "published_ports": {
+            "8080/tcp": [
+              {
+                "HostIp": "10.90.0.3",
+                "HostPort": "13082"
+              },
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "13082"
+              }
+            ]
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-remote-guacd-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid-remote",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "guacd",
+          "published_ports": {
+            "4822/tcp": null
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-nextcloud-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {
+            "80/tcp": [
+              {
+                "HostIp": "10.90.0.3",
+                "HostPort": "13080"
+              }
+            ]
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-db-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {
+            "5432/tcp": null
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/skygrid-redis-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "skygrid_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {
+            "6379/tcp": null
+          },
+          "docker_socket_mounted": false
+        }
+      ],
+      "ufw": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    192.168.1.0/24            \n[ 2] 51820/udp                  ALLOW IN    129.213.59.247            \n[ 3] 13091/tcp on wg0           ALLOW IN    10.90.0.1                 \n[ 4] 13083/tcp on wg0           ALLOW IN    10.90.0.1                 \n[ 5] 192.168.1.0/24 on ens192   ALLOW FWD   10.90.0.10 on wg0         \n[ 6] 22/tcp on wg0              ALLOW IN    10.90.0.10                \n[ 7] 10.90.0.3 19091/tcp on wg0 ALLOW IN    10.90.0.1",
+      "docker_group_members": ""
+    },
+    "pentest-ca-detail-output.txt": {
+      "service_identity": "User=\nGroup=",
+      "key_file_metadata": [
+        {
+          "path": "/etc/skygrid-pki/secrets/issuer-password",
+          "mode": "0o600",
+          "uid": 999,
+          "gid": 988
+        },
+        {
+          "path": "/etc/skygrid-pki/secrets/provisioner-password",
+          "mode": "0o600",
+          "uid": 999,
+          "gid": 988
+        },
+        {
+          "path": "/etc/skygrid-pki/secrets/issuing_ca_key.pem",
+          "mode": "0o600",
+          "uid": 999,
+          "gid": 988
+        }
+      ],
+      "config": [
+        {
+          "path": "/etc/skygrid-pki/config/ca.json",
+          "address": ":9443",
+          "dnsNames": [
+            "pki.ad.skygridlab.com",
+            "skygrid-ca01.ad.skygridlab.com",
+            "127.0.0.1"
+          ],
+          "provisioners": [],
+          "authority_policy": {
+            "x509": {
+              "allow": {
+                "dns": [
+                  "*.ad.skygridlab.com",
+                  "*.skygridlab.com",
+                  "skygridlab.com"
+                ],
+                "ip": [
+                  "192.168.1.0/24",
+                  "127.0.0.1"
+                ]
+              },
+              "allowWildcardNames": false
+            }
+          },
+          "disableIssuedAtCheck": null
+        }
+      ]
+    },
+    "pentest-ca-unit-output.txt": {
+      "units": [
+        {
+          "unit": "skygrid-pki-crl.service",
+          "properties": "User=\nGroup=\nPrivateTmp=no\nProtectHome=no\nProtectSystem=no\nNoNewPrivileges=no\nActiveState=inactive"
+        },
+        {
+          "unit": "skygrid-step-ca.service",
+          "properties": "User=step-ca\nGroup=step-ca\nPrivateTmp=yes\nProtectHome=yes\nProtectSystem=strict\nNoNewPrivileges=yes\nActiveState=active"
+        }
+      ],
+      "provisioner_storage": {
+        "enableAdmin": true,
+        "db_type": "badgerv2",
+        "static_provisioner_count": 0
+      }
+    },
+    "pentest-ca01-output.txt": {
+      "utc": "2026-11-05T04:30:49.691126+00:00",
+      "hostname": "skygrid-ca01",
+      "kernel": "6.8.0-147-generic",
+      "os": {
+        "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+        "VERSION_ID": "\"24.04\""
+      },
+      "ssh": {},
+      "services": {
+        "ufw": "active",
+        "fail2ban": "inactive",
+        "unattended-upgrades": "active",
+        "wazuh-agent": "inactive",
+        "docker": "inactive"
+      },
+      "file_modes": [
+        {
+          "path": "/etc/shadow",
+          "mode": "0o640",
+          "uid": 0,
+          "gid": 42
+        },
+        {
+          "path": "/etc/sudoers",
+          "mode": "0o440",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/backups/skygrid",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0
+        }
+      ],
+      "containers": [],
+      "ufw": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 9443/tcp                   ALLOW IN    192.168.1.64               # ChatGPT01 PKI pilot\n[ 2] 9443/tcp                   ALLOW IN    192.168.1.154              # UTIL01 PKI pilot\n[ 3] 80/tcp                     ALLOW IN    192.168.1.64               # ChatGPT01 public PKI files\n[ 4] 80/tcp                     ALLOW IN    192.168.1.154              # UTIL01 public PKI files\n[ 5] 80/tcp                     ALLOW IN    192.168.1.0/24             # SkyGrid public CA chain and revocation LAN\n[ 6] 80/tcp                     ALLOW IN    192.168.2.236              # V28CM02 CA chain and revocation\n[ 7] 9443/tcp                   ALLOW IN    192.168.1.150              # SkyGrid approved certificate enrollment\n[ 8] 9443/tcp                   ALLOW IN    192.168.1.151              # SkyGrid approved certificate enrollment\n[ 9] 9443/tcp                   ALLOW IN    192.168.1.152              # SkyGrid approved certificate enrollment\n[10] 9443/tcp                   ALLOW IN    192.168.1.155              # SkyGrid approved certificate enrollment\n[11] 9443/tcp                   ALLOW IN    192.168.1.157              # SkyGrid approved certificate enrollment\n[12] 9443/tcp                   ALLOW IN    192.168.1.158              # SkyGrid approved certificate enrollment",
+      "docker_group_members": ""
+    },
+    "pentest-chatgpt01-output.txt": {
+      "utc": "2026-11-05T04:33:38.4311243Z",
+      "host": "CHATGPT01",
+      "os": "Microsoft Windows 11 Pro",
+      "version": "10.0.26300",
+      "last_boot_utc": "2026-10-25T01:20:46.5000000Z",
+      "smb_server": {
+        "EnableSMB1Protocol": false,
+        "EnableSMB2Protocol": true,
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": false,
+        "EncryptData": false,
+        "RejectUnencryptedAccess": true
+      },
+      "smb_client": {
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EnableInsecureGuestLogons": false
+      },
+      "firewall": [
+        {
+          "Name": "Domain",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Private",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Public",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        }
+      ],
+      "rdp_nla": 0,
+      "winrm_basic": null,
+      "winrm_unencrypted": null,
+      "lsa": {
+        "llmnr_policy": 0,
+        "no_lm_hash": 1,
+        "lm_compatibility": null,
+        "run_as_ppl": 2,
+        "ldap_client_signing": 1,
+        "wdigest": null
+      },
+      "ldap_server": {
+        "channel_binding": null,
+        "signing": null
+      },
+      "shares": [],
+      "defender": {
+        "AMServiceEnabled": true,
+        "AntivirusEnabled": true,
+        "RealTimeProtectionEnabled": true,
+        "BehaviorMonitorEnabled": true,
+        "IoavProtectionEnabled": true,
+        "NISEnabled": true,
+        "IsTamperProtected": true,
+        "AntivirusSignatureVersion": "1.463.130.0",
+        "AntivirusSignatureLastUpdated": "/Date(1793816553000)/"
+      },
+      "device_guard": {
+        "VirtualizationBasedSecurityStatus": 0,
+        "SecurityServicesConfigured": [
+          2
+        ],
+        "SecurityServicesRunning": [
+          0
+        ]
+      },
+      "listening_tcp_ports": [
+        135,
+        139,
+        445,
+        3389,
+        5040,
+        7680,
+        42050,
+        49664,
+        49665,
+        49666,
+        49668,
+        49671,
+        49672,
+        49705,
+        49706
+      ]
+    },
+    "pentest-dc01-output.txt": {
+      "utc": "2026-11-05T04:30:54.9370675Z",
+      "host": "SKYGRID-DC01",
+      "os": "Microsoft Windows Server 2022 Standard",
+      "version": "10.0.20348",
+      "last_boot_utc": "2026-11-03T23:14:34.5000000Z",
+      "smb_server": {
+        "EnableSMB1Protocol": false,
+        "EnableSMB2Protocol": true,
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EncryptData": false,
+        "RejectUnencryptedAccess": true
+      },
+      "smb_client": {
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EnableInsecureGuestLogons": true
+      },
+      "firewall": [
+        {
+          "Name": "Domain",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Private",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Public",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        }
+      ],
+      "rdp_nla": 1,
+      "winrm_basic": "false",
+      "winrm_unencrypted": "false",
+      "lsa": {
+        "llmnr_policy": 0,
+        "no_lm_hash": 1,
+        "lm_compatibility": 5,
+        "run_as_ppl": null,
+        "ldap_client_signing": 1,
+        "wdigest": 0
+      },
+      "ldap_server": {
+        "channel_binding": 1,
+        "signing": 2
+      },
+      "shares": [
+        {
+          "path": "C:\\Windows\\SYSVOL\\sysvol\\ad.skygridlab.com\\SCRIPTS",
+          "name": "NETLOGON",
+          "encrypt": false,
+          "access": [
+            {
+              "AccountName": "Everyone",
+              "AccessControlType": 0,
+              "AccessRight": 2
+            },
+            {
+              "AccountName": "BUILTIN\\Administrators",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            }
+          ]
+        },
+        {
+          "path": "C:\\Windows\\SYSVOL\\sysvol",
+          "name": "SYSVOL",
+          "encrypt": false,
+          "access": [
+            {
+              "AccountName": "Everyone",
+              "AccessControlType": 0,
+              "AccessRight": 2
+            },
+            {
+              "AccountName": "BUILTIN\\Administrators",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            },
+            {
+              "AccountName": "NT AUTHORITY\\Authenticated Users",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            }
+          ]
+        }
+      ],
+      "defender": {
+        "AMServiceEnabled": true,
+        "AntivirusEnabled": true,
+        "RealTimeProtectionEnabled": true,
+        "BehaviorMonitorEnabled": true,
+        "IoavProtectionEnabled": true,
+        "NISEnabled": true,
+        "IsTamperProtected": false,
+        "AntivirusSignatureVersion": "1.463.129.0",
+        "AntivirusSignatureLastUpdated": "/Date(1793810946000)/"
+      },
+      "device_guard": {
+        "VirtualizationBasedSecurityStatus": 0,
+        "SecurityServicesConfigured": [
+          0
+        ],
+        "SecurityServicesRunning": [
+          0
+        ]
+      },
+      "listening_tcp_ports": [
+        53,
+        88,
+        135,
+        139,
+        389,
+        445,
+        464,
+        593,
+        636,
+        3268,
+        3269,
+        3389,
+        5985,
+        5986,
+        9389,
+        47001,
+        49664,
+        49665,
+        49666,
+        49668,
+        49671,
+        49672,
+        49678,
+        49683,
+        49694,
+        52313,
+        52362
+      ]
+    },
+    "pentest-dc02-output.txt": {
+      "utc": "2026-11-05T04:31:35.0046189Z",
+      "host": "SKYGRID-DC02",
+      "os": "Microsoft Windows Server 2022 Standard",
+      "version": "10.0.20348",
+      "last_boot_utc": "2026-11-03T23:10:56.5000000Z",
+      "smb_server": {
+        "EnableSMB1Protocol": false,
+        "EnableSMB2Protocol": true,
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EncryptData": false,
+        "RejectUnencryptedAccess": true
+      },
+      "smb_client": {
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EnableInsecureGuestLogons": true
+      },
+      "firewall": [
+        {
+          "Name": "Domain",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Private",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Public",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        }
+      ],
+      "rdp_nla": 1,
+      "winrm_basic": "false",
+      "winrm_unencrypted": "false",
+      "lsa": {
+        "llmnr_policy": 0,
+        "no_lm_hash": 1,
+        "lm_compatibility": 5,
+        "run_as_ppl": null,
+        "ldap_client_signing": 1,
+        "wdigest": 0
+      },
+      "ldap_server": {
+        "channel_binding": 1,
+        "signing": 2
+      },
+      "shares": [
+        {
+          "path": "C:\\Windows\\SYSVOL\\sysvol\\ad.skygridlab.com\\SCRIPTS",
+          "name": "NETLOGON",
+          "encrypt": false,
+          "access": [
+            {
+              "AccountName": "Everyone",
+              "AccessControlType": 0,
+              "AccessRight": 2
+            },
+            {
+              "AccountName": "BUILTIN\\Administrators",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            }
+          ]
+        },
+        {
+          "path": "C:\\Windows\\SYSVOL\\sysvol",
+          "name": "SYSVOL",
+          "encrypt": false,
+          "access": [
+            {
+              "AccountName": "Everyone",
+              "AccessControlType": 0,
+              "AccessRight": 2
+            },
+            {
+              "AccountName": "BUILTIN\\Administrators",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            },
+            {
+              "AccountName": "NT AUTHORITY\\Authenticated Users",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            }
+          ]
+        }
+      ],
+      "defender": {
+        "AMServiceEnabled": true,
+        "AntivirusEnabled": true,
+        "RealTimeProtectionEnabled": true,
+        "BehaviorMonitorEnabled": true,
+        "IoavProtectionEnabled": true,
+        "NISEnabled": true,
+        "IsTamperProtected": false,
+        "AntivirusSignatureVersion": "1.463.129.0",
+        "AntivirusSignatureLastUpdated": "/Date(1793810946000)/"
+      },
+      "device_guard": {
+        "VirtualizationBasedSecurityStatus": 0,
+        "SecurityServicesConfigured": [
+          0
+        ],
+        "SecurityServicesRunning": [
+          0
+        ]
+      },
+      "listening_tcp_ports": [
+        53,
+        88,
+        135,
+        139,
+        389,
+        445,
+        464,
+        593,
+        636,
+        3268,
+        3269,
+        3389,
+        5985,
+        5986,
+        9389,
+        47001,
+        49664,
+        49665,
+        49666,
+        49668,
+        49670,
+        49672,
+        49678,
+        49685,
+        49694,
+        49760,
+        49818
+      ]
+    },
+    "pentest-domain-output.txt": {
+      "utc": "2026-11-05T04:29:38.7101113Z",
+      "domain": "ad.skygridlab.com",
+      "mode": "Windows2016Domain",
+      "password_policy": {
+        "MinPasswordLength": 14,
+        "PasswordHistoryCount": 24,
+        "ComplexityEnabled": true,
+        "ReversibleEncryptionEnabled": false,
+        "LockoutThreshold": 10,
+        "LockoutMinutes": 15
+      },
+      "enabled_users": 21,
+      "preauth_disabled": 0,
+      "nonexpiring_passwords": 20,
+      "user_spns": 0,
+      "delegatable_privileged_users": 2,
+      "unconstrained_user_delegation": 0,
+      "privileged_group_member_counts": {
+        "Domain Admins": 2,
+        "Enterprise Admins": 2,
+        "Group Policy Creator Owners": 1,
+        "Schema Admins": 2
+      },
+      "computers": [
+        {
+          "Name": "SKYGRID-DC01",
+          "Enabled": true,
+          "OperatingSystem": "Windows Server 2022 Standard",
+          "IPv4Address": "192.168.1.150",
+          "TrustedForDelegation": true,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "SKYGRID-DC02",
+          "Enabled": true,
+          "OperatingSystem": "Windows Server 2022 Standard",
+          "IPv4Address": "192.168.1.151",
+          "TrustedForDelegation": true,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "SKYGRID-EX01",
+          "Enabled": true,
+          "OperatingSystem": "Windows Server 2022 Standard",
+          "IPv4Address": "192.168.1.152",
+          "TrustedForDelegation": false,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "SKYGRID-EX02",
+          "Enabled": true,
+          "OperatingSystem": "Windows Server 2022 Standard",
+          "IPv4Address": "192.168.1.153",
+          "TrustedForDelegation": false,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "SKYGRID-UTIL01",
+          "Enabled": true,
+          "OperatingSystem": "Windows Server 2025 Standard",
+          "IPv4Address": "192.168.1.154",
+          "TrustedForDelegation": false,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "V28CM02",
+          "Enabled": true,
+          "OperatingSystem": "Windows 11 Pro",
+          "IPv4Address": "192.168.1.108",
+          "TrustedForDelegation": false,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "CHATGPT01",
+          "Enabled": true,
+          "OperatingSystem": "Windows 11 Pro",
+          "IPv4Address": "192.168.1.64",
+          "TrustedForDelegation": false,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        },
+        {
+          "Name": "ESXI01",
+          "Enabled": true,
+          "OperatingSystem": "unknown",
+          "IPv4Address": "192.168.1.137",
+          "TrustedForDelegation": false,
+          "TrustedToAuthForDelegation": false,
+          "rbcd_configured": false,
+          "constrained_delegation_targets": 0
+        }
+      ],
+      "replication_failures": 0
+    },
+    "pentest-ex01-output.txt": {
+      "utc": "2026-11-05T04:31:56.2081039Z",
+      "host": "SKYGRID-EX01",
+      "os": "Microsoft Windows Server 2022 Standard",
+      "version": "10.0.20348",
+      "last_boot_utc": "2026-10-23T00:36:31.5000000Z",
+      "smb_server": {
+        "EnableSMB1Protocol": false,
+        "EnableSMB2Protocol": true,
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EncryptData": false,
+        "RejectUnencryptedAccess": true
+      },
+      "smb_client": {
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EnableInsecureGuestLogons": true
+      },
+      "firewall": [
+        {
+          "Name": "Domain",
+          "Enabled": 1,
+          "DefaultInboundAction": 4,
+          "DefaultOutboundAction": 2
+        },
+        {
+          "Name": "Private",
+          "Enabled": 1,
+          "DefaultInboundAction": 4,
+          "DefaultOutboundAction": 2
+        },
+        {
+          "Name": "Public",
+          "Enabled": 1,
+          "DefaultInboundAction": 4,
+          "DefaultOutboundAction": 2
+        }
+      ],
+      "rdp_nla": 1,
+      "winrm_basic": "false",
+      "winrm_unencrypted": "false",
+      "lsa": {
+        "llmnr_policy": 0,
+        "no_lm_hash": 1,
+        "lm_compatibility": 5,
+        "run_as_ppl": null,
+        "ldap_client_signing": 1,
+        "wdigest": 0
+      },
+      "ldap_server": {
+        "channel_binding": null,
+        "signing": null
+      },
+      "shares": [
+        {
+          "path": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\Mailbox\\address",
+          "name": "address",
+          "encrypt": false,
+          "access": [
+            {
+              "AccountName": "NT AUTHORITY\\Authenticated Users",
+              "AccessControlType": 0,
+              "AccessRight": 2
+            }
+          ]
+        }
+      ],
+      "defender": {
+        "AMServiceEnabled": true,
+        "AntivirusEnabled": true,
+        "RealTimeProtectionEnabled": true,
+        "BehaviorMonitorEnabled": true,
+        "IoavProtectionEnabled": true,
+        "NISEnabled": true,
+        "IsTamperProtected": false,
+        "AntivirusSignatureVersion": "1.463.129.0",
+        "AntivirusSignatureLastUpdated": "/Date(1793810946000)/"
+      },
+      "device_guard": {
+        "VirtualizationBasedSecurityStatus": 0,
+        "SecurityServicesConfigured": [
+          0
+        ],
+        "SecurityServicesRunning": [
+          0
+        ]
+      },
+      "listening_tcp_ports": [
+        25,
+        80,
+        81,
+        135,
+        139,
+        443,
+        444,
+        445,
+        465,
+        475,
+        476,
+        477,
+        587,
+        593,
+        717,
+        808,
+        890,
+        1801,
+        2103,
+        2105,
+        2107,
+        2525,
+        3389,
+        3800,
+        3801,
+        3803,
+        3823,
+        3828,
+        3843,
+        3863,
+        3867,
+        3875,
+        5985,
+        5986,
+        6001,
+        6400,
+        6401,
+        6402,
+        6403,
+        6405,
+        6407,
+        6425,
+        6442,
+        6493,
+        6512,
+        6535,
+        6548,
+        6551,
+        6552,
+        6560,
+        6565,
+        6571,
+        6581,
+        6583,
+        6587,
+        6594,
+        6598,
+        6601,
+        6606,
+        6655,
+        6669,
+        6690,
+        6708,
+        6718,
+        6759,
+        6784,
+        6785,
+        6826,
+        6836,
+        6871,
+        6889,
+        6921,
+        6956,
+        6995,
+        7004,
+        7023,
+        7072,
+        8172,
+        9710,
+        20241,
+        20775,
+        22447,
+        24251,
+        24634,
+        27734,
+        34090,
+        42990,
+        42995,
+        43154,
+        47001,
+        64327,
+        64337
+      ]
+    },
+    "pentest-game01-output.txt": {
+      "utc": "2026-11-05T04:30:45.804098+00:00",
+      "hostname": "skygrid-game01",
+      "kernel": "7.0.0-42-generic",
+      "os": {
+        "PRETTY_NAME": "\"Ubuntu 26.04.1 LTS\"",
+        "VERSION_ID": "\"26.04\""
+      },
+      "ssh": {
+        "logingracetime": "30",
+        "maxauthtries": "3",
+        "clientaliveinterval": "300",
+        "clientalivecountmax": "2",
+        "permitrootlogin": "no",
+        "pubkeyauthentication": "yes",
+        "passwordauthentication": "no",
+        "kbdinteractiveauthentication": "no",
+        "x11forwarding": "no",
+        "allowtcpforwarding": "yes",
+        "allowagentforwarding": "no",
+        "permittunnel": "no"
+      },
+      "services": {
+        "ufw": "active",
+        "fail2ban": "active",
+        "unattended-upgrades": "active",
+        "wazuh-agent": "active",
+        "docker": "active"
+      },
+      "file_modes": [
+        {
+          "path": "/etc/shadow",
+          "mode": "0o640",
+          "uid": 0,
+          "gid": 42
+        },
+        {
+          "path": "/etc/sudoers",
+          "mode": "0o440",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/www/pelican/.env",
+          "mode": "0o640",
+          "uid": 33,
+          "gid": 33
+        },
+        {
+          "path": "/var/lib/docker",
+          "mode": "0o710",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/run/docker.sock",
+          "mode": "0o660",
+          "uid": 0,
+          "gid": 112
+        },
+        {
+          "path": "/var/backups/skygrid",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0
+        }
+      ],
+      "containers": [
+        {
+          "name": "/94bae58b-8e5f-488c-9e25-8bc26872f0d4",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "pelican_nw",
+          "caps_added": null,
+          "read_only_root": true,
+          "configured_user": "997:988",
+          "published_ports": {
+            "25565/tcp": [
+              {
+                "HostIp": "192.168.1.157",
+                "HostPort": "25565"
+              }
+            ],
+            "25565/udp": [
+              {
+                "HostIp": "192.168.1.157",
+                "HostPort": "25565"
+              }
+            ]
+          },
+          "docker_socket_mounted": false
+        }
+      ],
+      "ufw": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    192.168.1.0/24            \n[ 2] 22/tcp                     ALLOW IN    10.90.0.0/24              \n[ 3] 80/tcp                     ALLOW IN    192.168.1.0/24            \n[ 4] 80/tcp                     ALLOW IN    10.90.0.0/24              \n[ 5] 8080/tcp                   ALLOW IN    192.168.1.0/24            \n[ 6] 8080/tcp                   ALLOW IN    10.90.0.0/24              \n[ 7] 2022/tcp                   ALLOW IN    192.168.1.0/24            \n[ 8] 2022/tcp                   ALLOW IN    10.90.0.0/24              \n[ 9] 25565                      ALLOW IN    192.168.1.0/24            \n[10] 25565                      ALLOW IN    10.90.0.0/24",
+      "docker_group_members": ""
+    },
+    "pentest-sec01-output.txt": {
+      "utc": "2026-11-05T04:32:07.859590+00:00",
+      "hostname": "skygrid-sec01",
+      "kernel": "6.8.0-147-generic",
+      "os": {
+        "PRETTY_NAME": "\"Ubuntu 24.04.5 LTS\"",
+        "VERSION_ID": "\"24.04\""
+      },
+      "ssh": {
+        "logingracetime": "120",
+        "maxauthtries": "6",
+        "clientaliveinterval": "0",
+        "clientalivecountmax": "3",
+        "permitrootlogin": "no",
+        "pubkeyauthentication": "yes",
+        "passwordauthentication": "no",
+        "kbdinteractiveauthentication": "no",
+        "x11forwarding": "yes",
+        "allowtcpforwarding": "yes",
+        "allowagentforwarding": "yes",
+        "permittunnel": "no"
+      },
+      "services": {
+        "ufw": "active",
+        "fail2ban": "active",
+        "unattended-upgrades": "active",
+        "wazuh-agent": "inactive",
+        "docker": "inactive"
+      },
+      "file_modes": [
+        {
+          "path": "/etc/shadow",
+          "mode": "0o640",
+          "uid": 0,
+          "gid": 42
+        },
+        {
+          "path": "/etc/sudoers",
+          "mode": "0o440",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/backups/skygrid",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0
+        }
+      ],
+      "containers": [],
+      "ufw": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    192.168.0.0/16             # SkyGrid management SSH\n[ 2] 443/tcp                    ALLOW IN    192.168.0.0/16             # Wazuh dashboard\n[ 3] 1514/tcp                   ALLOW IN    192.168.1.0/24             # Wazuh agent events\n[ 4] 1515/tcp                   ALLOW IN    192.168.1.0/24             # Wazuh agent enrollment",
+      "docker_group_members": ""
+    },
+    "pentest-twitch01-output.txt": {
+      "utc": "2026-11-05T04:32:03.301135+00:00",
+      "hostname": "twitch01",
+      "kernel": "7.0.0-42-generic",
+      "os": {
+        "PRETTY_NAME": "\"Ubuntu 26.04.1 LTS\"",
+        "VERSION_ID": "\"26.04\""
+      },
+      "ssh": {
+        "logingracetime": "30",
+        "maxauthtries": "3",
+        "clientaliveinterval": "300",
+        "clientalivecountmax": "2",
+        "permitrootlogin": "no",
+        "pubkeyauthentication": "yes",
+        "passwordauthentication": "no",
+        "kbdinteractiveauthentication": "no",
+        "x11forwarding": "no",
+        "allowtcpforwarding": "yes",
+        "allowagentforwarding": "no",
+        "permittunnel": "no"
+      },
+      "services": {
+        "ufw": "active",
+        "fail2ban": "active",
+        "unattended-upgrades": "active",
+        "wazuh-agent": "active",
+        "docker": "active"
+      },
+      "file_modes": [
+        {
+          "path": "/etc/shadow",
+          "mode": "0o640",
+          "uid": 0,
+          "gid": 42
+        },
+        {
+          "path": "/etc/sudoers",
+          "mode": "0o440",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/lib/docker",
+          "mode": "0o710",
+          "uid": 0,
+          "gid": 0
+        },
+        {
+          "path": "/var/run/docker.sock",
+          "mode": "0o660",
+          "uid": 0,
+          "gid": 112
+        },
+        {
+          "path": "/var/backups/skygrid",
+          "mode": "0o755",
+          "uid": 0,
+          "gid": 0
+        }
+      ],
+      "containers": [
+        {
+          "name": "/twitch-drops-miner-account1-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "twitch-drops-miner_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {
+            "8080/tcp": [
+              {
+                "HostIp": "0.0.0.0",
+                "HostPort": "8080"
+              },
+              {
+                "HostIp": "::",
+                "HostPort": "8080"
+              }
+            ]
+          },
+          "docker_socket_mounted": false
+        },
+        {
+          "name": "/twitch-drops-miner-account2-1",
+          "privileged": false,
+          "pid_mode": "",
+          "network_mode": "twitch-drops-miner_default",
+          "caps_added": null,
+          "read_only_root": false,
+          "configured_user": "",
+          "published_ports": {
+            "8080/tcp": [
+              {
+                "HostIp": "0.0.0.0",
+                "HostPort": "8081"
+              },
+              {
+                "HostIp": "::",
+                "HostPort": "8081"
+              }
+            ]
+          },
+          "docker_socket_mounted": false
+        }
+      ],
+      "ufw": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    192.168.1.0/24            \n[ 2] 22/tcp                     ALLOW IN    10.90.0.0/24              \n[ 3] 8080/tcp                   ALLOW IN    192.168.1.0/24            \n[ 4] 8080/tcp                   ALLOW IN    10.90.0.0/24              \n[ 5] 8081/tcp                   ALLOW IN    192.168.1.0/24            \n[ 6] 8081/tcp                   ALLOW IN    10.90.0.0/24              \n[ 7] 8090/tcp                   ALLOW IN    192.168.1.0/24            \n[ 8] 8090/tcp                   ALLOW IN    10.90.0.0/24",
+      "docker_group_members": ""
+    },
+    "pentest-util01-output.txt": {
+      "utc": "2026-11-05T04:31:44.3520219Z",
+      "host": "SKYGRID-UTIL01",
+      "os": "Microsoft Windows Server 2025 Standard",
+      "version": "10.0.26100",
+      "last_boot_utc": "2026-11-03T23:51:24.5000000Z",
+      "smb_server": {
+        "EnableSMB1Protocol": false,
+        "EnableSMB2Protocol": true,
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EncryptData": true,
+        "RejectUnencryptedAccess": true
+      },
+      "smb_client": {
+        "RequireSecuritySignature": true,
+        "EnableSecuritySignature": true,
+        "EnableInsecureGuestLogons": false
+      },
+      "firewall": [
+        {
+          "Name": "Domain",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Private",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        },
+        {
+          "Name": "Public",
+          "Enabled": 1,
+          "DefaultInboundAction": 0,
+          "DefaultOutboundAction": 0
+        }
+      ],
+      "rdp_nla": 1,
+      "winrm_basic": "false",
+      "winrm_unencrypted": "false",
+      "lsa": {
+        "llmnr_policy": 0,
+        "no_lm_hash": 1,
+        "lm_compatibility": 5,
+        "run_as_ppl": 0,
+        "ldap_client_signing": 1,
+        "wdigest": 0
+      },
+      "ldap_server": {
+        "channel_binding": null,
+        "signing": null
+      },
+      "shares": [
+        {
+          "path": "D:\\Shares\\Share Drive",
+          "name": "Share Drive",
+          "encrypt": true,
+          "access": [
+            {
+              "AccountName": "SKYGRID\\Domain Admins",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            },
+            {
+              "AccountName": "SKYGRID\\SG-ShareDrive-Admins",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            },
+            {
+              "AccountName": "SKYGRID\\SG-ShareDrive-RW",
+              "AccessControlType": 0,
+              "AccessRight": 1
+            },
+            {
+              "AccountName": "SKYGRID\\[dedicated-domain-admin]",
+              "AccessControlType": 0,
+              "AccessRight": 0
+            }
+          ]
+        },
+        {
+          "path": "D:\\VeeamCatalog",
+          "name": "VBRCatalog",
+          "encrypt": false,
+          "access": [
+            {
+              "AccountName": "BUILTIN\\Administrators",
+              "AccessControlType": 0,
+              "AccessRight": 2
+            }
+          ]
+        }
+      ],
+      "defender": {
+        "AMServiceEnabled": true,
+        "AntivirusEnabled": true,
+        "RealTimeProtectionEnabled": true,
+        "BehaviorMonitorEnabled": true,
+        "IoavProtectionEnabled": true,
+        "NISEnabled": true,
+        "IsTamperProtected": false,
+        "AntivirusSignatureVersion": "1.463.129.0",
+        "AntivirusSignatureLastUpdated": "/Date(1793810946000)/"
+      },
+      "device_guard": {
+        "VirtualizationBasedSecurityStatus": 0,
+        "SecurityServicesConfigured": [
+          0
+        ],
+        "SecurityServicesRunning": [
+          0
+        ]
+      },
+      "listening_tcp_ports": [
+        111,
+        135,
+        139,
+        445,
+        1058,
+        2049,
+        2526,
+        3389,
+        5432,
+        5985,
+        5986,
+        6160,
+        6161,
+        6162,
+        6169,
+        6170,
+        6172,
+        6175,
+        6185,
+        6190,
+        6210,
+        6290,
+        8091,
+        9380,
+        9381,
+        9392,
+        9393,
+        9396,
+        9401,
+        9405,
+        9419,
+        9420,
+        9501,
+        9509,
+        10001,
+        10002,
+        10003,
+        10005,
+        10006,
+        11731,
+        16170,
+        33034,
+        33035,
+        47001,
+        49664,
+        49665,
+        49666,
+        49667,
+        49668,
+        49669,
+        49670,
+        49698
+      ]
+    }
+  },
+  "initial_network_scan": {
+    "utc": "2026-11-05T04:28:37.422819+00:00",
+    "source": "ChatGPT01 management LAN",
+    "ports_tested": [
+      21,
+      22,
+      23,
+      25,
+      53,
+      80,
+      88,
+      111,
+      135,
+      139,
+      389,
+      443,
+      445,
+      465,
+      587,
+      636,
+      902,
+      903,
+      1433,
+      2049,
+      2375,
+      2376,
+      3268,
+      3269,
+      3306,
+      3389,
+      5432,
+      5900,
+      5985,
+      5986,
+      6379,
+      6443,
+      8006,
+      8080,
+      8081,
+      8091,
+      8443,
+      9090,
+      9200,
+      9300,
+      11211,
+      1514,
+      1515,
+      25565,
+      55000
+    ],
+    "total_probes": 495,
+    "hosts": [
+      {
+        "host": "ESXI01",
+        "ip": "192.168.1.137",
+        "open_ports": [
+          80,
+          443,
+          902
+        ],
+        "state_counts": {
+          "timeout": 42,
+          "open": 3
+        }
+      },
+      {
+        "host": "TWITCH01",
+        "ip": "192.168.1.35",
+        "open_ports": [
+          22,
+          8080,
+          8081
+        ],
+        "state_counts": {
+          "timeout": 42,
+          "open": 3
+        }
+      },
+      {
+        "host": "SKYGRID-GAME01",
+        "ip": "192.168.1.157",
+        "open_ports": [
+          22,
+          80,
+          8080,
+          25565
+        ],
+        "state_counts": {
+          "timeout": 41,
+          "open": 4
+        }
+      },
+      {
+        "host": "ChatGPT01",
+        "ip": "192.168.1.64",
+        "open_ports": [
+          135,
+          139,
+          445,
+          3389
+        ],
+        "state_counts": {
+          "timeout": 41,
+          "open": 4
+        }
+      },
+      {
+        "host": "SKYGRID-UTIL01",
+        "ip": "192.168.1.154",
+        "open_ports": [
+          111,
+          135,
+          139,
+          445,
+          2049,
+          3389,
+          5985,
+          5986
+        ],
+        "state_counts": {
+          "timeout": 37,
+          "open": 8
+        }
+      },
+      {
+        "host": "SKYGRID-SEC01",
+        "ip": "192.168.1.158",
+        "open_ports": [
+          22,
+          443,
+          1514,
+          1515
+        ],
+        "state_counts": {
+          "timeout": 41,
+          "open": 4
+        }
+      },
+      {
+        "host": "SKYGRID-CA01",
+        "ip": "192.168.1.176",
+        "open_ports": [
+          80
+        ],
+        "state_counts": {
+          "timeout": 44,
+          "open": 1
+        }
+      },
+      {
+        "host": "SKYGRID-DC01",
+        "ip": "192.168.1.150",
+        "open_ports": [
+          53,
+          88,
+          135,
+          139,
+          389,
+          445,
+          636,
+          3268,
+          3269,
+          3389,
+          5985,
+          5986
+        ],
+        "state_counts": {
+          "timeout": 33,
+          "open": 12
+        }
+      },
+      {
+        "host": "SKYGRID-DC02",
+        "ip": "192.168.1.151",
+        "open_ports": [
+          53,
+          88,
+          135,
+          139,
+          389,
+          445,
+          636,
+          3268,
+          3269,
+          3389,
+          5985,
+          5986
+        ],
+        "state_counts": {
+          "timeout": 33,
+          "open": 12
+        }
+      },
+      {
+        "host": "SKYGRID-EX01",
+        "ip": "192.168.1.152",
+        "open_ports": [
+          25,
+          80,
+          135,
+          139,
+          443,
+          445,
+          465,
+          587,
+          3389,
+          5985,
+          5986
+        ],
+        "state_counts": {
+          "timeout": 34,
+          "open": 11
+        }
+      },
+      {
+        "host": "SKYGRID-APP01",
+        "ip": "192.168.1.155",
+        "open_ports": [
+          22
+        ],
+        "state_counts": {
+          "timeout": 44,
+          "open": 1
+        }
+      }
+    ]
+  },
+  "additional_network_scan": {
+    "total_probes": 120,
+    "hosts": [
+      {
+        "host": "ESXI01",
+        "open_ports": [
+          8000,
+          8300,
+          9080
+        ],
+        "other_results": [
+          {
+            "port": 8083,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 9999,
+            "state": "TimeoutError"
+          }
+        ]
+      },
+      {
+        "host": "SKYGRID-DC01",
+        "open_ports": [
+          464,
+          593,
+          9389
+        ],
+        "other_results": [
+          {
+            "port": 47001,
+            "state": "TimeoutError"
+          }
+        ]
+      },
+      {
+        "host": "SKYGRID-DC02",
+        "open_ports": [
+          464,
+          593,
+          9389
+        ],
+        "other_results": [
+          {
+            "port": 47001,
+            "state": "TimeoutError"
+          }
+        ]
+      },
+      {
+        "host": "SKYGRID-EX01",
+        "open_ports": [
+          81,
+          444,
+          475,
+          476,
+          477,
+          593,
+          717,
+          808,
+          890,
+          1801,
+          2103,
+          2105,
+          2107,
+          2525,
+          3875,
+          6001,
+          6400,
+          6401,
+          6402,
+          6403,
+          6405,
+          6407,
+          6425,
+          6442,
+          6493,
+          6512,
+          6535,
+          6548,
+          6551,
+          6552,
+          6560,
+          6565,
+          6571,
+          6581,
+          6583,
+          6587,
+          6594,
+          6598,
+          6601,
+          6606,
+          6655,
+          6669,
+          6690,
+          6708,
+          6759,
+          6784,
+          6826,
+          6836,
+          6871,
+          6889,
+          6921,
+          6956,
+          6995,
+          7004,
+          7023,
+          7072,
+          8172,
+          9710,
+          22447,
+          24251,
+          24634,
+          27734,
+          34090,
+          42990,
+          42995
+        ],
+        "other_results": [
+          {
+            "port": 3800,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3801,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3803,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3823,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3828,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3843,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3863,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 3867,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 47001,
+            "state": "TimeoutError"
+          }
+        ]
+      },
+      {
+        "host": "SKYGRID-UTIL01",
+        "open_ports": [
+          1058,
+          6160,
+          6161,
+          6162,
+          6169,
+          6170,
+          6185,
+          6190,
+          6210,
+          6290,
+          9380,
+          9381,
+          9392,
+          9393,
+          9396,
+          9401,
+          9405,
+          9419,
+          9420,
+          9501,
+          9509,
+          10001,
+          10002,
+          10003,
+          10005,
+          10006,
+          11731,
+          33034,
+          33035
+        ],
+        "other_results": [
+          {
+            "port": 2526,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 6172,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 6175,
+            "state": "TimeoutError"
+          },
+          {
+            "port": 47001,
+            "state": "TimeoutError"
+          }
+        ]
+      }
+    ]
+  },
+  "protocol_and_reachability_checks": {
+    "pentest-esxi-anon": {
+      "public_service_content_available": true,
+      "anonymous_inventory_view": "vim.fault.NotAuthenticated"
+    },
+    "pentest-services": {
+      "utc": "2026-11-05T04:33:02.288516+00:00",
+      "checks": [
+        {
+          "host": "DC01",
+          "test": "SMB2_negotiate_no_auth",
+          "ntstatus": "0x0",
+          "signing_enabled": true,
+          "signing_required": true,
+          "dialect": "0x302"
+        },
+        {
+          "host": "DC02",
+          "test": "SMB2_negotiate_no_auth",
+          "ntstatus": "0x0",
+          "signing_enabled": true,
+          "signing_required": true,
+          "dialect": "0x302"
+        },
+        {
+          "host": "EX01",
+          "test": "SMB2_negotiate_no_auth",
+          "ntstatus": "0x0",
+          "signing_enabled": true,
+          "signing_required": true,
+          "dialect": "0x302"
+        },
+        {
+          "host": "UTIL01",
+          "test": "SMB2_negotiate_no_auth",
+          "ntstatus": "0x0",
+          "signing_enabled": true,
+          "signing_required": true,
+          "dialect": "0x302"
+        },
+        {
+          "host": "ChatGPT01",
+          "test": "SMB2_negotiate_no_auth",
+          "ntstatus": "0x0",
+          "signing_enabled": true,
+          "signing_required": true,
+          "dialect": "0x302"
+        },
+        {
+          "host": "ESXI01",
+          "test": "anonymous_https",
+          "path": "/ui/",
+          "status": 200,
+          "content_type": "text/html"
+        },
+        {
+          "host": "ESXI01",
+          "test": "anonymous_https",
+          "path": "/mob",
+          "status": 503,
+          "content_type": "text/html"
+        },
+        {
+          "host": "ESXI01",
+          "test": "anonymous_https",
+          "path": "/host/esx.conf",
+          "status": 401,
+          "content_type": null
+        },
+        {
+          "host": "ESXI01",
+          "test": "anonymous_https",
+          "path": "/folder",
+          "status": 401,
+          "content_type": null
+        },
+        {
+          "host": "192.168.1.158",
+          "test": "additional_port",
+          "port": 55000,
+          "state": "TimeoutError"
+        },
+        {
+          "host": "192.168.1.158",
+          "test": "additional_port",
+          "port": 9200,
+          "state": "TimeoutError"
+        },
+        {
+          "host": "192.168.1.155",
+          "test": "additional_port",
+          "port": 2375,
+          "state": "TimeoutError"
+        },
+        {
+          "host": "192.168.1.176",
+          "test": "additional_port",
+          "port": 9443,
+          "state": "open"
+        },
+        {
+          "host": "192.168.1.157",
+          "test": "additional_port",
+          "port": 2022,
+          "state": "open"
+        },
+        {
+          "host": "192.168.1.35",
+          "test": "additional_port",
+          "port": 8090,
+          "state": "open"
+        }
+      ]
+    },
+    "pentest-directory-probes": {
+      "utc": "2026-11-05T04:34:42.547595+00:00",
+      "tests": [
+        {
+          "host": "DC01",
+          "test": "LDAP_anonymous_bind",
+          "result_code": 0,
+          "note": "Anonymous bind alone is not directory read access."
+        },
+        {
+          "host": "DC01",
+          "test": "LDAP_anonymous_domain_base_search",
+          "result_code": 1,
+          "response_contains_dn": false
+        },
+        {
+          "host": "DC01",
+          "test": "LDAP_unsigned_dummy_simple_bind",
+          "result_code": 49,
+          "expected_strong_auth_required": 8
+        },
+        {
+          "host": "DC01",
+          "zone": "ad.skygridlab.com",
+          "test": "DNS_AXFR_no_auth",
+          "rcode": 5,
+          "answers": 0,
+          "bytes_sampled": 35
+        },
+        {
+          "host": "DC01",
+          "zone": "skygridlab.com",
+          "test": "DNS_AXFR_no_auth",
+          "rcode": 5,
+          "answers": 0,
+          "bytes_sampled": 32
+        },
+        {
+          "host": "DC02",
+          "test": "LDAP_anonymous_bind",
+          "result_code": 0,
+          "note": "Anonymous bind alone is not directory read access."
+        },
+        {
+          "host": "DC02",
+          "test": "LDAP_anonymous_domain_base_search",
+          "result_code": 1,
+          "response_contains_dn": false
+        },
+        {
+          "host": "DC02",
+          "test": "LDAP_unsigned_dummy_simple_bind",
+          "result_code": 49,
+          "expected_strong_auth_required": 8
+        },
+        {
+          "host": "DC02",
+          "zone": "ad.skygridlab.com",
+          "test": "DNS_AXFR_no_auth",
+          "rcode": 5,
+          "answers": 0,
+          "bytes_sampled": 35
+        },
+        {
+          "host": "DC02",
+          "zone": "skygridlab.com",
+          "test": "DNS_AXFR_no_auth",
+          "rcode": 5,
+          "answers": 0,
+          "bytes_sampled": 32
+        }
+      ]
+    },
+    "pentest-tls-internal": {
+      "utc": "2026-11-05T04:37:34.799267+00:00",
+      "tests": [
+        {
+          "host": "192.168.1.137",
+          "port": 443,
+          "requested": "TLSv1",
+          "accepted": false,
+          "error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)"
+        },
+        {
+          "host": "192.168.1.137",
+          "port": 443,
+          "requested": "TLSv1_1",
+          "accepted": false,
+          "error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)"
+        },
+        {
+          "host": "192.168.1.137",
+          "port": 443,
+          "requested": "TLSv1_2",
+          "accepted": true,
+          "negotiated": "TLSv1.2",
+          "cipher": "ECDHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "host": "skygrid-dc01.ad.skygridlab.com",
+          "port": 636,
+          "requested": "TLSv1",
+          "accepted": true,
+          "negotiated": "TLSv1",
+          "cipher": "ECDHE-RSA-AES256-SHA"
+        },
+        {
+          "host": "skygrid-dc01.ad.skygridlab.com",
+          "port": 636,
+          "requested": "TLSv1_1",
+          "accepted": true,
+          "negotiated": "TLSv1.1",
+          "cipher": "ECDHE-RSA-AES256-SHA"
+        },
+        {
+          "host": "skygrid-dc01.ad.skygridlab.com",
+          "port": 636,
+          "requested": "TLSv1_2",
+          "accepted": true,
+          "negotiated": "TLSv1.2",
+          "cipher": "ECDHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "host": "skygrid-dc02.ad.skygridlab.com",
+          "port": 636,
+          "requested": "TLSv1",
+          "accepted": true,
+          "negotiated": "TLSv1",
+          "cipher": "ECDHE-RSA-AES256-SHA"
+        },
+        {
+          "host": "skygrid-dc02.ad.skygridlab.com",
+          "port": 636,
+          "requested": "TLSv1_1",
+          "accepted": true,
+          "negotiated": "TLSv1.1",
+          "cipher": "ECDHE-RSA-AES256-SHA"
+        },
+        {
+          "host": "skygrid-dc02.ad.skygridlab.com",
+          "port": 636,
+          "requested": "TLSv1_2",
+          "accepted": true,
+          "negotiated": "TLSv1.2",
+          "cipher": "ECDHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "host": "skygrid-util01.ad.skygridlab.com",
+          "port": 5986,
+          "requested": "TLSv1",
+          "accepted": true,
+          "negotiated": "TLSv1",
+          "cipher": "ECDHE-RSA-AES256-SHA"
+        },
+        {
+          "host": "skygrid-util01.ad.skygridlab.com",
+          "port": 5986,
+          "requested": "TLSv1_1",
+          "accepted": true,
+          "negotiated": "TLSv1.1",
+          "cipher": "ECDHE-RSA-AES256-SHA"
+        },
+        {
+          "host": "skygrid-util01.ad.skygridlab.com",
+          "port": 5986,
+          "requested": "TLSv1_2",
+          "accepted": true,
+          "negotiated": "TLSv1.2",
+          "cipher": "ECDHE-RSA-AES256-GCM-SHA384"
+        },
+        {
+          "host": "pki.ad.skygridlab.com",
+          "port": 9443,
+          "requested": "TLSv1",
+          "accepted": false,
+          "error": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1144)"
+        },
+        {
+          "host": "pki.ad.skygridlab.com",
+          "port": 9443,
+          "requested": "TLSv1_1",
+          "accepted": false,
+          "error": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1144)"
+        },
+        {
+          "host": "pki.ad.skygridlab.com",
+          "port": 9443,
+          "requested": "TLSv1_2",
+          "accepted": true,
+          "negotiated": "TLSv1.2",
+          "cipher": "ECDHE-ECDSA-AES128-GCM-SHA256"
+        }
+      ]
+    },
+    "pentest-nfs": {
+      "host": "UTIL01",
+      "test": "RPC_portmapper_and_NFS_export_list_only",
+      "portmapper_reply": [
+        7610626,
+        1,
+        1,
+        1,
+        5
+      ],
+      "error": "RuntimeError: RPC call was rejected before a port result; no export access demonstrated"
+    },
+    "pentest-app-reach-output.txt": [
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "ESXI01",
+        "port": 443,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "ESXI01",
+        "port": 902,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "DC01",
+        "port": 389,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "DC01",
+        "port": 445,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "DC02",
+        "port": 389,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "DC02",
+        "port": 445,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "UTIL01",
+        "port": 445,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "UTIL01",
+        "port": 5986,
+        "state": "open"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "SEC01",
+        "port": 9200,
+        "state": "TimeoutError"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "SEC01",
+        "port": 55000,
+        "state": "TimeoutError"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "CA01",
+        "port": 443,
+        "state": "TimeoutError"
+      },
+      {
+        "source": "APP01 ordinary-user network context",
+        "host": "CA01",
+        "port": 9000,
+        "state": "TimeoutError"
+      }
+    ],
+    "pentest-game-reach-output.txt": [
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "ESXI01",
+        "port": 443,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "ESXI01",
+        "port": 902,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "DC01",
+        "port": 389,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "DC01",
+        "port": 445,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "DC02",
+        "port": 389,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "DC02",
+        "port": 445,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "UTIL01",
+        "port": 445,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "UTIL01",
+        "port": 5986,
+        "state": "open"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "SEC01",
+        "port": 9200,
+        "state": "TimeoutError"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "SEC01",
+        "port": 55000,
+        "state": "TimeoutError"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "CA01",
+        "port": 443,
+        "state": "TimeoutError"
+      },
+      {
+        "source": "skygrid-game01 process without sudo",
+        "host": "CA01",
+        "port": 9000,
+        "state": "TimeoutError"
+      }
+    ],
+    "pentest-app-container-reach.txt": [
+      {
+        "source": "Nextcloud container www-data",
+        "host": "192.168.1.137",
+        "port": 443,
+        "reachable": true
+      },
+      {
+        "source": "Nextcloud container www-data",
+        "host": "192.168.1.150",
+        "port": 445,
+        "reachable": true
+      },
+      {
+        "source": "Nextcloud container www-data",
+        "host": "192.168.1.154",
+        "port": 5986,
+        "reachable": true
+      }
+    ],
+    "pentest-game-container-reach.txt": [
+      {
+        "source": "Minecraft container UID997",
+        "host": "192.168.1.137",
+        "port": 443,
+        "reachable": true,
+        "exit": 0
+      },
+      {
+        "source": "Minecraft container UID997",
+        "host": "192.168.1.150",
+        "port": 445,
+        "reachable": true,
+        "exit": 0
+      },
+      {
+        "source": "Minecraft container UID997",
+        "host": "192.168.1.154",
+        "port": 5986,
+        "reachable": true,
+        "exit": 0
+      }
+    ],
+    "pentest-util01-extra.txt": [
+      [
+        {
+          "Name": "Get-NfsShare"
+        },
+        {
+          "Name": "Get-NfsSharePermission"
+        }
+      ],
+      {
+        "type": "smb_root_acl",
+        "share": "Share Drive",
+        "share_access": [
+          {
+            "AccountName": "SKYGRID\\Domain Admins",
+            "Right": "Full",
+            "Type": "Allow"
+          },
+          {
+            "AccountName": "SKYGRID\\SG-ShareDrive-Admins",
+            "Right": "Full",
+            "Type": "Allow"
+          },
+          {
+            "AccountName": "SKYGRID\\SG-ShareDrive-RW",
+            "Right": "Change",
+            "Type": "Allow"
+          },
+          {
+            "AccountName": "SKYGRID\\[dedicated-domain-admin]",
+            "Right": "Full",
+            "Type": "Allow"
+          }
+        ],
+        "ntfs": [
+          {
+            "Identity": "NT AUTHORITY\\SYSTEM",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "SKYGRID\\Domain Admins",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "SKYGRID\\[dedicated-domain-admin]",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "SKYGRID\\SG-ShareDrive-RW",
+            "Rights": "Modify, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "SKYGRID\\SG-ShareDrive-Admins",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          }
+        ]
+      },
+      {
+        "type": "smb_root_acl",
+        "share": "VBRCatalog",
+        "share_access": [
+          {
+            "AccountName": "BUILTIN\\Administrators",
+            "Right": "Read",
+            "Type": "Allow"
+          }
+        ],
+        "ntfs": [
+          {
+            "Identity": "BUILTIN\\Administrators",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Administrators",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": true
+          },
+          {
+            "Identity": "NT AUTHORITY\\SYSTEM",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": true
+          },
+          {
+            "Identity": "CREATOR OWNER",
+            "Rights": "268435456",
+            "Type": "Allow",
+            "IsInherited": true
+          },
+          {
+            "Identity": "BUILTIN\\Users",
+            "Rights": "ReadAndExecute, Synchronize",
+            "Type": "Allow",
+            "IsInherited": true
+          },
+          {
+            "Identity": "BUILTIN\\Users",
+            "Rights": "AppendData",
+            "Type": "Allow",
+            "IsInherited": true
+          },
+          {
+            "Identity": "BUILTIN\\Users",
+            "Rights": "CreateFiles",
+            "Type": "Allow",
+            "IsInherited": true
+          }
+        ]
+      }
+    ],
+    "pentest-dc01-extra.txt": [
+      {
+        "type": "smb_root_acl",
+        "share": "NETLOGON",
+        "share_access": [
+          {
+            "AccountName": "Everyone",
+            "Right": "Read",
+            "Type": "Allow"
+          },
+          {
+            "AccountName": "BUILTIN\\Administrators",
+            "Right": "Full",
+            "Type": "Allow"
+          }
+        ],
+        "ntfs": [
+          {
+            "Identity": "CREATOR OWNER",
+            "Rights": "268435456",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\Authenticated Users",
+            "Rights": "-1610612736",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\Authenticated Users",
+            "Rights": "ReadAndExecute, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\SYSTEM",
+            "Rights": "268435456",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\SYSTEM",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Administrators",
+            "Rights": "268435456",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Administrators",
+            "Rights": "Write, ReadAndExecute, ChangePermissions, TakeOwnership, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Server Operators",
+            "Rights": "-1610612736",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Server Operators",
+            "Rights": "ReadAndExecute, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          }
+        ]
+      },
+      {
+        "type": "smb_root_acl",
+        "share": "SYSVOL",
+        "share_access": [
+          {
+            "AccountName": "Everyone",
+            "Right": "Read",
+            "Type": "Allow"
+          },
+          {
+            "AccountName": "BUILTIN\\Administrators",
+            "Right": "Full",
+            "Type": "Allow"
+          },
+          {
+            "AccountName": "NT AUTHORITY\\Authenticated Users",
+            "Right": "Full",
+            "Type": "Allow"
+          }
+        ],
+        "ntfs": [
+          {
+            "Identity": "CREATOR OWNER",
+            "Rights": "-536084480",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\Authenticated Users",
+            "Rights": "-1610612736",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\Authenticated Users",
+            "Rights": "ReadAndExecute, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\SYSTEM",
+            "Rights": "268435456",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "NT AUTHORITY\\SYSTEM",
+            "Rights": "FullControl",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Administrators",
+            "Rights": "-536084480",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Administrators",
+            "Rights": "Write, ReadAndExecute, ChangePermissions, TakeOwnership, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Server Operators",
+            "Rights": "-1610612736",
+            "Type": "Allow",
+            "IsInherited": false
+          },
+          {
+            "Identity": "BUILTIN\\Server Operators",
+            "Rights": "ReadAndExecute, Synchronize",
+            "Type": "Allow",
+            "IsInherited": false
+          }
+        ]
+      },
+      {
+        "type": "user_policy_breakdown",
+        "enabled_health_mailboxes": 16,
+        "nonhealth_nonexpiring": 4,
+        "privileged_nonexpiring": 2,
+        "privileged_delegatable": 2,
+        "privileged_password_age_days": [
+          37,
+          35
+        ]
+      },
+      {
+        "matches": [],
+        "type": "domain_root_broad_write_acl"
+      }
+    ]
+  },
+  "storage_counters": [
+    {
+      "device": "t10.ATA_____Samsung_SSD_870_EVO_250GB_______________S6PDNZ0RA17836Z_____",
+      "failed_commands": "2",
+      "failed_reads": "0",
+      "failed_writes": "0"
+    },
+    {
+      "device": "t10.ATA_____SSDSC2KG019T7R____________________________PHYM816201EH1P9DGN",
+      "failed_commands": "27",
+      "failed_reads": "24",
+      "failed_writes": "1"
+    },
+    {
+      "device": "t10.ATA_____SSDSC2KG019T7R____________________________PHYM8162006C1P9DGN",
+      "failed_commands": "3",
+      "failed_reads": "0",
+      "failed_writes": "1"
+    },
+    {
+      "device": "t10.ATA_____SSDSC2KG019T7R____________________________PHYM816200CQ1P9DGN",
+      "failed_commands": "4",
+      "failed_reads": "2",
+      "failed_writes": "0"
+    },
+    {
+      "device": "t10.ATA_____SSDSC2KG019T7R____________________________PHYM816200E61P9DGN",
+      "failed_commands": "2",
+      "failed_reads": "0",
+      "failed_writes": "0"
+    }
+  ],
+  "storage_first_observed_utc": "2026-11-05T04:36:00.2787302Z",
+  "storage_repeat": {
+    "utc": "2026-11-05T04:40:29.3702319Z",
+    "stats": [
+      {
+        "BlocksRead": "3049764132",
+        "BlocksWritten": "4216195112",
+        "Device": "t10.ATA_____SSDSC2KG019T7R____________________________PHYM816201EH1P9DGN",
+        "FailedBlocksRead": "0",
+        "FailedBlocksWritten": "0",
+        "FailedCommands": "27",
+        "FailedReadOperations": "24",
+        "FailedReserveOperations": "0",
+        "FailedWriteOperations": "1",
+        "ReadOperations": "13765264",
+        "ReservationConflicts": "0",
+        "ReserveOperations": "38243",
+        "SuccessfulCommands": "65690753",
+        "WriteOperations": "51826330"
+      }
+    ]
+  },
+  "scanner_snapshot": {
+    "status": 200,
+    "total": {
+      "value": 23244,
+      "relation": "eq"
+    },
+    "aggregations": {
+      "severity": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "-",
+            "doc_count": 11082
+          },
+          {
+            "key": "High",
+            "doc_count": 6504
+          },
+          {
+            "key": "Medium",
+            "doc_count": 4084
+          },
+          {
+            "key": "Low",
+            "doc_count": 807
+          },
+          {
+            "key": "Critical",
+            "doc_count": 767
+          }
+        ]
+      },
+      "hosts": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "skygrid-app01",
+            "doc_count": 6517,
+            "severity": {
+              "doc_count_error_upper_bound": 0,
+              "sum_other_doc_count": 0,
+              "buckets": [
+                {
+                  "key": "-",
+                  "doc_count": 3264
+                },
+                {
+                  "key": "High",
+                  "doc_count": 1780
+                },
+                {
+                  "key": "Medium",
+                  "doc_count": 1043
+                },
+                {
+                  "key": "Low",
+                  "doc_count": 223
+                },
+                {
+                  "key": "Critical",
+                  "doc_count": 207
+                }
+              ]
+            }
+          },
+          {
+            "key": "skygrid-game01",
+            "doc_count": 6516,
+            "severity": {
+              "doc_count_error_upper_bound": 0,
+              "sum_other_doc_count": 0,
+              "buckets": [
+                {
+                  "key": "-",
+                  "doc_count": 3264
+                },
+                {
+                  "key": "High",
+                  "doc_count": 1780
+                },
+                {
+                  "key": "Medium",
+                  "doc_count": 1042
+                },
+                {
+                  "key": "Low",
+                  "doc_count": 223
+                },
+                {
+                  "key": "Critical",
+                  "doc_count": 207
+                }
+              ]
+            }
+          },
+          {
+            "key": "twitch01",
+            "doc_count": 6516,
+            "severity": {
+              "doc_count_error_upper_bound": 0,
+              "sum_other_doc_count": 0,
+              "buckets": [
+                {
+                  "key": "-",
+                  "doc_count": 3264
+                },
+                {
+                  "key": "High",
+                  "doc_count": 1780
+                },
+                {
+                  "key": "Medium",
+                  "doc_count": 1042
+                },
+                {
+                  "key": "Low",
+                  "doc_count": 223
+                },
+                {
+                  "key": "Critical",
+                  "doc_count": 207
+                }
+              ]
+            }
+          },
+          {
+            "key": "skygrid-sec01",
+            "doc_count": 3217,
+            "severity": {
+              "doc_count_error_upper_bound": 0,
+              "sum_other_doc_count": 0,
+              "buckets": [
+                {
+                  "key": "-",
+                  "doc_count": 1290
+                },
+                {
+                  "key": "High",
+                  "doc_count": 910
+                },
+                {
+                  "key": "Medium",
+                  "doc_count": 774
+                },
+                {
+                  "key": "Low",
+                  "doc_count": 138
+                },
+                {
+                  "key": "Critical",
+                  "doc_count": 105
+                }
+              ]
+            }
+          },
+          {
+            "key": "SKYGRID-EX01",
+            "doc_count": 472,
+            "severity": {
+              "doc_count_error_upper_bound": 0,
+              "sum_other_doc_count": 0,
+              "buckets": [
+                {
+                  "key": "High",
+                  "doc_count": 250
+                },
+                {
+                  "key": "Medium",
+                  "doc_count": 183
+                },
+                {
+                  "key": "Critical",
+                  "doc_count": 39
+                }
+              ]
+            }
+          },
+          {
+            "key": "SKYGRID-UTIL01",
+            "doc_count": 6,
+            "severity": {
+              "doc_count_error_upper_bound": 0,
+              "sum_other_doc_count": 0,
+              "buckets": [
+                {
+                  "key": "High",
+                  "doc_count": 4
+                },
+                {
+                  "key": "Critical",
+                  "doc_count": 2
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "health": {
+    "APP01_failed_systemd_units": 0,
+    "APP01_running_containers": 8,
+    "APP01_kernel_io_errors_during_assessment": 0,
+    "Minecraft_status": "responding",
+    "players_online_at_check": 0
+  },
+  "temporary_identity_and_authenticated_tests": {
+    "pentest-test-account-created": {
+      "utc": "2026-11-05T04:51:24.8691310Z",
+      "account": "sgpt-20261105",
+      "enabled": true,
+      "primary_group": "Domain Users",
+      "additional_groups": 0,
+      "not_delegated": true,
+      "expires_utc": "2026-11-05T06:45:09.5957115Z",
+      "password_record": "DPAPI protected in credential vault"
+    },
+    "pentest-authenticated": {
+      "utc": "2026-11-05T04:47:23.5607871Z",
+      "account": "sgpt-20261105",
+      "tests": [
+        {
+          "test": "valid_standard_user_LDAPS_authentication",
+          "authenticated": true
+        },
+        {
+          "test": "enabled_user_SPN_candidates",
+          "count": 8
+        },
+        {
+          "test": "enabled_preauth_disabled_candidates",
+          "count": 0
+        },
+        {
+          "note": "Read-only ACL check; replication and credential extraction not attempted",
+          "matching_allow_aces": [],
+          "test": "domain_root_replication_rights_ACE_review_for_test_identity_and_broad_groups"
+        },
+        {
+          "opened": false,
+          "host": "DC01",
+          "share": "C$",
+          "win32_error": 5,
+          "test": "SMB_root_read_attributes_only"
+        },
+        {
+          "opened": false,
+          "host": "DC02",
+          "share": "C$",
+          "win32_error": 5,
+          "test": "SMB_root_read_attributes_only"
+        },
+        {
+          "opened": false,
+          "host": "EX01",
+          "share": "C$",
+          "win32_error": 5,
+          "test": "SMB_root_read_attributes_only"
+        },
+        {
+          "opened": false,
+          "host": "UTIL01",
+          "share": "C$",
+          "win32_error": 5,
+          "test": "SMB_root_read_attributes_only"
+        },
+        {
+          "opened": true,
+          "host": "UTIL01",
+          "share": "Share Drive",
+          "win32_error": 0,
+          "test": "SMB_root_read_attributes_only"
+        },
+        {
+          "opened": false,
+          "host": "DC01",
+          "share": "SYSVOL",
+          "win32_error": 65,
+          "test": "SMB_root_read_attributes_only"
+        },
+        {
+          "opened": false,
+          "host": "skygrid-dc01.ad.skygridlab.com",
+          "error": "Connecting to remote server skygrid-dc01.ad.skygridlab.com failed with the following error message : Access is denied. For more information, see the about_Remote_Troubleshooting Help topic.",
+          "test": "ordinary_user_remote_shell"
+        },
+        {
+          "opened": false,
+          "host": "skygrid-dc02.ad.skygridlab.com",
+          "error": "Connecting to remote server skygrid-dc02.ad.skygridlab.com failed with the following error message : Access is denied. For more information, see the about_Remote_Troubleshooting Help topic.",
+          "test": "ordinary_user_remote_shell"
+        },
+        {
+          "opened": false,
+          "host": "skygrid-ex01.ad.skygridlab.com",
+          "error": "Connecting to remote server skygrid-ex01.ad.skygridlab.com failed with the following error message : Access is denied. For more information, see the about_Remote_Troubleshooting Help topic.",
+          "test": "ordinary_user_remote_shell"
+        },
+        {
+          "opened": false,
+          "host": "skygrid-util01.ad.skygridlab.com",
+          "error": "Connecting to remote server skygrid-util01.ad.skygridlab.com failed with the following error message : Access is denied. For more information, see the about_Remote_Troubleshooting Help topic.",
+          "test": "ordinary_user_remote_shell"
+        }
+      ]
+    },
+    "pentest-auth-esxi": {
+      "test": "ordinary_domain_user_ESXi_access",
+      "login_authenticated": false,
+      "inventory_access": false,
+      "login_result": "vim.fault.NoPermission"
+    },
+    "pentest-auth-followup": {
+      "utc": "2026-11-05T04:48:47.0377679Z",
+      "tests": [
+        {
+          "count": 0,
+          "correction": "Earlier objectClass=user filter included computer objects.",
+          "test": "enabled_human_or_service_user_SPN_candidates_excluding_computers"
+        },
+        {
+          "groups": [
+            "BUILTIN\\Users",
+            "SKYGRID\\SG-ShareDrive-RW",
+            "SKYGRID\\Domain Users"
+          ],
+          "test": "effective_group_membership",
+          "primary_group_id": "513"
+        },
+        {
+          "host": "skygrid-dc01.ad.skygridlab.com",
+          "test": "valid_user_SASL_with_signing_and_sealing_requested_off",
+          "bind_succeeded": true
+        },
+        {
+          "host": "skygrid-dc02.ad.skygridlab.com",
+          "test": "valid_user_SASL_with_signing_and_sealing_requested_off",
+          "bind_succeeded": true
+        },
+        {
+          "directory": true,
+          "host": "UTIL01",
+          "test": "ordinary_user_share_root_metadata_via_explicit_credentials",
+          "accessible": true
+        },
+        {
+          "directory": true,
+          "host": "DC01",
+          "test": "ordinary_user_share_root_metadata_via_explicit_credentials",
+          "accessible": true
+        }
+      ]
+    },
+    "pentest-ldap-unsigned": {
+      "utc": "2026-11-05T04:51:28.267380+00:00",
+      "tests": [
+        {
+          "host": "skygrid-dc01.ad.skygridlab.com",
+          "bind_success": false,
+          "bind_result_code": 8,
+          "bind_description": "strongerAuthRequired"
+        },
+        {
+          "host": "skygrid-dc02.ad.skygridlab.com",
+          "bind_success": false,
+          "bind_result_code": 8,
+          "bind_description": "strongerAuthRequired"
+        }
+      ],
+      "protocol": "NTLMv2 over LDAP389; signing/sealing not requested; dedicated temporary test account only"
+    },
+    "pentest-cleanup-final": {
+      "utc": "2026-11-05T04:53:06.8936191Z",
+      "account": "sgpt-20261105",
+      "disabled_on_both_domain_controllers": true,
+      "credential_record_retained_dpapi_protected": true,
+      "credential_record_deletion": "automatic approval review rejected deletion: blocked by policy",
+      "account_retained_for_audit": true,
+      "test_smb_sessions_remaining": 0
+    },
+    "SPN_query_correction": "Initial objectClass=user count8 included computer accounts; corrected objectCategory=person query count0 is authoritative.",
+    "dotnet_unsigned_bind_correction": "Signing=false/Sealing=false bind success with Negotiate did not prove unsigned wire authentication; direct ldap3 NTLMv2 tests received strongerAuthRequired8 on both DCs.",
+    "detector": {
+      "utc": "2026-11-05T04:52:44.041794+00:00",
+      "status": 200,
+      "total": {
+        "value": 52,
+        "relation": "eq"
+      },
+      "aggregations": {
+        "windows_events": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "4634",
+              "doc_count": 24
+            },
+            {
+              "key": "4738",
+              "doc_count": 10
+            },
+            {
+              "key": "4624",
+              "doc_count": 7
+            },
+            {
+              "key": "4722",
+              "doc_count": 4
+            },
+            {
+              "key": "4725",
+              "doc_count": 4
+            },
+            {
+              "key": "4625",
+              "doc_count": 1
+            },
+            {
+              "key": "4720",
+              "doc_count": 1
+            },
+            {
+              "key": "4776",
+              "doc_count": 1
+            }
+          ]
+        },
+        "rules": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Windows User Logoff",
+              "doc_count": 24
+            },
+            {
+              "key": "User account changed",
+              "doc_count": 10
+            },
+            {
+              "key": "User account enabled or created",
+              "doc_count": 5
+            },
+            {
+              "key": "Successful Remote Logon Detected - User:\\sgpt-20261105 - NTLM authentication, possible pass-the-hash attack - Possible RDP connection. Verify that CHATGPT01 is allowed to perform RDP connections",
+              "doc_count": 4
+            },
+            {
+              "key": "User account disabled or deleted",
+              "doc_count": 4
+            },
+            {
+              "key": "Successful Remote Logon Detected - User:\\sgpt-20261105 - NTLM authentication, possible pass-the-hash attack - Possible RDP connection. Verify that ChatGPT01 is allowed to perform RDP connections",
+              "doc_count": 3
+            },
+            {
+              "key": "Logon Failure - Unknown user or bad password",
+              "doc_count": 1
+            },
+            {
+              "key": "Windows audit failure event",
+              "doc_count": 1
+            }
+          ]
+        },
+        "levels": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": 3,
+              "doc_count": 24
+            },
+            {
+              "key": 8,
+              "doc_count": 19
+            },
+            {
+              "key": 6,
+              "doc_count": 7
+            },
+            {
+              "key": 5,
+              "doc_count": 2
+            }
+          ]
+        },
+        "agents": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "SKYGRID-DC01",
+              "doc_count": 31
+            },
+            {
+              "key": "SKYGRID-DC02",
+              "doc_count": 12
+            },
+            {
+              "key": "SKYGRID-UTIL01",
+              "doc_count": 5
+            },
+            {
+              "key": "SKYGRID-EX01",
+              "doc_count": 4
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+

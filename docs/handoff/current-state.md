@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## Network/host assessment — 5 November 2026 UTC
+
+Completed bounded testing of ESXi/all10 running VMs, including615 TCP probes and a temporary standard-user identity. Nextcloud/Minecraft container users can reach ESXi443/DC SMB/UTIL01 WinRM; ESXi7 past general support; DC LDAPS/UTIL01 WinRM accept TLS1.0/1.1. Admin shares, remote shells and ESXi denied the test user; both DCs rejected direct unsigned NTLM LDAP. Wazuh recorded52 test-account events (19 level8). Account now disabled onbothDCs; no SMB sessions; protected credential record retained after automatic deletion review rejection. EDGE OS/independent Internet/PKI-abuse/IPv6/UDP and other deeper paths remain coverage limits. SSD ...1EH now27 failed commands/24 reads/onewrite, stable04:36–04:40UTC; time/cause of increment unknown. Apps/game stay online; no hardening patches/reboots performed. [Evidence and priorities](../maintenance/2026-11-05-network-host-assessment.md).
+
 ## Public attack simulation — 5 November 2026 UTC
 
 Completed a bounded unauthenticated test of SkyGrid's public endpoints. No tested access-control bypass or secret-file disclosure; mail's Cloudflare front end accepts TLS1.0/1.1 and should be reviewed for minimumTLS1.2. Wazuh detected the GAME01 XSS-pattern probe; gateway/app coverage and external notification remain unverified. EDGE SSH reachable from tested egress; source restrictions unknown. Telemetry /api/status502 observed. No production configuration changes. Test used forced public DNS from the admin workstation, not an independent external source. [Findings, evidence and next order](../maintenance/2026-11-05-public-attack-simulation.md).
