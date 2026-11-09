@@ -2,6 +2,8 @@
 
 ## 9 November 2026 (UTC)
 
+- Updated Pelican to1.0.0-rc.2 with backup/email/plugin settings preserved; installed46 Linux userspace package updates, Defender definitions on five Windows hosts, EX01 UCMA KB3175339/Cloudflared2026.10.7, and ChatGPT01 Python3.15.2. Validated unchanged container processes, AD replication, MAPI/empty queue, CA, Minecraft and seven Wazuh agents. Recovered SEC01 initramfs sync failure with one targeted configure retry and boot-archive validation; no reboot. Recorded pending kernels/Tools and application updates, inaccessible EDGE/V28CM02, unsupported lifecycle paths and corrected monitoring probe. SSD counters64/31/31 stable during session, higher than5Nov. [Sweep, evidence, rollback and remaining order](maintenance/2026-11-09-domain-patch-sweep.md).
+
 - Enabled Pelican SMTP with required, verified STARTTLS to active EX01 and manual/scheduled backup-result emails for the ATM10 owner. Changed existing schedule to daily03:00America/New_York, save-all flush then20seconds to native backup, retaining6total and preserving locked backups. Real backup19 succeeded (7,148,975,919bytes), oldest unlocked12/file pruned, locked13/17 retained, game stayed online. Recovered recurring Exchange Store/RPC delivery failure with Health Manager-only stop/start; MAPI Success and actual backup email DELIVER-confirmed. Permanent reboot-based RPC activation remains pending. [Configuration, validation and rollback](maintenance/2026-11-09-pelican-backups-email.md).
 
 ## 5 November 2026 (UTC)

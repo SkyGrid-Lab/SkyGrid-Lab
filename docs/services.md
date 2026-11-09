@@ -1,5 +1,9 @@
 # Current service directory
 
+## Domain patch sweep — 9 November 2026 UTC
+
+Pelican **1.0.0-rc.2** installed with plugins, required-TLS mail, daily03:00NewYork schedule,6-backup retention and locked recovery points preserved. Installed46 routine Linux package updates across APP01/GAME01/CA01/SEC01; TWITCH01 userspace current. Both containerd activations preserved all running container PIDs. Defender1.463.210.0 on all five Windows machines; EX01 UCMA KB3175339 and Cloudflared2026.10.7 installed; ChatGPT01 Python3.15.2 verified. AD replication/MAPI/Minecraft/public routes/Wazuh pass. SEC01 initramfs sync error recovered with a validated boot archive and one targeted dpkg configure retry; audit clean. **Not fully patched:** new kernels/Tools reboot, Wazuh4.14.10, custom Nextcloud34.0.5/Gitea28.3.0, Redis7.4.12 and Twitch2.5.0 remain pending recovery/compatibility work. SSD now64 failed commands/31reads/31writes, stable14:55–15:20UTC; V28CM02 still unreachable. No host/VM reboot. EDGE OS coverage unavailable; ROOTCA01 remains off. Monitoring's correct route is /status;8091 currently presents files.skygridlab.com certificate, requiring matching validated TLS name rather than the old utility FQDN. [Full coverage, rollback, validation and ordered remaining work](maintenance/2026-11-09-domain-patch-sweep.md).
+
 ## Pelican automation / mail recovery — 9 November 2026 UTC
 
 Daily ATM10 backups and owner email notifications configured/tested. A repeated Exchange Store/RPC outage blocked initial delivery despite Mounted=true; Health Manager-only stop/start restored MAPI and actual backup-notification delivery. Store/Transport stayed running. The previously staged RPC mitigation still needs its planned reboot; recurrence prevention is unverified. [Evidence and remaining activation](maintenance/2026-11-09-pelican-backups-email.md).
@@ -12,7 +16,7 @@ Completed bounded network-wide checks and temporary standard-user authorization 
 
 APP01 services restored on kernel 7.0.0-42 after boot-time journal/filesystem repair; GAME01 passes service/Minecraft status checks. **Physical storage remains faulty** (SSD ...1EH26/23/1); working routes do not establish a durable hardware repair. Independent encrypted preboot application/SQL/runtime recovery copy on V28CM02 passed all six encrypted/decrypted hashes and archive-path validation at02:12:54UTC; private key retained there. This is targeted recovery, not a full VM restore test. [Recovery evidence and remaining order](maintenance/2026-11-04-app01-game01-recovery.md).
 
-Latest service maintenance: **3 November 2026**; see [installed patches and validation](maintenance/2026-11-03-service-patches-deployed.md). Baseline service-directory audit: **20 October 2026**. “Healthy” below means the service answered its expected HTTP or monitoring check during that verification; it is not a permanent guarantee.
+Latest service maintenance: **9 November 2026**; see [domain sweep and pending updates](maintenance/2026-11-09-domain-patch-sweep.md). Previous batch: **3 November 2026**; see [installed patches and validation](maintenance/2026-11-03-service-patches-deployed.md). Baseline service-directory audit: **20 October 2026**. “Healthy” below means the service answered its expected HTTP or monitoring check during that verification; it is not a permanent guarantee.
 
 ## User-facing services
 

@@ -2,6 +2,18 @@
 
 This guide contains current, safe operating rules. Files under `scripts/`, `work/`, `config/`, `skygridlab-portal/dist/`, and `docs/migration/` include historical implementation material and are not an ordered deployment plan.
 
+## Current patch follow-up — 9 November 2026
+
+See [the full sweep](maintenance/2026-11-09-domain-patch-sweep.md) before resuming: routine userspace/definitions and Pelican are updated, but kernels, Tools reboot/EX01 RPC activation and coordinated application upgrades are still pending. SEC01's package audit is clean after a targeted initramfs retry; do not reboot it to diagnose the storage fault. Protect workloads on independent healthy storage first; V28CM02 was unreachable during this session. Do not override Wazuh agent holds or replace APP01's custom images with unmodified upstream images.
+
+Monitoring8091 exposes **/status**. Its current certificate identifies **files.skygridlab.com**, so skygrid-util01.ad.skygridlab.com is not a valid TLS name for that binding. Verified local diagnostic command on UTIL01:
+
+```powershell
+curl.exe --silent --show-error --fail --max-time 15 --resolve 'files.skygridlab.com:8091:192.168.1.154' 'https://files.skygridlab.com:8091/status'
+```
+
+This retains ordinary certificate validation and does not change DNS. Confirm observedUtc freshness and service reporters. Do not add certificate-validation bypasses. Correct long-term certificate/hostname alignment separately. A healthy aggregate storage service does not clear physical ESXi disk errors.
+
 ## Before changing anything
 
 1. Confirm the live target and the current service state.
