@@ -1,0 +1,10 @@
+--- a/config/mail.php
++++ b/config/mail.php
+@@ -42,6 +42,7 @@
+ 
+         'smtp' => [
+             'transport' => 'smtp',
++            'require_tls' => env('MAIL_REQUIRE_TLS', true),
+             'scheme' => env('MAIL_SCHEME', env('MAIL_ENCRYPTION') === 'ssl' || env('MAIL_ENCRYPTION') === 'tls' ? 'smtps' : 'smtp'),
+             'url' => env('MAIL_URL'),
+             'host' => env('MAIL_HOST', '127.0.0.1'),

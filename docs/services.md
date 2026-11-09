@@ -1,5 +1,9 @@
 # Current service directory
 
+## Pelican automation / mail recovery — 9 November 2026 UTC
+
+Daily ATM10 backups and owner email notifications configured/tested. A repeated Exchange Store/RPC outage blocked initial delivery despite Mounted=true; Health Manager-only stop/start restored MAPI and actual backup-notification delivery. Store/Transport stayed running. The previously staged RPC mitigation still needs its planned reboot; recurrence prevention is unverified. [Evidence and remaining activation](maintenance/2026-11-09-pelican-backups-email.md).
+
 ## Network/host assessment — 5 November 2026 UTC
 
 Completed bounded network-wide checks and temporary standard-user authorization tests; APP01 containers and Minecraft remain online. Management reachability, ESXi lifecycle, legacy TLS and identity/logging gaps require follow-up. SSD ...1EH now27 failed commands/24 reads/onewrite, stable repeat; the physical fault is unresolved. The test account is disabled onbothDCs and its protected credential record remains after a blocked cleanup action. [Assessment, limits and next order](maintenance/2026-11-05-network-host-assessment.md).
@@ -18,7 +22,7 @@ Latest service maintenance: **3 November 2026**; see [installed patches and vali
 | Mail | https://mail.skygridlab.com/owa | Mailbox access/delivery recovered 3 November: four queued messages DELIVER-confirmed, MAPI/mail-flow tests pass. RPC mitigation staged; controlled reboot pending storage/recovery readiness. EX01 remains the only active server |
 | Files | https://drive.skygridlab.com | Restored: Nextcloud maintenance=false, no DB upgrade needed, database/LDAP checks pass; HTTPS302. Underlying SSD fault remains |
 | Git | https://git.skygridlab.com | Restored: HTTPS200, Gitea container running. GitHub remains canonical; underlying SSD fault remains |
-| Pelican | https://games.skygridlab.com | Verified5NovUTC: official ATM10 8.5/Minecraft1.21.1; status responds, normal save/stop/restart passes; panel302/Wings401. Clients require8.5. [Recovery evidence](maintenance/2026-11-05-minecraft-modpack-recovery.md) |
+| Pelican | https://games.skygridlab.com | Verified9Nov: Minecraft responds; daily03:00NewYork backups when online,6total/locked preserved, oldest unlocked rotation tested; backup-result email DELIVER-confirmed. [Automation evidence](maintenance/2026-11-09-pelican-backups-email.md) |
 | Twitch miner 1 | https://twitch.skygridlab.com | Healthy; protected administration |
 | Twitch miner 2 | https://twitch2.skygridlab.com | Healthy; protected administration |
 | Wazuh security dashboard | https://security.skygridlab.com | Restored: public302, APP01 transit active; SEC01 manager/indexer/dashboard and seven remote agents Active |

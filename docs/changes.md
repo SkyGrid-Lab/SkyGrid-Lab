@@ -1,4 +1,8 @@
-# Completed changes through 5 November 2026
+# Completed changes through 9 November 2026
+
+## 9 November 2026 (UTC)
+
+- Enabled Pelican SMTP with required, verified STARTTLS to active EX01 and manual/scheduled backup-result emails for the ATM10 owner. Changed existing schedule to daily03:00America/New_York, save-all flush then20seconds to native backup, retaining6total and preserving locked backups. Real backup19 succeeded (7,148,975,919bytes), oldest unlocked12/file pruned, locked13/17 retained, game stayed online. Recovered recurring Exchange Store/RPC delivery failure with Health Manager-only stop/start; MAPI Success and actual backup email DELIVER-confirmed. Permanent reboot-based RPC activation remains pending. [Configuration, validation and rollback](maintenance/2026-11-09-pelican-backups-email.md).
 
 ## 5 November 2026 (UTC)
 

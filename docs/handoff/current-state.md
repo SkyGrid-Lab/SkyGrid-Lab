@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## Pelican backup/email automation — 9 November 2026 UTC
+
+ATM10 server3 now runs its native schedule daily03:00America/New_York when online: save-all flush,20seconds,backup. Limit6total; two locked recovery points preserved and oldest unlocked rotates. Real backup19 completed14:48:53UTC,7,148,975,919bytes; old12/file pruned. Manual/scheduled result emails enabled for owner; SMTP STARTTLS required with certificate verification and GAME01-local mail hostname pin to EX01. Actual Backup Completed email DELIVER-confirmed14:49:34UTC. Recurrent Store/RPC failure recovered by Health Manager-only stop/start; MAPI Success, Store/Transport remained running. No server reboot; vendor-required RPC mitigation activation still pending. Local backups share ESXi storage; no full restore test. [Evidence, settings and rollback](../maintenance/2026-11-09-pelican-backups-email.md).
+
 ## Network/host assessment — 5 November 2026 UTC
 
 Completed bounded testing of ESXi/all10 running VMs, including615 TCP probes and a temporary standard-user identity. Nextcloud/Minecraft container users can reach ESXi443/DC SMB/UTIL01 WinRM; ESXi7 past general support; DC LDAPS/UTIL01 WinRM accept TLS1.0/1.1. Admin shares, remote shells and ESXi denied the test user; both DCs rejected direct unsigned NTLM LDAP. Wazuh recorded52 test-account events (19 level8). Account now disabled onbothDCs; no SMB sessions; protected credential record retained after automatic deletion review rejection. EDGE OS/independent Internet/PKI-abuse/IPv6/UDP and other deeper paths remain coverage limits. SSD ...1EH now27 failed commands/24 reads/onewrite, stable04:36–04:40UTC; time/cause of increment unknown. Apps/game stay online; no hardening patches/reboots performed. [Evidence and priorities](../maintenance/2026-11-05-network-host-assessment.md).
