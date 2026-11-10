@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## BRC public connection and EDGE access — 10 November 2026 UTC (in progress)
+
+Public brc.skygridlab.com A/SRV now saved in Cloudflare and verified via1.1.1.1; OCI stateful TCP25566 NSG ingress saved. APP01's scoped TCP25566 transit rule/service is active; existing containers and25565 route retained. **EDGE nftables rules are still pending and public25566 times out.** Run Command is unprivileged; no old login recovered. New ED25519 key exists only in protected UTIL01 Credentials\\EDGE01; not installed and planned skygrid-admin account not created. Bastion plugin enabled, last seen Stopped; creation form prepared but not submitted. Browser control became disabled in Work settings; user asked to restore access. [Exact progress, recovery path and next order](../maintenance/2026-11-10-brc-1-27.md).
+
 ## BRC 1-27 vanilla server — 10 November 2026 UTC
 
 Created Pelican server6 **BRC 1-27**, official Java26.3/Java25, fresh world,4GiB panel RAM,2-core CPU quota,20,000MiB disk limit. Owner explicitly accepted EULA and requested start. Console ready and LAN26.3/protocol777 status verified at **192.168.1.157:25566**. Daily03:20America/New_York online-only save/20s/backup schedule2,6-backup limit and owner result notifications enabled; first backup20 succeeded04:55:26UTC,127,437,091bytes. ATM10 remains on25565 with unchanged process/world/schedule. **LAN DNS brc.skygridlab.com A/SRV now verified on both DCs**; Pelican alias updated. **Public25566 and public DNS remain pending**: no usable EDGE/OCI admin key or Cloudflare API token; browser use disabled. User asked to restore access. SSD64/31/31 unchanged04:55UTC; backups remain on shared ESXi storage. [Configuration, verification, access limit and recovery](../maintenance/2026-11-10-brc-1-27.md).
