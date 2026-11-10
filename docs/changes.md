@@ -2,6 +2,8 @@
 
 ## 10 November 2026 (UTC)
 
+- Completed BRC public TCP25566 forwarding and verified Minecraft26.3/protocol777 through129.213.59.247. Join **brc.skygridlab.com**. Recovered EDGE administration through Oracle managed SSH; created/tested source-restricted skygrid-admin SSH/sudo login and saved protected UTIL01 connection helper/records. Temporary recovery sessions deleted and keys removed from opc/ubuntu. Existing ATM10/public25565, container start times and games/git/mail HTTPS preserved. [Completed route, access instructions and rollback](maintenance/2026-11-10-brc-1-27.md).
+
 - Applied and publicly verified BRC Cloudflare A/SRV, added dedicated OCI stateful TCP25566 ingress, and installed persistent scoped APP01 transit without changing existing containers. EDGE forwarding remains pending because Run Command lacks sudo and browser control became disabled during managed-SSH recovery preparation. Generated protected UTIL01 administrator key at user request; no new EDGE account/key installation yet. Bastion plugin enabled; service/session not created. Public25565 reachable,25566 still blocked. [Partial progress and exact resume order](maintenance/2026-11-10-brc-1-27.md).
 
 - Added LAN **brc.skygridlab.com** A/SRV records for BRC server6/port25566 and set its Pelican display alias. Both DCs answer correctly, AD replication has zero failures, and hostname-based Minecraft26.3 status passes. Public forwarding/DNS remain unapplied because EDGE/OCI administrative access and a usable Cloudflare API credential are unavailable; browser access is disabled. Staged public DNS payload and asked user to restore management access. [Verified LAN name and pending public route](maintenance/2026-11-10-brc-1-27.md).

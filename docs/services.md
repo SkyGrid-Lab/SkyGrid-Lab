@@ -1,12 +1,10 @@
 # Current service directory
 
-## BRC public connection and EDGE access — 10 November 2026 UTC (in progress)
+## BRC public connection and EDGE access — completed 10 November 2026 UTC
 
-Public brc.skygridlab.com A/SRV now saved in Cloudflare and verified via1.1.1.1; OCI stateful TCP25566 NSG ingress saved. APP01's scoped TCP25566 transit rule/service is active; existing containers and25565 route retained. **EDGE nftables rules are still pending and public25566 times out.** Run Command is unprivileged; no old login recovered. New ED25519 key exists only in protected UTIL01 Credentials\\EDGE01; not installed and planned skygrid-admin account not created. Bastion plugin enabled, last seen Stopped; creation form prepared but not submitted. Browser control became disabled in Work settings; user asked to restore access. [Exact progress, recovery path and next order](maintenance/2026-11-10-brc-1-27.md).
+Public **brc.skygridlab.com** A/SRV and the complete TCP25566 path (OCI NSG → EDGE nftables → APP01 WireGuard transit → GAME01) are verified. Internet status returns **Minecraft Java26.3/protocol777**; explicit fallback **brc.skygridlab.com:25566**. ATM10/public25565 still returns1.21.1, both game containers retain their previous start times, and games/git/mail HTTPS return200. EDGE administrator **skygrid-admin** was created and tested with SSH plus sudo; password remains locked. Protected key, verified known_hosts, Connect-EDGE.ps1, README.txt and access-status.json are on UTIL01 under **C:\\ProgramData\\SkyGrid\\Credentials\\EDGE01**. Key accepts only source **75.139.103.60/32**. Existing accounts/keys preserved. Temporary Oracle recovery keys were removed from opc/ubuntu after session closure; Bastion retained as restricted recovery infrastructure. [Configuration and recovery details](maintenance/2026-11-10-brc-1-27.md).
 
-## BRC 1-27 vanilla server — 10 November 2026 UTC
-
-Created Pelican server6 **BRC 1-27**, official Java26.3/Java25, fresh world,4GiB panel RAM,2-core CPU quota,20,000MiB disk limit. Owner explicitly accepted EULA and requested start. Console ready and LAN26.3/protocol777 status verified at **192.168.1.157:25566**. Daily03:20America/New_York online-only save/20s/backup schedule2,6-backup limit and owner result notifications enabled; first backup20 succeeded04:55:26UTC,127,437,091bytes. ATM10 remains on25565 with unchanged process/world/schedule. **LAN DNS brc.skygridlab.com A/SRV now verified on both DCs**; Pelican alias updated. **Public25566 and public DNS remain pending**: no usable EDGE/OCI admin key or Cloudflare API token; browser use disabled. User asked to restore access. SSD64/31/31 unchanged04:55UTC; backups remain on shared ESXi storage. [Configuration, verification, access limit and recovery](maintenance/2026-11-10-brc-1-27.md).
+BRC server6 retains its separate vanilla world,4GiB panel RAM,2-core CPU quota, daily03:20America/New_York backup schedule and six-backup retention. Initial backup20 succeeded. SSD64/31/31 was unchanged at04:55UTC; independent storage recovery remains pending.
 
 ## Domain patch sweep — 9 November 2026 UTC
 
