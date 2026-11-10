@@ -2,6 +2,8 @@
 
 ## 10 November 2026 (UTC)
 
+- Added LAN **brc.skygridlab.com** A/SRV records for BRC server6/port25566 and set its Pelican display alias. Both DCs answer correctly, AD replication has zero failures, and hostname-based Minecraft26.3 status passes. Public forwarding/DNS remain unapplied because EDGE/OCI administrative access and a usable Cloudflare API credential are unavailable; browser access is disabled. Staged public DNS payload and asked user to restore management access. [Verified LAN name and pending public route](maintenance/2026-11-10-brc-1-27.md).
+
 - Created and started **BRC 1-27**, separate vanilla Java26.3 server6 on GAME01/port25566 after explicit EULA acceptance. Official jar hash and Java25 verified;4GiB panel RAM,2-core CPU quota,20,000MiB disk limit. Fresh-world startup/LAN handshake and first127,437,091byte backup20 pass; daily03:20NewYork/6-backup rotation configured. ATM10 unchanged. Public25566 forwarding remains unavailable pending EDGE admin path; SSD64/31/31 unchanged. [Deployment and access limit](maintenance/2026-11-10-brc-1-27.md).
 
 ## 9 November 2026 (UTC)
