@@ -1,4 +1,8 @@
-# Completed changes through 10 November 2026
+# Completed changes through 11 November 2026
+
+## 11 November 2026 (UTC)
+
+- Diagnosed reported Minecraft lag using live TPS, VM/host/storage/network checks and two bounded local Java profiles. ATM10 has intermittent2–4second stalls and near-budget overworld tick work; mobs, Builder quarry and Exchanger operations are observed contributors. BRC idle; no gameplay edits/restart. Profiles retained root-only. [Findings, limitations and controlled next comparison](maintenance/2026-11-11-minecraft-lag.md).
 
 ## 10 November 2026 (UTC)
 

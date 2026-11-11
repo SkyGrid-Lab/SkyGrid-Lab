@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## ATM10 lag diagnosis — 11 November 2026 UTC
+
+Confirmed intermittent2–4second tick stalls; later20TPS at39–47ms/tick, near50ms budget. Local profiles identify entity ticking, active RFTools Builder quarry and Building Gadgets Exchanger work as contributors. Network samples stable~62ms public/0.34ms LAN; no sampled RAM/disk/CPU-ready bottleneck. BRC idle. No gameplay changes/restarts; exact earlier spike not captured. Next controlled comparison: pause quarry/large exchanges and remeasure before changing gameplay. [Evidence and limits](../maintenance/2026-11-11-minecraft-lag.md).
+
 ## BRC public connection and EDGE access — completed 10 November 2026 UTC
 
 Public **brc.skygridlab.com** A/SRV and the complete TCP25566 path (OCI NSG → EDGE nftables → APP01 WireGuard transit → GAME01) are verified. Internet status returns **Minecraft Java26.3/protocol777**; explicit fallback **brc.skygridlab.com:25566**. ATM10/public25565 still returns1.21.1, both game containers retain their previous start times, and games/git/mail HTTPS return200. EDGE administrator **skygrid-admin** was created and tested with SSH plus sudo; password remains locked. Protected key, verified known_hosts, Connect-EDGE.ps1, README.txt and access-status.json are on UTIL01 under **C:\\ProgramData\\SkyGrid\\Credentials\\EDGE01**. Key accepts only source **75.139.103.60/32**. Existing accounts/keys preserved. Temporary Oracle recovery keys were removed from opc/ubuntu after session closure; Bastion retained as restricted recovery infrastructure. [Configuration and recovery details](../maintenance/2026-11-10-brc-1-27.md).
