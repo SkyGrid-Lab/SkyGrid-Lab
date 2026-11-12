@@ -4,6 +4,10 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
+## ATM10 Async clone test — completed 12 November 2026 UTC
+
+Cloned the current complete server/world; tested baseline, Async0.2.0+alpha-1.21.1, and Async saved-world reopen using isolated sequential2CPU/10GiB containers. Two Async entity workers verified. Startup/save/reopen pass; no measured speed gain: final-three median12.569ms baseline vs14.901ms Async. All test containers stopped, no network/published ports. Live server unchanged/start time retained; saving restored after6second snapshot window. **Async is not installed live.** Offline seed/baseline/Async copies and logs retained on GAME01 under /var/backups/skygrid/async-test-20261112 (~24GiB);98GiB filesystem free. [Results, limitations and exact configuration](../maintenance/2026-11-12-async-clone-test.md).
+
 ## ATM10 lag diagnosis — 11 November 2026 UTC
 
 Confirmed intermittent2–4second tick stalls; later20TPS at39–47ms/tick, near50ms budget. Local profiles identify entity ticking, active RFTools Builder quarry and Building Gadgets Exchanger work as contributors. Network samples stable~62ms public/0.34ms LAN; no sampled RAM/disk/CPU-ready bottleneck. BRC idle. No gameplay changes/restarts; exact earlier spike not captured. Next controlled comparison: pause quarry/large exchanges and remeasure before changing gameplay. [Evidence and limits](../maintenance/2026-11-11-minecraft-lag.md).

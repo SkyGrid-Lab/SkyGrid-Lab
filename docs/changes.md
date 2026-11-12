@@ -1,4 +1,8 @@
-# Completed changes through 11 November 2026
+# Completed changes through 12 November 2026
+
+## 12 November 2026 (UTC)
+
+- Cloned ATM10's current world/full installation and tested Async only in network-isolated containers against a pristine baseline. Confirmed two Async workers; startup, save, saved-world reopen and structural region checks pass. Final-three tick median12.569ms baseline vs14.901ms Async: no measured speed benefit. Tests stopped; live process/public routes preserved, saving restored and Async absent from live mods. Offline copies/logs retained (~24GiB); SSD64/31/31 unchanged. [Test method, results and limits](maintenance/2026-11-12-async-clone-test.md).
 
 ## 11 November 2026 (UTC)
 
