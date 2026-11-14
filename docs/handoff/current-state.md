@@ -1,5 +1,10 @@
 # SkyGrid current control handoff
 
+## Application updates — completed 14 November 2026 UTC
+
+Both Twitch miners now **2.5.0**, Pelican Panel **1.0.0-rc.3**, Wings **1.0.0-rc.2**. Both Minecraft processes stayed uninterrupted; authenticated Wings API and public Minecraft routes pass. Existing settings/plugins/environment, ATM10 12GiB heap, server/node budgets, schedules and six-backup retention preserved. Actual required SMTP TLS verified; post-update BRC backup31 succeeded. **Both miners still need Twitch sign-in**, already required before updating; container health does not establish mining. Root-private rollback retained. [Execution and recovery details](../maintenance/2026-11-14-miners-pelican-update.md).
+
+
 Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel update: **27 October 2026** (`America/New_York`)
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.

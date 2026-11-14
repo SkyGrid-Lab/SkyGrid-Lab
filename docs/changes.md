@@ -1,5 +1,10 @@
 # Completed changes through 14 November 2026
 
+## Application updates — completed 14 November 2026 UTC
+
+Both Twitch miners now **2.5.0**, Pelican Panel **1.0.0-rc.3**, Wings **1.0.0-rc.2**. Both Minecraft processes stayed uninterrupted; authenticated Wings API and public Minecraft routes pass. Existing settings/plugins/environment, ATM10 12GiB heap, server/node budgets, schedules and six-backup retention preserved. Actual required SMTP TLS verified; post-update BRC backup31 succeeded. **Both miners still need Twitch sign-in**, already required before updating; container health does not establish mining. Root-private rollback retained. [Execution and recovery details](maintenance/2026-11-14-miners-pelican-update.md).
+
+
 ## 14 November 2026 (UTC)
 
 - Applied the reviewed40GiB assigned RAM reduction with graceful offline resizing: APP01 8,DC01/DC02 12each,GAME01 24GiB. Verified actual guest memory,unchanged other allocations/vCPUs/boots,AD/DNS,APP applications and both public game routes. Persisted ATM10 12GiB heap/16384panel budget,node22528; measured~26.83GiB physical reclaim. Fresh backups29/30 and configuration recovery copies retained. Cleared a transient GRUB boot-status failure without recreating environment/installing GRUB. Recovered recurring Exchange RPC/Store access through HM-only restart; MAPI succeeds,8messages delivered,queues empty. [Execution and rollback](maintenance/2026-11-14-ram-resize.md).
