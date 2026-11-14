@@ -1,4 +1,8 @@
-# Completed changes through 12 November 2026
+# Completed changes through 14 November 2026
+
+## 14 November 2026 (UTC)
+
+- Completed read-only RAM sizing audit of all11ESXi VMs plus OCI EDGE, with guest memory/process/heap counters, Windows since-boot commit peaks and one hour ESXi history. Proposed40GiB assigned reduction across APP01,DC01,DC02 and conditionally GAME01; no allocation/service/restart changes made. Retain Exchange/security/backup/admin headroom. [Evidence and concrete resize plan](maintenance/2026-11-14-ram-audit.md).
 
 ## 12 November 2026 (UTC)
 
