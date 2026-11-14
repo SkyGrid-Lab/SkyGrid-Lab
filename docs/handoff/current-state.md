@@ -4,9 +4,11 @@ Prepared: **24 October 2026**; mail recovery update: **26 October 2026**; tunnel
 
 This is the sanitized operational handoff for a new administrator or agent. It intentionally excludes passwords, tokens, API secrets, private-key contents, cookies, and decrypted recovery material.
 
-## RAM sizing audit — 14 November 2026 UTC
+## RAM resizes — completed 14 November 2026 UTC
 
-Read-only coverage of all11ESXi VMs plus OCI EDGE. ESXi122.26/127.69GiB consumed,172GiB assigned to10running VMs; no balloon/swap in the sampled hour. First proposal: APP01 32→8, DC01/DC02 16→12each, GAME01 32→24 only after a persistent12–13GiB ATM10 heap/16GiB container budget. **40GiB less assigned**, not40GiB immediate physical reclaim. Keep ChatGPT01/UTIL01/EX01/SEC01 allocations because peaks/roles justify them. No settings/services/power states changed. [Complete per-VM evidence, limits and resize order](../maintenance/2026-11-14-ram-audit.md).
+Completed the authorized graceful offline resizes: **APP01 8GiB,DC01/DC02 12GiB each,GAME01 24GiB**. Running assigned RAM172→132GiB; observed host consumption122.26→95.43GiB (~26.83GiB physical reclaimed),32.25GiB measured headroom. ATM10 panel memory16384 plus persistent JAVA_TOOL_OPTIONS=-Xmx12G, live12GiB heap verified; node budget22528. BRC unchanged. Both DCs synchronized/GC-ready,replication zero errors; APP services and both public game ports pass; idle ATM10 20TPS. Reboots activated APP/GAME kernel7.0.0-43. Recovered recurring Exchange Store/RPC condition with Health Manager-only restart: MAPI Success,queues empty,8DELIVER events; EX01 allocation/VM/Store/Transport unchanged. Recovery copies and scoped rollback retained. [Execution, evidence and limits](../maintenance/2026-11-14-ram-resize.md).
+
+The earlier [sizing audit](../maintenance/2026-11-14-ram-audit.md) is historical; its selected allocations are now applied. Other allocations remain unchanged. Physical cache growth/load may change consumption; active-player heap/TPS and backup/update peaks still need ongoing observation.
 
 ## ATM10 Async clone test — completed 12 November 2026 UTC
 

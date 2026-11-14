@@ -1,5 +1,9 @@
 # Current service directory
 
+## RAM sizing — completed 14 November 2026 UTC
+
+Completed the authorized graceful offline resizes: **APP01 8GiB,DC01/DC02 12GiB each,GAME01 24GiB**. Running assigned RAM172→132GiB; observed host consumption122.26→95.43GiB (~26.83GiB physical reclaimed),32.25GiB measured headroom. ATM10 panel memory16384 plus persistent JAVA_TOOL_OPTIONS=-Xmx12G, live12GiB heap verified; node budget22528. BRC unchanged. Both DCs synchronized/GC-ready,replication zero errors; APP services and both public game ports pass; idle ATM10 20TPS. Reboots activated APP/GAME kernel7.0.0-43. Recovered recurring Exchange Store/RPC condition with Health Manager-only restart: MAPI Success,queues empty,8DELIVER events; EX01 allocation/VM/Store/Transport unchanged. Recovery copies and scoped rollback retained. [Execution, evidence and limits](maintenance/2026-11-14-ram-resize.md).
+
 ## BRC public connection and EDGE access — completed 10 November 2026 UTC
 
 Public **brc.skygridlab.com** A/SRV and the complete TCP25566 path (OCI NSG → EDGE nftables → APP01 WireGuard transit → GAME01) are verified. Internet status returns **Minecraft Java26.3/protocol777**; explicit fallback **brc.skygridlab.com:25566**. ATM10/public25565 still returns1.21.1, both game containers retain their previous start times, and games/git/mail HTTPS return200. EDGE administrator **skygrid-admin** was created and tested with SSH plus sudo; password remains locked. Protected key, verified known_hosts, Connect-EDGE.ps1, README.txt and access-status.json are on UTIL01 under **C:\\ProgramData\\SkyGrid\\Credentials\\EDGE01**. Key accepts only source **75.139.103.60/32**. Existing accounts/keys preserved. Temporary Oracle recovery keys were removed from opc/ubuntu after session closure; Bastion retained as restricted recovery infrastructure. [Configuration and recovery details](maintenance/2026-11-10-brc-1-27.md).

@@ -2,6 +2,8 @@
 
 ## 14 November 2026 (UTC)
 
+- Applied the reviewed40GiB assigned RAM reduction with graceful offline resizing: APP01 8,DC01/DC02 12each,GAME01 24GiB. Verified actual guest memory,unchanged other allocations/vCPUs/boots,AD/DNS,APP applications and both public game routes. Persisted ATM10 12GiB heap/16384panel budget,node22528; measured~26.83GiB physical reclaim. Fresh backups29/30 and configuration recovery copies retained. Cleared a transient GRUB boot-status failure without recreating environment/installing GRUB. Recovered recurring Exchange RPC/Store access through HM-only restart; MAPI succeeds,8messages delivered,queues empty. [Execution and rollback](maintenance/2026-11-14-ram-resize.md).
+
 - Completed read-only RAM sizing audit of all11ESXi VMs plus OCI EDGE, with guest memory/process/heap counters, Windows since-boot commit peaks and one hour ESXi history. Proposed40GiB assigned reduction across APP01,DC01,DC02 and conditionally GAME01; no allocation/service/restart changes made. Retain Exchange/security/backup/admin headroom. [Evidence and concrete resize plan](maintenance/2026-11-14-ram-audit.md).
 
 ## 12 November 2026 (UTC)
