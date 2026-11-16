@@ -1,4 +1,11 @@
-# Completed changes through 14 November 2026
+# Completed changes through 16 November 2026
+
+## Network atlas — deployed 16 November 2026 UTC
+
+[Open the protected network atlas](https://starlink.skygridlab.com/network-map/) using the existing Domain Admin sign-in. Zoomable/exportable topology covers ESXi, all11VMs (10online; ROOTCA stays off), EDGE/WireGuard, link rates, exact listening ports/processes, services, containers, disks, configured public routes and public-DNS/HTTPS/TCP observations. Verified ESXi physical uplink1000Mb/s; guest10Gb/s rates are virtual. Snapshot access uses existing authenticated /monitoring/admin?network=1; anonymous/invalid/logged-out401 and non-GET405 tested. No inventory is embedded in public shell. No game/app/VM restart, DNS, firewall or Caddy routing change. Initial monitoring API task restart only; original script/task retained.
+
+Automatic15minute refresh on ChatGPT01 runs under existing local hunte Interactive logon and requires that account to remain signed in; UI marks data older than30minutes stale. Physical router/switch model/port layout and WAN/tunnel throughput remain unknown; personal devices excluded. Old AI route exists in Caddy but has no public IPv4 DNS answer; it was not reactivated. [Source, deployment, validation and rollback](../scripts/network-map/README.md).
+
 
 ## Application updates — completed 14 November 2026 UTC
 

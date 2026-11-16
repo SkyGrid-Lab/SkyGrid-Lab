@@ -1,0 +1,6 @@
+inventory.*
+refresh.log
+*.png
+*.svg
+dev/
+__pycache__/

@@ -1,0 +1,7 @@
+$ErrorActionPreference='Stop'
+$services=@(Get-CimInstance Win32_Service -Filter "State='Running'" | Select-Object Name,DisplayName,ProcessId)
+$processes=@{};Get-Process | ForEach-Object {$processes[[int]$_.Id]=$_.ProcessName}
+$listeners=@(Get-NetTCPConnection -State Listen | ForEach-Object {$connection=$_;@{protocol='tcp';address=$connection.LocalAddress;port=$connection.LocalPort;process=$processes[[int]$connection.OwningProcess];services=@($services|Where-Object ProcessId -eq $connection.OwningProcess|Select-Object -ExpandProperty Name)}})
+$listeners+=@(Get-NetUDPEndpoint | ForEach-Object {@{protocol='udp';address=$_.LocalAddress;port=$_.LocalPort;process=$processes[[int]$_.OwningProcess]}})
+$interfaces=@(Get-NetAdapter | Where-Object Status -eq 'Up' | ForEach-Object {$adapter=$_;@{name=$adapter.Name;state='Up';speedMbps=([double]$adapter.TransmitLinkSpeed/1e6);kind=if($adapter.HardwareInterface){'adapter'}else{'virtual/tunnel'};addresses=@(Get-NetIPAddress -InterfaceIndex $adapter.ifIndex -ErrorAction SilentlyContinue | Where-Object {$_.IPAddress -notlike 'fe80*'} | Select-Object -ExpandProperty IPAddress)}})
+@{observedUtc=[DateTime]::UtcNow.ToString('o');hostname=$env:COMPUTERNAME;interfaces=$interfaces;listeners=$listeners;services=@($services|Select-Object @{n='name';e={$_.Name}},@{n='description';e={$_.DisplayName}},@{n='state';e={'running'}});disks=@(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' | ForEach-Object {@{name=$_.DeviceID;sizeBytes=$_.Size;freeBytes=$_.FreeSpace}})} | ConvertTo-Json -Depth 8 -Compress
