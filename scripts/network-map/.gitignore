@@ -4,3 +4,5 @@ refresh.log
 *.svg
 dev/
 __pycache__/
+
+picture/

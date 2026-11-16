@@ -1,3 +1,9 @@
+# Current state: static picture; hosted atlas retired
+
+The user chose a picture on16November2026. The scheduled refresh is disabled, its backend branch removed, and the hosted atlas files retained only in protected recovery. Instructions below describe the superseded deployment and must not be executed to re-enable it without a new user request.
+
+For the current deliverable, run build-poster.py against a private inventory.json snapshot and render-poster.cjs with the existing test-only Playwright/Edge environment. Outputs are standalone PNG/SVG/PDF plus full-fidelity listener/service CSVs under ignored picture/. No web server or background collector is required to view the drawing. The checked picture uses snapshot2026-11-16T19:59:51UTC. Main labels show network-facing TCP ports below49152 and key UDP services; companion CSVs preserve every collected binding, process and exact running service name. Retire-Service.ps1 and Verify-Retirement.ps1 record removal/verification. Deployment scripts below are historical.
+
 # SkyGrid network atlas
 
 Live entry point: https://starlink.skygridlab.com/network-map/

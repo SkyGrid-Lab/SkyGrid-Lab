@@ -1,10 +1,10 @@
 # Current service directory
 
-## Network atlas — deployed 16 November 2026 UTC
+## Network picture — 16 November 2026 UTC
 
-[Open the protected network atlas](https://starlink.skygridlab.com/network-map/) using the existing Domain Admin sign-in. Zoomable/exportable topology covers ESXi, all11VMs (10online; ROOTCA stays off), EDGE/WireGuard, link rates, exact listening ports/processes, services, containers, disks, configured public routes and public-DNS/HTTPS/TCP observations. Verified ESXi physical uplink1000Mb/s; guest10Gb/s rates are virtual. Snapshot access uses existing authenticated /monitoring/admin?network=1; anonymous/invalid/logged-out401 and non-GET405 tested. No inventory is embedded in public shell. No game/app/VM restart, DNS, firewall or Caddy routing change. Initial monitoring API task restart only; original script/task retained.
+At the user's request, replaced the hosted atlas with standalone PNG/SVG drawings from a fresh **19:59:51UTC** snapshot. Diagram includes ESXi/all11VMs, EDGE/transit, reported physical/virtual link rates, network services/ports, public routes/checks and storage. Full listener/process/service tables remain companion private CSVs. Unknown switch/router/throughput values remain labelled; ROOTCA stays offline. Rendering source: [build-poster.py](../scripts/network-map/build-poster.py).
 
-Automatic15minute refresh on ChatGPT01 runs under existing local hunte Interactive logon and requires that account to remain signed in; UI marks data older than30minutes stale. Physical router/switch model/port layout and WAN/tunnel throughput remain unknown; personal devices excluded. Old AI route exists in Caddy but has no public IPv4 DNS answer; it was not reactivated. [Source, deployment, validation and rollback](../scripts/network-map/README.md).
+Disabled ChatGPT01's **SkyGrid Network Map Refresh** task, surgically removed the added backend branch, and moved EDGE's atlas directory to protected recovery at /var/backups/skygrid/network-map-retired-20261116. Private JSON moved from Monitoring to UTIL01's NetworkMap-20261116 recovery directory. Existing authenticated monitoring works, the atlas is no longer served, and all five monitoring groups returned healthy at20:04:57UTC. No public DNS/Caddy routing/firewall/game/VM changes. The brief monitoring-task restart invalidates old monitoring sessions. Poster artifacts stay private in the administration workspace; no inventory or images committed.
 
 
 ## Application updates — completed 14 November 2026 UTC
