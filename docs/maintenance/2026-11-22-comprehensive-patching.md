@@ -2,6 +2,29 @@
 
 **Status: IN PROGRESS.** This is a live execution checkpoint, not a declaration that the network is fully patched. User authorized supported updates across all SkyGrid-managed systems, including ESXI01, and requested a comprehensive GitHub report. Update this report as each batch finishes.
 
+## Verified continuation at 23:42 UTC
+
+This section supersedes pending statuses in the earlier 23:19 execution ledger.
+
+- APP01 and GAME01 gracefully rebooted and now run signed kernel 7.0.0-44. TWITCH01 runs the same; CA01 and SEC01 run 6.8.0-151. Linux package audits are clean. GAME01's transient grub2-common boot failure cleared after a targeted retry against its valid saved environment; no bootloader reinstall or fallback removal.
+- APP rollout completed: Nextcloud 34.0.6.2 (maintenance off, no database upgrade needed), Gitea 28.4.0, PostgreSQL 16.16, Redis 7.4.12. All eight containers running after reboot. LDAP configuration test, database readiness and Redis PONG passed. Authenticated Gitea user API succeeded; anonymous version API remains intentionally restricted. Custom SMB and LDAP trust were preserved. Consistent stopped application archive and PostgreSQL dump completed before migration.
+- Pelican rc.4 and Wings rc.3 remain healthy. New native backups ATM48 (7,276,044,773 bytes) and BRC49 (233,269,650 bytes) completed successfully before the graceful GAME01 restart. Both servers saved and stopped with exit 0, no OOM, then restarted successfully. LAN and public ports 25565/25566 respond. ATM measured 20 TPS and 2.303 ms/tick while idle at 23:30 UTC, retaining its 12 GiB heap.
+- Both miners remain healthy on 2.6.0 after reboot. Account1 still requires login (pre-existing); account2 is logged in and idle.
+- All seven enrolled remote Wazuh agents upgraded 4.14.9 to 4.14.10. Agent identity/configuration hashes preserved; original Linux package holds restored. Windows MSI hash and Wazuh publisher signature verified. Central cluster remains green with all agents active.
+- EDGE Ubuntu package upgrade completed without removals; Oracle kernel 7.0.0-1016 installed, activation pending. Caddy upgraded 2.6.2 to 2.11.9 from verified official ARM64 package; unchanged configuration validated with new binary before install, service active and public portal/game connectivity retained.
+- Node.js 24.22.1 to 24.22.3 installed on UTIL01 and ChatGPT01 using verified official MSI and publisher signature; both exit 0. A non-admin local installation attempt failed with 1603/admin-required; existing approved GuestOps administration succeeded. UTIL01's existing maintenance reconnect task restored its Desktop Commander processes on the new runtime.
+- EX01 cloudflared upgraded 2026.10.7 to 2026.11.1 (official MSI SHA256 a92404494335ff48feaadd7ef89a7144465d9bd8e3c5316f0df722fe86b7d93e; valid Cloudflare signature). Installer exit 0, service running, existing service command preserved exactly. No tunnel credential exposed.
+- Latest Veeam job's eight per-VM tasks (DC01, DC02, EX01, APP01, GAME01, TWITCH01, ChatGPT01, SEC01) report Success. This is not an independent restore test.
+- User reported V28CM02 online at approximately 23:41 UTC. DNS still resolves .108, SMB remains unreachable and remote agent reports offline. Current IP/agent status requested; recovery copies have not yet been made.
+
+### Scanner reconciliation: do not infer a vulnerability regression from counts alone
+
+At approximately 23:35 UTC, refreshed Wazuh inventory reported **18,437 findings: 566 Critical, 5,437 High, 4,035 Medium, 718 Low, 7,681 unrated**. The additional 464 Critical rows are on newly inventoried kernel packages (121 each APP/GAME/TWITCH kernel44; 101 SEC kernel151). The earlier 102 Critical rows remain. Raw package findings are not distinct exploitable vulnerabilities.
+
+Two sampled new-kernel findings are demonstrably inconsistent with vendor fixed-version records: [CVE-2026-97413](https://ubuntu.com/security/CVE-2026-97413) and [CVE-2026-80561](https://ubuntu.com/security/CVE-2026-80561) are marked fixed by Canonical in 7.0.0-42.42 and 6.8.0-149.149. Installed running versions44/151 are newer, while Wazuh uses “Package default status.” These two examples support scanner/feed reconciliation; they do not prove that all 464 new rows are false positives. Findings remain visible, no suppression or vulnerable-kernel rollback performed. Complete per-CVE reconciliation remains required.
+
+Remaining work includes verified independent recovery; pending Windows/EDGE kernel activation; supported Exchange/ESXi lifecycle upgrade entitlement and hardware assessment; other runtime/component inventory; residual CVE applicability and public TLS follow-up. No claim of zero vulnerabilities or completed host upgrade.
+
 ## Starting vulnerability evidence
 
 At22:57UTC Wazuh reported **7,497 package findings:102Critical,2,063High,2,283Medium,379Low,2,670unrated**. All seven remote agents and local SEC01 were active. Package inventories ranged20–22November. Protected semantic baseline/current comparison is /var/lib/skygrid-security/reports/vulnerability-comparison-20261122.json on SEC01.
