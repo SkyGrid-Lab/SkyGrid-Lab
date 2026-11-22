@@ -1,5 +1,10 @@
 # SkyGrid current control handoff
 
+## Domain-wide patching — 22 November 2026, IN PROGRESS
+
+User authorized all supported SkyGrid updates including ESXI01 and a comprehensive GitHub report. Linux OS/kernel batches installed on APP/GAME/TWITCH/SEC/CA; CA6.8.0-151,SEC6.8.0-151,TWITCH7.0.0-44 boot verified; APP/GAME activation pending. Wazuh central4.14.10, miners2.6.0, Pelicanrc.4/Wingsrc.3 applied; APP custom application/database rollout in progress. Defender1.463.422.0 verified on DCs/EX/UTIL. EX pre-existing RPC/mail failure recovered with HM-only restart; pending Windows activation and product licensing remain. ESXi7 latest listed build24784741 already installed;8+upgrade/recovery/license assessment pending. V28CM02offline; user expects availability in30minutes. SSD counters stable64/31/31; physical fault unresolved. Four-hour follow-up heartbeat enabled. **Inspect active installer markers before resuming.** [Comprehensive execution ledger and exact package changes](../maintenance/2026-11-22-comprehensive-patching.md).
+
+
 ## Network picture — 16 November 2026 UTC
 
 At the user's request, replaced the hosted atlas with standalone PNG/SVG drawings from a fresh **19:59:51UTC** snapshot. Diagram includes ESXi/all11VMs, EDGE/transit, reported physical/virtual link rates, network services/ports, public routes/checks and storage. Full listener/process/service tables remain companion private CSVs. Unknown switch/router/throughput values remain labelled; ROOTCA stays offline. Rendering source: [build-poster.py](../../scripts/network-map/build-poster.py).

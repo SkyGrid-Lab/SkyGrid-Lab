@@ -1,0 +1,657 @@
+[
+  {
+    "host": "skygrid-app01",
+    "observedUtc": "2026-11-22T23:13:47Z",
+    "runningKernel": "7.0.0-43-generic",
+    "changes": [
+      {
+        "package": "bpftool",
+        "before": "7.7.0+7.0.0-43.43",
+        "after": "7.7.0+7.0.0-44.44"
+      },
+      {
+        "package": "distro-info",
+        "before": "1.15",
+        "after": "1.15ubuntu0.1"
+      },
+      {
+        "package": "fwupd",
+        "before": "2.1.1-1ubuntu3.1",
+        "after": "2.1.6-3ubuntu4~26.04.1"
+      },
+      {
+        "package": "libfwupd3",
+        "before": "2.1.1-1ubuntu3.1",
+        "after": "2.1.6-3ubuntu4~26.04.1"
+      },
+      {
+        "package": "linux-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-7.0.0-44",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-libc-dev",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-main-modules-v4l2loopback-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-main-modules-zfs-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-modules-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-perf",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-7.0.0-44",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-common",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "python3-distro-info",
+        "before": "1.15",
+        "after": "1.15ubuntu0.1"
+      },
+      {
+        "package": "python3-software-properties",
+        "before": "0.120.1",
+        "after": "0.120.2"
+      },
+      {
+        "package": "snapd",
+        "before": "2.77.1+ubuntu26.04.2",
+        "after": "2.78+ubuntu26.04"
+      },
+      {
+        "package": "software-properties-common",
+        "before": "0.120.1",
+        "after": "0.120.2"
+      }
+    ],
+    "removed": [],
+    "audit": "",
+    "failedUnits": "",
+    "installComplete": true,
+    "rebootRequested": false
+  },
+  {
+    "host": "skygrid-game01",
+    "observedUtc": "2026-11-22T23:13:47Z",
+    "runningKernel": "7.0.0-43-generic",
+    "changes": [
+      {
+        "package": "bpftool",
+        "before": "7.7.0+7.0.0-43.43",
+        "after": "7.7.0+7.0.0-44.44"
+      },
+      {
+        "package": "distro-info",
+        "before": "1.15",
+        "after": "1.15ubuntu0.1"
+      },
+      {
+        "package": "fwupd",
+        "before": "2.1.1-1ubuntu3.1",
+        "after": "2.1.6-3ubuntu4~26.04.1"
+      },
+      {
+        "package": "libfwupd3",
+        "before": "2.1.1-1ubuntu3.1",
+        "after": "2.1.6-3ubuntu4~26.04.1"
+      },
+      {
+        "package": "linux-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-7.0.0-44",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-libc-dev",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-main-modules-v4l2loopback-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-main-modules-zfs-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-modules-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-perf",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-7.0.0-44",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-common",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "python3-distro-info",
+        "before": "1.15",
+        "after": "1.15ubuntu0.1"
+      },
+      {
+        "package": "python3-software-properties",
+        "before": "0.120.1",
+        "after": "0.120.2"
+      },
+      {
+        "package": "snapd",
+        "before": "2.77.1+ubuntu26.04.2",
+        "after": "2.78+ubuntu26.04"
+      },
+      {
+        "package": "software-properties-common",
+        "before": "0.120.1",
+        "after": "0.120.2"
+      }
+    ],
+    "removed": [],
+    "audit": "",
+    "failedUnits": "",
+    "installComplete": true,
+    "rebootRequested": false
+  },
+  {
+    "host": "twitch01",
+    "observedUtc": "2026-11-22T23:14:58Z",
+    "runningKernel": "7.0.0-44-generic",
+    "changes": [
+      {
+        "package": "linux-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-7.0.0-44",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-headers-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-generic",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-image-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-main-modules-v4l2loopback-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-main-modules-zfs-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-modules-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-7.0.0-44",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-tools-7.0.0-44-generic",
+        "before": null,
+        "after": "7.0.0-44.44"
+      },
+      {
+        "package": "linux-virtual",
+        "before": "7.0.0-43.43",
+        "after": "7.0.0-44.44"
+      }
+    ],
+    "removed": [],
+    "audit": "",
+    "failedUnits": "",
+    "installComplete": true,
+    "rebootRequested": true
+  },
+  {
+    "host": "skygrid-ca01",
+    "observedUtc": "2026-11-22T23:13:44Z",
+    "runningKernel": "6.8.0-151-generic",
+    "changes": [
+      {
+        "package": "distro-info",
+        "before": "1.7build1",
+        "after": "1.7ubuntu0.1"
+      },
+      {
+        "package": "libnss-systemd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libpam-systemd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libsystemd-shared",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libsystemd0",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libudev1",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "linux-headers-6.8.0-151",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-headers-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-headers-generic",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-headers-virtual",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-image-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-image-virtual",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-libc-dev",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-modules-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-tools-6.8.0-151",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-tools-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-tools-common",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-virtual",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "python3-distro-info",
+        "before": "1.7build1",
+        "after": "1.7ubuntu0.1"
+      },
+      {
+        "package": "snapd",
+        "before": "2.77.1+ubuntu24.04",
+        "after": "2.78+ubuntu24.04"
+      },
+      {
+        "package": "systemd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-dev",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-resolved",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-sysv",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-timesyncd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "udev",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      }
+    ],
+    "removed": [],
+    "audit": "",
+    "failedUnits": "",
+    "installComplete": true,
+    "rebootRequested": false
+  },
+  {
+    "host": "skygrid-sec01",
+    "observedUtc": "2026-11-22T23:17:23Z",
+    "runningKernel": "6.8.0-151-generic",
+    "changes": [
+      {
+        "package": "distro-info",
+        "before": "1.7build1",
+        "after": "1.7ubuntu0.1"
+      },
+      {
+        "package": "libnss-systemd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libpam-systemd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libsystemd-shared",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libsystemd0",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "libudev1",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "linux-generic",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-headers-6.8.0-151",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-headers-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-headers-generic",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-image-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-image-generic",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-libc-dev",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-modules-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-modules-extra-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-tools-6.8.0-151",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-tools-6.8.0-151-generic",
+        "before": null,
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "linux-tools-common",
+        "before": "6.8.0-149.149",
+        "after": "6.8.0-151.151"
+      },
+      {
+        "package": "python3-distro-info",
+        "before": "1.7build1",
+        "after": "1.7ubuntu0.1"
+      },
+      {
+        "package": "snapd",
+        "before": "2.77.1+ubuntu24.04",
+        "after": "2.78+ubuntu24.04"
+      },
+      {
+        "package": "systemd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-dev",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-resolved",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-sysv",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "systemd-timesyncd",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "udev",
+        "before": "255.4-1ubuntu8.18",
+        "after": "255.4-1ubuntu8.19"
+      },
+      {
+        "package": "wazuh-dashboard",
+        "before": "4.14.9-1",
+        "after": "4.14.10-1"
+      },
+      {
+        "package": "wazuh-indexer",
+        "before": "4.14.9-1",
+        "after": "4.14.10-1"
+      },
+      {
+        "package": "wazuh-manager",
+        "before": "4.14.9-1",
+        "after": "4.14.10-1"
+      }
+    ],
+    "removed": [],
+    "audit": "",
+    "failedUnits": "",
+    "installComplete": true,
+    "rebootRequested": true
+  }
+]

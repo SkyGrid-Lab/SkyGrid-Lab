@@ -1,4 +1,9 @@
-# Completed changes through 16 November 2026
+# Completed changes through 22 November 2026
+
+## Domain-wide patching — 22 November 2026, IN PROGRESS
+
+User authorized all supported SkyGrid updates including ESXI01 and a comprehensive GitHub report. Linux OS/kernel batches installed on APP/GAME/TWITCH/SEC/CA; CA6.8.0-151,SEC6.8.0-151,TWITCH7.0.0-44 boot verified; APP/GAME activation pending. Wazuh central4.14.10, miners2.6.0, Pelicanrc.4/Wingsrc.3 applied; APP custom application/database rollout in progress. Defender1.463.422.0 verified on DCs/EX/UTIL. EX pre-existing RPC/mail failure recovered with HM-only restart; pending Windows activation and product licensing remain. ESXi7 latest listed build24784741 already installed;8+upgrade/recovery/license assessment pending. V28CM02offline; user expects availability in30minutes. SSD counters stable64/31/31; physical fault unresolved. Four-hour follow-up heartbeat enabled. **Inspect active installer markers before resuming.** [Comprehensive execution ledger and exact package changes](maintenance/2026-11-22-comprehensive-patching.md).
+
 
 ## Network picture — 16 November 2026 UTC
 
