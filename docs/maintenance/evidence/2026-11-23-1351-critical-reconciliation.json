@@ -1,0 +1,529 @@
+{
+  "observed": "2026-11-23T08:50:50.231105-05:00",
+  "rawCritical": 59,
+  "counts": {
+    "vendor_vulnerable_runtime_xen_backend_absent": 8,
+    "older_than_vendor_fix": 4,
+    "vendor_no_upstream_fix": 2,
+    "vendor_fixed_version_satisfied": 4,
+    "nonkernel_pending_applicability": 39,
+    "runtime_binary_fixed_inventory_stale": 2
+  },
+  "basis": "Current Wazuh rows compared to individually checked Canonical kernel records; no suppression",
+  "rows": [
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-72329",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-89654",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2021-3773",
+      "classification": "vendor_no_upstream_fix",
+      "vendorStatus": "24.04 LTS noble Ignored no upstream fix"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-63978",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-63979",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-72329",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-89654",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2021-3773",
+      "classification": "vendor_no_upstream_fix",
+      "vendorStatus": "24.04 LTS noble Ignored no upstream fix"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-63978",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-63979",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99287",
+      "classification": "vendor_vulnerable_runtime_xen_backend_absent",
+      "vendorStatus": "Canonical reports vulnerable; no distribution fix recorded during this check. Xen XSA-532 describes network-backend path. All four affected running guests verified VMware, /proc/xen absent, no xen module loaded; package remains flagged.",
+      "references": [
+        "https://ubuntu.com/security/CVE-2026-99287",
+        "https://xenbits.xen.org/xsa/advisory-532.html"
+      ]
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Italian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Italian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Italian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Spanish",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Spanish",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Spanish",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Japanese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Japanese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Japanese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - German",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - German",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - German",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - English",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - English",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - English",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - French",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - French",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - French",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Portuguese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Portuguese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Portuguese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server 2019 Cumulative Update 15",
+      "installed": "15.2.1748.39",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server 2019 Cumulative Update 15",
+      "installed": "15.2.1748.39",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server 2019 Cumulative Update 15",
+      "installed": "15.2.1748.39",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Russian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Russian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Russian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Korean",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Korean",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Korean",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-UTIL01",
+      "package": "Veeam Backup & Replication Server",
+      "installed": "12.3.2.3617",
+      "cve": "CVE-2026-21708",
+      "classification": "runtime_binary_fixed_inventory_stale",
+      "vendorStatus": null,
+      "runtimeVersion": "12.3.2.4934",
+      "references": [
+        "https://www.veeam.com/kb4771",
+        "https://www.veeam.com/kb4830"
+      ]
+    },
+    {
+      "host": "SKYGRID-UTIL01",
+      "package": "Veeam Backup & Replication Server",
+      "installed": "12.3.2.3617",
+      "cve": "CVE-2025-48983",
+      "classification": "runtime_binary_fixed_inventory_stale",
+      "vendorStatus": null,
+      "runtimeVersion": "12.3.2.4934",
+      "references": [
+        "https://www.veeam.com/kb4771",
+        "https://www.veeam.com/kb4830"
+      ]
+    }
+  ]
+}

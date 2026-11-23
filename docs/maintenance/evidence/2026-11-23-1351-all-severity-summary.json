@@ -1,0 +1,412 @@
+{
+  "utc": "2026-11-23T13:51:15.233431+00:00",
+  "total": {
+    "value": 4298,
+    "relation": "eq"
+  },
+  "aggregations": {
+    "hosts": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": "skygrid-sec01",
+          "doc_count": 2083,
+          "severity": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "Medium",
+                "doc_count": 980
+              },
+              {
+                "key": "High",
+                "doc_count": 531
+              },
+              {
+                "key": "-",
+                "doc_count": 376
+              },
+              {
+                "key": "Low",
+                "doc_count": 184
+              },
+              {
+                "key": "Critical",
+                "doc_count": 12
+              }
+            ]
+          },
+          "packages": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "linux-image-6.8.0-149-generic",
+                "doc_count": 1037
+              },
+              {
+                "key": "linux-image-6.8.0-151-generic",
+                "doc_count": 1037
+              },
+              {
+                "key": "ansible-core",
+                "doc_count": 4
+              },
+              {
+                "key": "python3-pip",
+                "doc_count": 3
+              },
+              {
+                "key": "ansible",
+                "doc_count": 1
+              },
+              {
+                "key": "python3-wheel",
+                "doc_count": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "skygrid-app01",
+          "doc_count": 581,
+          "severity": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "Medium",
+                "doc_count": 227
+              },
+              {
+                "key": "-",
+                "doc_count": 164
+              },
+              {
+                "key": "High",
+                "doc_count": 148
+              },
+              {
+                "key": "Low",
+                "doc_count": 40
+              },
+              {
+                "key": "Critical",
+                "doc_count": 2
+              }
+            ]
+          },
+          "packages": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "linux-image-7.0.0-43-generic",
+                "doc_count": 290
+              },
+              {
+                "key": "linux-image-7.0.0-44-generic",
+                "doc_count": 290
+              },
+              {
+                "key": "python3-pip-whl",
+                "doc_count": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "skygrid-game01",
+          "doc_count": 580,
+          "severity": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "Medium",
+                "doc_count": 226
+              },
+              {
+                "key": "-",
+                "doc_count": 164
+              },
+              {
+                "key": "High",
+                "doc_count": 148
+              },
+              {
+                "key": "Low",
+                "doc_count": 40
+              },
+              {
+                "key": "Critical",
+                "doc_count": 2
+              }
+            ]
+          },
+          "packages": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "linux-image-7.0.0-43-generic",
+                "doc_count": 290
+              },
+              {
+                "key": "linux-image-7.0.0-44-generic",
+                "doc_count": 290
+              }
+            ]
+          }
+        },
+        {
+          "key": "twitch01",
+          "doc_count": 580,
+          "severity": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "Medium",
+                "doc_count": 226
+              },
+              {
+                "key": "-",
+                "doc_count": 164
+              },
+              {
+                "key": "High",
+                "doc_count": 148
+              },
+              {
+                "key": "Low",
+                "doc_count": 40
+              },
+              {
+                "key": "Critical",
+                "doc_count": 2
+              }
+            ]
+          },
+          "packages": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "linux-image-7.0.0-43-generic",
+                "doc_count": 290
+              },
+              {
+                "key": "linux-image-7.0.0-44-generic",
+                "doc_count": 290
+              }
+            ]
+          }
+        },
+        {
+          "key": "SKYGRID-EX01",
+          "doc_count": 468,
+          "severity": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "High",
+                "doc_count": 247
+              },
+              {
+                "key": "Medium",
+                "doc_count": 182
+              },
+              {
+                "key": "Critical",
+                "doc_count": 39
+              }
+            ]
+          },
+          "packages": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "Microsoft Exchange Server",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server 2019 Cumulative Update 15",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - English",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - French",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - German",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Italian",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Japanese",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Korean",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Portuguese",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Russian",
+                "doc_count": 36
+              },
+              {
+                "key": "Microsoft Exchange Server Language Pack - Spanish",
+                "doc_count": 36
+              }
+            ]
+          }
+        },
+        {
+          "key": "SKYGRID-UTIL01",
+          "doc_count": 6,
+          "severity": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "High",
+                "doc_count": 4
+              },
+              {
+                "key": "Critical",
+                "doc_count": 2
+              }
+            ]
+          },
+          "packages": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "Veeam Backup & Replication Server",
+                "doc_count": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "high_packages": {
+      "doc_count": 1226,
+      "packages": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "linux-image-6.8.0-149-generic",
+            "doc_count": 264
+          },
+          {
+            "key": "linux-image-6.8.0-151-generic",
+            "doc_count": 264
+          },
+          {
+            "key": "linux-image-7.0.0-43-generic",
+            "doc_count": 222
+          },
+          {
+            "key": "linux-image-7.0.0-44-generic",
+            "doc_count": 222
+          },
+          {
+            "key": "Microsoft Exchange Server",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server 2019 Cumulative Update 15",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - English",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - French",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - German",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Italian",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Japanese",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Korean",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Portuguese",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Russian",
+            "doc_count": 19
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Spanish",
+            "doc_count": 19
+          },
+          {
+            "key": "Veeam Backup & Replication Server",
+            "doc_count": 4
+          },
+          {
+            "key": "ansible-core",
+            "doc_count": 1
+          },
+          {
+            "key": "python3-pip",
+            "doc_count": 1
+          },
+          {
+            "key": "python3-wheel",
+            "doc_count": 1
+          }
+        ]
+      }
+    }
+  }
+}
