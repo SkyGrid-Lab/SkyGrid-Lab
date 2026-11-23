@@ -1,0 +1,940 @@
+{
+  "observed": "2026-11-23T00:29:26.695506-05:00",
+  "rawCritical": 115,
+  "counts": {
+    "older_than_vendor_fix": 59,
+    "vendor_no_upstream_fix": 3,
+    "vendor_fixed_version_satisfied": 12,
+    "nonkernel_pending_applicability": 39,
+    "vendor_fixed_component_build": 2
+  },
+  "basis": "Current Wazuh rows compared to individually checked Canonical kernel records; no suppression",
+  "rows": [
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-99079",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-98959",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-98323",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-99078",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-97413",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-90414",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-74737",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-74669",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89847",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-74608",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-63978",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2021-3773",
+      "classification": "vendor_no_upstream_fix",
+      "vendorStatus": "24.04 LTS noble Ignored no upstream fix"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89636",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89972",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-63979",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-80589",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-72329",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-92489",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-100075",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-80945",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-74473",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-74730",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89702",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-90036",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89526",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89536",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89653",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-89654",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-90151",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-74612",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-147-generic",
+      "installed": "6.8.0-147.147",
+      "cve": "CVE-2026-90235",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-149.149"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-72329",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-89654",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2021-3773",
+      "classification": "vendor_no_upstream_fix",
+      "vendorStatus": "24.04 LTS noble Ignored no upstream fix"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-63978",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-149-generic",
+      "installed": "6.8.0-149.149",
+      "cve": "CVE-2026-63979",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-99154",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-99153",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-72329",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-89654",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2021-3773",
+      "classification": "vendor_no_upstream_fix",
+      "vendorStatus": "24.04 LTS noble Ignored no upstream fix"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-63978",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-sec01",
+      "package": "linux-image-6.8.0-151-generic",
+      "installed": "6.8.0-151.151",
+      "cve": "CVE-2026-63979",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "24.04 LTS noble Fixed in 6.8.0-151.151"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99079",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99078",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-98959",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99153",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-app01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99154",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99079",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99078",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-98959",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99153",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "skygrid-game01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99154",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99079",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99078",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-42-generic",
+      "installed": "7.0.0-42.42",
+      "cve": "CVE-2026-98959",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-43.43"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99153",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-43-generic",
+      "installed": "7.0.0-43.43",
+      "cve": "CVE-2026-99154",
+      "classification": "older_than_vendor_fix",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99153",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "twitch01",
+      "package": "linux-image-7.0.0-44-generic",
+      "installed": "7.0.0-44.44",
+      "cve": "CVE-2026-99154",
+      "classification": "vendor_fixed_version_satisfied",
+      "vendorStatus": "26.04 LTS resolute Fixed in 7.0.0-44.44"
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Italian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Italian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Italian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Spanish",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Spanish",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Spanish",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Japanese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Japanese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Japanese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - German",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - German",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - German",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - English",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - English",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - English",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - French",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - French",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - French",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Portuguese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Portuguese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Portuguese",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server 2019 Cumulative Update 15",
+      "installed": "15.2.1748.39",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server 2019 Cumulative Update 15",
+      "installed": "15.2.1748.39",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server 2019 Cumulative Update 15",
+      "installed": "15.2.1748.39",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Russian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Russian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Russian",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Korean",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69641",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Korean",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-55008",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-EX01",
+      "package": "Microsoft Exchange Server Language Pack - Korean",
+      "installed": "15.2.1748.10",
+      "cve": "CVE-2026-69356",
+      "classification": "nonkernel_pending_applicability",
+      "vendorStatus": null
+    },
+    {
+      "host": "SKYGRID-UTIL01",
+      "package": "Veeam Backup & Replication Server",
+      "installed": "12.3.2.3617",
+      "cve": "CVE-2026-21708",
+      "classification": "vendor_fixed_component_build",
+      "vendorStatus": null,
+      "observedComponentVersion": "12.3.2.4934",
+      "vendorFixedBuild": "12.3.2.4465",
+      "source": "https://www.veeam.com/kb4830"
+    },
+    {
+      "host": "SKYGRID-UTIL01",
+      "package": "Veeam Backup & Replication Server",
+      "installed": "12.3.2.3617",
+      "cve": "CVE-2025-48983",
+      "classification": "vendor_fixed_component_build",
+      "vendorStatus": null,
+      "observedComponentVersion": "12.3.2.4934",
+      "vendorFixedBuild": "12.3.2.4165",
+      "source": "https://www.veeam.com/kb4771"
+    }
+  ]
+}

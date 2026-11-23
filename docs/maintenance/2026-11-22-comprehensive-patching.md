@@ -1,6 +1,70 @@
-# Comprehensive SkyGrid patching — 22 November 2026
+# Comprehensive SkyGrid patching — 22–23 November 2026
 
-**Status: IN PROGRESS.** This is a live execution checkpoint, not a declaration that the network is fully patched. User authorized supported updates across all SkyGrid-managed systems, including ESXI01, and requested a comprehensive GitHub report. Update this report as each batch finishes.
+**Status: IN PROGRESS.** Supported updates, recovery and verification continue across all SkyGrid-managed systems, including ESXI01. This report is a live checkpoint, not final completion.
+
+## Current verified state — 2026-11-23 06:02:38 UTC
+
+**Work remains in progress. This section supersedes pending labels in the historical snapshots below. No zero-vulnerability or completed ESXi-upgrade claim is made.**
+
+### Newly completed Windows and service work
+
+- All five Windows guests now have **VMware Tools12.5.5 build25704436**, verified official Broadcom signature and SHA2567b75c6bb26347828674f60988db75fa81cd12170ea847e03b2491d455384bc19. DC01/DC02 remain healthy with zero replication failures. EX01 and ChatGPT01 still need their pending Windows activation; UTIL01 has now rebooted.
+- **UTIL01 PostgreSQL15.19→15.20 completed.** Independent V28 recovery ZIP134,892,817bytes, SHA25650821296872b768c0ea9c2d6b2a47ec64a1a02242e950a1bbf57ec032ef48fa5, checked including its11required members and contained stopped-cluster archive SHA25628bd7def8ae8405c29b8d5996da0cc1845f5c43b7b41b654e1e7c4b9e7ac10fa. Logical dump TOC10,038entries. This is verified targeted rollback material, not a full VM restore test.
+- Official EnterpriseDB15.20-1 installer:406,806,952bytes, valid EnterpriseDB Authenticode, SHA256105ccd558c9b7ae633f76910a32ba2c68e10a0f6a150a246c27122564db91c66. Same-major upgrade follows [Veeam KB4386](https://www.veeam.com/kb4386).
+- One GIN index rebuilt while Veeam services were stopped. The first command lost quoted identifier characters through Windows PowerShell native argument handling; it failed without rebuilding the index. Protection was restored, then a targeted SQL-file retry passed. **Installer was not repeated.** The earlier recovery-preparation service restart also required reconnecting Veeam PowerShell before restoring job state; that recovery passed.
+- Postboot verification at05:37:33UTC: **Windows Server2025 build26100.33822**, boot05:35:28UTC, actual SQL15.20, all17original Veeam services running, nightly job enabled, encrypted configuration-backup schedule restored, and a fresh encrypted configuration backup Success. Maintenance startup/install controllers disabled after success to prevent future unintended schedule overrides.
+- Existing SMTP portproxy10.90.0.2:2526→192.168.1.152:25 required IP Helper refresh after boot. SMTP220 greeting verified. Added and live-tested **SkyGrid SMTP Bridge Startup Check**: waits for existing WireGuard address, validates the exact existing rule, refreshes IP Helper only if listener absent, verifies220; does not rewrite routing. Its future startup trigger has not been tested with an additional reboot.
+- All five Windows Defender instances now **1.463.426.0 / Normal**. UTIL postboot online Windows Update scan at05:43:48UTC returned only that definition update, **no OS security update and no pending reboot**.
+- Fresh Exchange mailbox test at05:28UTC: MAPI Success, queue empty, Store/Transport running. A prior WinRM-based attempt failed its AD credential delegation; GuestOps local execution passed. It was not treated as a new mailbox outage.
+
+### Applications and current validation
+
+APP/GAME/TWITCH run kernel7.0.0-44; CA/SEC run6.8.0-151. Fresh APP/GAME/TWITCH/CA package audits are clean with no failed units. Exact Linux evidence refreshed; GAME includes one additional **acl2.3.2-2** recovery-helper package, not a security-remediation claim.
+
+Previously completed and retained: Nextcloud34.0.6, Gitea28.4.0, PostgreSQL container16.16, Redis7.4.12, Pelicanrc.4, Wingsrc.3, both miners2.6.0, Wazuh central/all7agents4.14.10, EDGE kernel7.0.0-1016/Caddy2.11.9, Node24.22.3, UTIL .NET8.0.34, EX cloudflared2026.11.1. .NET8 lifecycle remains an application migration issue.
+
+Guacamole client/server1.6.0 and Authelia4.39.28 image digests match current publisher registry manifests; no newer image deployed needlessly. Live Minecraft runtimes: Temurin21.0.13+9 and25.0.5+8. Both public game ports respond (about118–120ms from administration location), LAN about2–8ms; zero players during probe. Five monitoring groups returned healthy after UTIL reboot. Public mail/Git TLS probes reject TLS1.0/1.1 and accept1.2; internal DC LDAPS still negotiates1.0/1.1 and remains a hardening item.
+
+### Recovery copies: verified scope and active work
+
+- V28 remains the independent physical destination; user declined additional storage and approved continuing critical copies. Seven frozen VM chains through successful22November evening backup comprise **21files /218,525,913,088bytes (~203.5GiB)**. GAME full VM chain remains excluded for capacity; targeted Minecraft/config recovery is additional.
+- Both outer and contained PostgreSQL archive hashes independently verified on V28 at05:25UTC. BRC backup51 (233,268,784bytes) and current GAME system/Panel configuration archive (1,866,211bytes) also have independent matching SHA256. ATM backup50 source is complete, gzip/tar checked and includes world/level.dat, but its7,275,533,228byte destination copy is **not yet complete**.
+- Original bulk SMB copy terminated02:21UTC (network path unavailable); modded-world HTTPS transfer stopped02:20UTC. V28 agent stayed online but its SkyGrid WireGuard tunnel was absent. User reconnected it; reachability to ESXi443 and UTIL445 verified at05:44UTC.
+- Replacement **stream workers A/B** are confirmed live and advancing, using encrypted SMB, a frozen source-manifest hash, 30GiB free-space reserve, sequential partial files and final whole-file SHA256. Existing completed files are hashed before reuse; incomplete earlier Robocopy files are retained under.failed-prior-copy. No VM backup is counted verified merely because its destination length was preallocated.
+- Active V28 PIDs at launch: groupA20556 (EX→DC01→DC02→APP), groupB17156 (SEC→TWITCH→ChatGPT), modded-world HTTPS4764. Check PID creation and current progress before any restart; do not rely on markers alone. A temporary process15456 inhibits automatic sleep only while those exact workers remain alive, without changing the power plan.
+- VMware HTTPS read links are short-lived, recipient-CMS encrypted, with server certificate pinned from an already validated TLS source. Endpoint ignored byte-range requests; modded-world incomplete download restarted, not falsely described as byte-resumed. No new network port or login key was added.
+- GAME temporary named-user read/traverse grants cover the three recovery artifacts only, with original ACLs saved and24-hour automatic restoration timer. Restore them early once transfer completes. Transfer account SGRecovery22 is read-only, secret in approved vault RECOVERYTRANSFER22, now expires30November; remove share/read grant and disable account when all copies validate.
+- Do not reboot/upgrade ESXi or perform high-impact Exchange maintenance based on these incomplete VM copies.
+
+### New storage incident: higher priority than further disruptive patching
+
+At05:52:48UTC affected SSD/path PHYM816201EH1P9DGN reported **87failed commands /50failed reads /35failed writes**, up from64/31/31 at23:00UTC. Failed blocks read7752. Authenticated current vmkernel tail contains23:28UTC device quiescing and failed WRITE10 commands with host status0x8 on that same device; another SSD had transient latency warnings. A controlled SMART-query sample left these counters unchanged, so this increase was not reproduced as a collector side effect.
+
+SMART still reports HealthOK and normalized media-wear100; these do not clear observed I/O failures or establish remaining life. NAND, controller, cabling/power and driver causes are not distinguished yet. **Recovery/physical repair planning takes priority; no further disruptive maintenance started after discovering this increase.** No counter reset, disk “clean,” forced power operation or host upgrade.
+
+### Current vulnerability evidence
+
+At05:28:23UTC Wazuh reported **9,312 findings:115Critical,2,559High,2,883Medium,469Low,3,286unrated**, all7agents active and central services active. The temporary566Critical count fell as feed/inventory refreshed; no suppression or package-inventory edits were applied.
+
+| Current Critical rows | Assessment |
+|---:|---|
+|59|Retained older kernels below Canonical fixed versions; not running|
+|3|CVE-2021-3773, Canonical no-upstream-fix; one running and two retained kernel rows|
+|12|Running kernels meet individually checked Canonical fixed-version thresholds; scanner mismatch remains visible|
+|39|Exchange component rows across3CVEs; supported SE upgrade/entitlement unresolved|
+|2|Veeam installer inventory3617; **actual backup and mount services both12.3.2.4934**, above vendor fixed builds ([KB4771](https://www.veeam.com/kb4771),[KB4830](https://www.veeam.com/kb4830)); no registry falsification|
+
+[Current row reconciliation](evidence/2026-11-23-critical-reconciliation.json) preserves the distinction between scanner rows and verified runtime applicability. ESXi/EDGE/ChatGPT are outside Wazuh agent coverage; counts are not a complete network vulnerability assessment.
+
+### Remaining ordered work
+
+1. Protect workloads and finish/verify independent copies; investigate the new storage events and arrange healthy replacement/repair.
+2. Reassess Exchange/ChatGPT pending activation against recovery and control continuity; no forced operations. Exchange SE and vSphere8+ entitlements remain unconfirmed.
+3. ESXI01 remains7.0U3w24784741, latest7build checked in this window but unsupported lifecycle; supported upgrade needs recovery, hardware/driver compatibility and license path. Do not force unsupported hardware flags or replace existing backup-capable licensing with a restricted edition.
+4. Internal legacy TLS, lower severity/package applicability, unsupported-product lifecycle and remaining software coverage require follow-up. Do not claim zero vulnerabilities.
+5. Four-hour continuation remains active. Inspect live workers/controllers and newest evidence before actions.
+
+## Earlier execution snapshots — historical
 
 ## Verified continuation at 00:03 UTC, 23 November (19:03 EST, 22 November)
 

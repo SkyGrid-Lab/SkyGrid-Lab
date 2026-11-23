@@ -1,3 +1,10 @@
+
+## 2026-11-23 recovery and patch checkpoint
+
+UTIL01 PostgreSQL 15.20 and Windows build 26100.33822 are verified after reboot; Veeam services, encrypted configuration backup and scheduled jobs are restored. All five Windows guests have VMware Tools 12.5.5 and refreshed Defender definitions. V28 tunnel is restored and independent VM/world copies are running, but none of the seven VM chains is yet verified complete. ESXi SSD failed-command/read/write counters increased to 87/50/35; current vmkernel records include WRITE failures. Prioritize recovery and hardware assessment; hold further disruptive maintenance. EX01/ChatGPT01 activation, ESXi/Exchange lifecycle and TLS findings remain open. The raw scanner still reports 115 Critical rows; see runtime/vendor reconciliation and full report. Do not claim zero vulnerabilities.
+
+[Comprehensive report](../maintenance/2026-11-22-comprehensive-patching.md)
+
 # ChatGPT01 takeover checklist
 
 Use this checklist to make ChatGPT01 the primary SkyGrid administration workstation without transferring unsafe or machine-bound secrets.
