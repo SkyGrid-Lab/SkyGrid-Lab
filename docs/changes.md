@@ -1,3 +1,11 @@
+## Recovery milestone — 23 November 2026, 11:09 UTC
+
+**ATM10 world backup50 is now independently copied and SHA256 verified on physical V28CM02.** Completed10:39:44UTC:7,275,533,228bytes, SHA25678ffa6ea46a8c7a6a397688e789d8120b5d8c1277be5c46a3b37dbf859ec1b7e. BRC backup51 and GAME configuration archive remain independently verified. This is targeted artifact recovery, not a full GAME VM backup or isolated restore test.
+
+At11:08:50UTC restored original GAME artifact/parent ACLs from the saved baseline, verified exact getfacl equality across12paths, and stopped the temporary24-hour rollback timer. No application restart or new login key. Existing read-only VM copy workers20556/17156 remain active with original creation times: EX stream7,553,941,504bytes, SEC stream7,486,832,640bytes at11:07UTC; no complete verified VM chain yet. V28 free space269,708,058,624bytes. No duplicate workers started.
+
+Live ESXi disk counters at11:09UTC remain87/50/35 on the affectedSSD; all other disk failure counters unchanged from05:52. Stable counters do not resolve the physical/storage-path fault. All five monitoring groups healthy at11:07:58UTC; Veeam Backup/Mount and IP Helper running, no setup/msiexec process returned. Further disruptive maintenance remains held for recovery/storage assessment; Exchange/ESXi licensing and supported lifecycle paths remain unresolved. Earlier incomplete-world labels below are historical.
+
 ## Recovery continuation — 23 November 2026, 07:05 UTC
 
 Read-only checks confirmed existing V28 workers remain alive with original creation times; no duplicate workers or installers started. Stream A (EX01) and B (SEC01) each reached 1,648,361,472 bytes at07:04UTC, with zero completed verified files so far. ATM world copy reached2,047,304,432 of7,275,533,228bytes at07:03UTC. These are incomplete copies, not restore validation. All five monitoring groups reported healthy at07:05:32UTC from UTIL01; Veeam Backup/Mount and IP Helper services running. The administration workstation's direct monitoring attempt timed out, while the same validated HTTPS probe on UTIL01 succeeded; no monitoring outage inferred. New storage failures recorded in the06:02 report remain unresolved; hold disruptive maintenance and prioritize recovery. No new package installation or reboot during this check.

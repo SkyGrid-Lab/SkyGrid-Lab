@@ -1,3 +1,11 @@
+## Recovery milestone — 23 November 2026, 11:09 UTC
+
+**ATM10 world backup50 is now independently copied and SHA256 verified on physical V28CM02.** Completed10:39:44UTC:7,275,533,228bytes, SHA25678ffa6ea46a8c7a6a397688e789d8120b5d8c1277be5c46a3b37dbf859ec1b7e. BRC backup51 and GAME configuration archive remain independently verified. This is targeted artifact recovery, not a full GAME VM backup or isolated restore test.
+
+At11:08:50UTC restored original GAME artifact/parent ACLs from the saved baseline, verified exact getfacl equality across12paths, and stopped the temporary24-hour rollback timer. No application restart or new login key. Existing read-only VM copy workers20556/17156 remain active with original creation times: EX stream7,553,941,504bytes, SEC stream7,486,832,640bytes at11:07UTC; no complete verified VM chain yet. V28 free space269,708,058,624bytes. No duplicate workers started.
+
+Live ESXi disk counters at11:09UTC remain87/50/35 on the affectedSSD; all other disk failure counters unchanged from05:52. Stable counters do not resolve the physical/storage-path fault. All five monitoring groups healthy at11:07:58UTC; Veeam Backup/Mount and IP Helper running, no setup/msiexec process returned. Further disruptive maintenance remains held for recovery/storage assessment; Exchange/ESXi licensing and supported lifecycle paths remain unresolved. Earlier incomplete-world labels below are historical.
+
 
 ## 2026-11-23 recovery and patch checkpoint
 
