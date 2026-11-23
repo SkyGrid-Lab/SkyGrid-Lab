@@ -1,8 +1,8 @@
 [
   {
     "host": "skygrid-app01",
-    "observedUtc": "2026-11-22T23:13:47Z",
-    "runningKernel": "7.0.0-43-generic",
+    "observedUtc": "2026-11-22T23:48:09Z",
+    "runningKernel": "7.0.0-44-generic",
     "changes": [
       {
         "package": "bpftool",
@@ -128,18 +128,23 @@
         "package": "software-properties-common",
         "before": "0.120.1",
         "after": "0.120.2"
+      },
+      {
+        "package": "wazuh-agent",
+        "before": "4.14.9-1",
+        "after": "4.14.10-1"
       }
     ],
     "removed": [],
     "audit": "",
     "failedUnits": "",
     "installComplete": true,
-    "rebootRequested": false
+    "rebootRequested": true
   },
   {
     "host": "skygrid-game01",
-    "observedUtc": "2026-11-22T23:13:47Z",
-    "runningKernel": "7.0.0-43-generic",
+    "observedUtc": "2026-11-22T23:48:09Z",
+    "runningKernel": "7.0.0-44-generic",
     "changes": [
       {
         "package": "bpftool",
@@ -265,17 +270,22 @@
         "package": "software-properties-common",
         "before": "0.120.1",
         "after": "0.120.2"
+      },
+      {
+        "package": "wazuh-agent",
+        "before": "4.14.9-1",
+        "after": "4.14.10-1"
       }
     ],
     "removed": [],
     "audit": "",
     "failedUnits": "",
     "installComplete": true,
-    "rebootRequested": false
+    "rebootRequested": true
   },
   {
     "host": "twitch01",
-    "observedUtc": "2026-11-22T23:14:58Z",
+    "observedUtc": "2026-11-22T23:48:09Z",
     "runningKernel": "7.0.0-44-generic",
     "changes": [
       {
@@ -347,6 +357,11 @@
         "package": "linux-virtual",
         "before": "7.0.0-43.43",
         "after": "7.0.0-44.44"
+      },
+      {
+        "package": "wazuh-agent",
+        "before": "4.14.9-1",
+        "after": "4.14.10-1"
       }
     ],
     "removed": [],
@@ -357,7 +372,7 @@
   },
   {
     "host": "skygrid-ca01",
-    "observedUtc": "2026-11-22T23:13:44Z",
+    "observedUtc": "2026-11-22T23:48:09Z",
     "runningKernel": "6.8.0-151-generic",
     "changes": [
       {
@@ -499,7 +514,7 @@
   },
   {
     "host": "skygrid-sec01",
-    "observedUtc": "2026-11-22T23:17:23Z",
+    "observedUtc": "2026-11-22T23:48:14Z",
     "runningKernel": "6.8.0-151-generic",
     "changes": [
       {

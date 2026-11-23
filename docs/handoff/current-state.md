@@ -1,3 +1,7 @@
+## Active comprehensive patching continuation — 23 November00:03UTC /22November EST
+
+See [live comprehensive report](../maintenance/2026-11-22-comprehensive-patching.md). APP/GAME/TWITCH kernel44 and CA/SEC151 activated; applications, Wazuh central/all7agents, EDGE OS/Caddy, Node and UTIL .NET updated. EDGE postboot firewall conflict repaired and both public game ports verified. V28CM02 now reachable through existing VPN via its agent (10.165.80.253); encrypted read-only SMB recovery copying seven VM chains is ACTIVE. Transfer account SGRecovery22/vault RECOVERYTRANSFER22 expires2days; cleanup share/account/read grant after verified transfer. Do not duplicate workers. Source manifest worker on UTIL private PatchSweep-20261122; destination V28 ...Recovery\PatchSweep-20261122\Veeam progress/error/verified.ndjson. Current baseline excludes GAME full chain (capacity333GiB vs273GiBfree); fresh job session4fa89228-ee04-4d48-97dc-f0eca5476920 running. Need fresh increments+VBM after success and independent restore validation before Exchange/ESXi. Windows Tools12.5.5 staging; do not install during active VM backups. No host upgrade/no workstation reboot yet. Raw566Critical includes463new-kernel vendor fixed/notaffected mismatches,1active no-upstream-fix,61retained-kernel rows and41nonkernel rows. No suppression. License question outstanding; no zero-vulnerability claim.
+
 # SkyGrid current control handoff
 
 ## Domain-wide patching — 22 November 2026, IN PROGRESS

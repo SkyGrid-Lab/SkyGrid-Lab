@@ -2,6 +2,32 @@
 
 **Status: IN PROGRESS.** This is a live execution checkpoint, not a declaration that the network is fully patched. User authorized supported updates across all SkyGrid-managed systems, including ESXI01, and requested a comprehensive GitHub report. Update this report as each batch finishes.
 
+## Verified continuation at 00:03 UTC, 23 November (19:03 EST, 22 November)
+
+- EDGE reboot completed on Oracle kernel **7.0.0-1016-oracle**. Caddy, WireGuard and Postfix active, no failed units. Boot validation exposed Oracle netfilter-persistent restoring legacy INPUT/FORWARD blanket rejections after SkyGrid nftables. Added seven precise service/transit allowances to live and persistent legacy rules; retained both SkyGrid default-drop chains, legacy default rejections and Oracle InstanceServices metadata restrictions. Both public Minecraft handshakes now pass (123/111 ms from administration location); LAN 13/4 ms. Public Git/auth200, games/drive/security302, mail OWA302/autodiscover401, miner401. Portal response varies by client/Cloudflare policy (PowerShell200, Python403); do not label a universal200.
+- Independent protected EDGE configuration archive copied to UTIL01 and SHA256 matched (693,747 bytes; 3c5e4cf668760ceb55ca4d4f6d6e62b16e2452227ebc651fee1ea4bea28e92a5). This is configuration recovery, not a cloud VM restore test.
+- Exchange MAPI test remains Success; queue empty; Store/Transport running after cloudflared patch.
+- UTIL01 **.NET Core, ASP.NET Core and Windows Desktop8.0.33→8.0.34** installed from official Microsoft metadata with SHA512 and publisher checks, all exit0. Final runtime list contains only8.0.34 for those three components. [.NET8 itself reached end of support10November](https://github.com/dotnet/core/blob/main/release-notes/8.0/README.md); dependent application migration to supported runtime remains a lifecycle item.
+- ChatGPT01 SYSTEM Windows query now succeeded: downloaded KB5132061 targets26300.9974, pending reboot. Initial task exited1 before producing results; ran the same reviewed inventory as an encoded SYSTEM command, without changing execution policy. No workstation reboot yet.
+- V28CM02 online at user-reported10.165.80.253 through existing VPN. Direct source-to-destination SMB not reachable; destination can reach UTIL01. V28 SSD reports Healthy/OK, 4,887 power-on hours, wear1, temperature37°C, zero total read errors (other counters unavailable). Free293,602,492,416 bytes (~273GiB). Wear is a device-reported counter, not a guaranteed life forecast.
+- Established temporary **read-only, SMB3.1.1 encrypted** backup share on UTIL01. Random transfer credential stored as DPAPI PSCredential in approved vault (RECOVERYTRANSFER22); only CMS-encrypted envelope sent to V28, whose existing recovery private key never left it. Account SGRecovery22 expires after2days; disable and remove share/read grant after verified copies. No new public port opened.
+- Current latest eight Veeam chains total approximately333GiB and exceed V28 available273GiB. Prioritized seven chains excluding GAME01 total approximately170GiB. Source hashing and destination copy/verification workers running; Exchange first. V28 path C:\ProgramData\SkyGrid\Recovery\PatchSweep-20261122\Veeam. Preserve worker markers, progress/error JSON and verified.ndjson; do not start duplicate transfer. The baseline copy alone is through22November morning; fresh delta and VBM metadata must be added after the current job.
+- Started an additional run of existing SkyGrid Nightly VM Backup (session4fa89228-ee04-4d48-97dc-f0eca5476920) after service checks. Do not patch Tools or reboot an actively backed-up VM until its task/snapshot session is finished.
+- Official **VMware Tools12.5.5 build25704436**, released19November, remediates CVE-2026-123894 on installed12.x branch. Staging on Windows guests; no claim installed yet. [Advisory](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/securityadvisories/0/39495), [official installer directory](https://packages.vmware.com/tools/releases/12.5.5/windows/x64/).
+
+### Complete Critical-kernel vendor reconciliation
+
+Checked **135 distinct CVEs** against Canonical source-package linux tables, covering all **525 Critical kernel-package rows**, including retained kernels. [Vendor status evidence](evidence/2026-11-22-kernel-critical-vendor-status.json) retains URLs and release statuses.
+
+| Classification | Package finding rows |
+|---|---:|
+| Installed version meets Canonical fixed version |459|
+| Canonical release marked not affected |4|
+| Retained older kernel below vendor fixed version |59|
+| CVE-2021-3773, Canonical says no upstream fix |3|
+
+The running new kernels account for459fixed-version mismatches,4not-affected rows and1no-fix row. The other61rows are retained old kernels (59below fix +2no-fix), not currently running. This reconciles the apparent464Critical increase without suppressing or deleting inventory. **41 nonkernel Critical rows remain** (39Exchange component rows across3CVEs;2Veeam inventory rows), plus lower severity findings, coverage gaps and lifecycle items. “No upstream fix” is not remediation. Raw scanner count remains566until feed/inventory changes.
+
 ## Verified continuation at 23:42 UTC
 
 This section supersedes pending statuses in the earlier 23:19 execution ledger.

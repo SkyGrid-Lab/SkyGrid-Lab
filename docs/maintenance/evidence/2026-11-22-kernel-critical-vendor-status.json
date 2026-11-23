@@ -1,0 +1,1220 @@
+{
+  "observedUtc": "2026-11-22T23:59:05.013774+00:00",
+  "scope": "Critical CVEs on all installed generic kernels; vendor linux source table, no scanner suppression",
+  "records": [
+    {
+      "cve": "CVE-2021-3773",
+      "source": "https://ubuntu.com/security/CVE-2021-3773",
+      "linux_status": {
+        "24.04": "24.04 LTS noble Ignored no upstream fix"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-100075",
+      "source": "https://ubuntu.com/security/CVE-2026-100075",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-63978",
+      "source": "https://ubuntu.com/security/CVE-2026-63978",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-28.28",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-151.151"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-63979",
+      "source": "https://ubuntu.com/security/CVE-2026-63979",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-28.28",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-151.151"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-68082",
+      "source": "https://ubuntu.com/security/CVE-2026-68082",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-38.38",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-68159",
+      "source": "https://ubuntu.com/security/CVE-2026-68159",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-38.38",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-68431",
+      "source": "https://ubuntu.com/security/CVE-2026-68431",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-38.38",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-72329",
+      "source": "https://ubuntu.com/security/CVE-2026-72329",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-34.34",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-151.151"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-72463",
+      "source": "https://ubuntu.com/security/CVE-2026-72463",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-34.34",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-72496",
+      "source": "https://ubuntu.com/security/CVE-2026-72496",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-34.34",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74473",
+      "source": "https://ubuntu.com/security/CVE-2026-74473",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74475",
+      "source": "https://ubuntu.com/security/CVE-2026-74475",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74478",
+      "source": "https://ubuntu.com/security/CVE-2026-74478",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74480",
+      "source": "https://ubuntu.com/security/CVE-2026-74480",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74493",
+      "source": "https://ubuntu.com/security/CVE-2026-74493",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74495",
+      "source": "https://ubuntu.com/security/CVE-2026-74495",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74517",
+      "source": "https://ubuntu.com/security/CVE-2026-74517",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74545",
+      "source": "https://ubuntu.com/security/CVE-2026-74545",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74556",
+      "source": "https://ubuntu.com/security/CVE-2026-74556",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74569",
+      "source": "https://ubuntu.com/security/CVE-2026-74569",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74573",
+      "source": "https://ubuntu.com/security/CVE-2026-74573",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74581",
+      "source": "https://ubuntu.com/security/CVE-2026-74581",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74586",
+      "source": "https://ubuntu.com/security/CVE-2026-74586",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74587",
+      "source": "https://ubuntu.com/security/CVE-2026-74587",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74588",
+      "source": "https://ubuntu.com/security/CVE-2026-74588",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74591",
+      "source": "https://ubuntu.com/security/CVE-2026-74591",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74597",
+      "source": "https://ubuntu.com/security/CVE-2026-74597",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74608",
+      "source": "https://ubuntu.com/security/CVE-2026-74608",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74612",
+      "source": "https://ubuntu.com/security/CVE-2026-74612",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74616",
+      "source": "https://ubuntu.com/security/CVE-2026-74616",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74617",
+      "source": "https://ubuntu.com/security/CVE-2026-74617",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74628",
+      "source": "https://ubuntu.com/security/CVE-2026-74628",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74662",
+      "source": "https://ubuntu.com/security/CVE-2026-74662",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74665",
+      "source": "https://ubuntu.com/security/CVE-2026-74665",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74669",
+      "source": "https://ubuntu.com/security/CVE-2026-74669",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74688",
+      "source": "https://ubuntu.com/security/CVE-2026-74688",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74705",
+      "source": "https://ubuntu.com/security/CVE-2026-74705",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74712",
+      "source": "https://ubuntu.com/security/CVE-2026-74712",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74727",
+      "source": "https://ubuntu.com/security/CVE-2026-74727",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74730",
+      "source": "https://ubuntu.com/security/CVE-2026-74730",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74737",
+      "source": "https://ubuntu.com/security/CVE-2026-74737",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74743",
+      "source": "https://ubuntu.com/security/CVE-2026-74743",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-74746",
+      "source": "https://ubuntu.com/security/CVE-2026-74746",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80519",
+      "source": "https://ubuntu.com/security/CVE-2026-80519",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80528",
+      "source": "https://ubuntu.com/security/CVE-2026-80528",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80557",
+      "source": "https://ubuntu.com/security/CVE-2026-80557",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80558",
+      "source": "https://ubuntu.com/security/CVE-2026-80558",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80561",
+      "source": "https://ubuntu.com/security/CVE-2026-80561",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80585",
+      "source": "https://ubuntu.com/security/CVE-2026-80585",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80586",
+      "source": "https://ubuntu.com/security/CVE-2026-80586",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80587",
+      "source": "https://ubuntu.com/security/CVE-2026-80587",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80589",
+      "source": "https://ubuntu.com/security/CVE-2026-80589",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80726",
+      "source": "https://ubuntu.com/security/CVE-2026-80726",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Not affected",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80926",
+      "source": "https://ubuntu.com/security/CVE-2026-80926",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80945",
+      "source": "https://ubuntu.com/security/CVE-2026-80945",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80976",
+      "source": "https://ubuntu.com/security/CVE-2026-80976",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80981",
+      "source": "https://ubuntu.com/security/CVE-2026-80981",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-80986",
+      "source": "https://ubuntu.com/security/CVE-2026-80986",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-81002",
+      "source": "https://ubuntu.com/security/CVE-2026-81002",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89478",
+      "source": "https://ubuntu.com/security/CVE-2026-89478",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89479",
+      "source": "https://ubuntu.com/security/CVE-2026-89479",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89482",
+      "source": "https://ubuntu.com/security/CVE-2026-89482",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89485",
+      "source": "https://ubuntu.com/security/CVE-2026-89485",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89494",
+      "source": "https://ubuntu.com/security/CVE-2026-89494",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89495",
+      "source": "https://ubuntu.com/security/CVE-2026-89495",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89526",
+      "source": "https://ubuntu.com/security/CVE-2026-89526",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89532",
+      "source": "https://ubuntu.com/security/CVE-2026-89532",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89533",
+      "source": "https://ubuntu.com/security/CVE-2026-89533",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89536",
+      "source": "https://ubuntu.com/security/CVE-2026-89536",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89538",
+      "source": "https://ubuntu.com/security/CVE-2026-89538",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89541",
+      "source": "https://ubuntu.com/security/CVE-2026-89541",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89542",
+      "source": "https://ubuntu.com/security/CVE-2026-89542",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89546",
+      "source": "https://ubuntu.com/security/CVE-2026-89546",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89551",
+      "source": "https://ubuntu.com/security/CVE-2026-89551",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89555",
+      "source": "https://ubuntu.com/security/CVE-2026-89555",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89558",
+      "source": "https://ubuntu.com/security/CVE-2026-89558",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89630",
+      "source": "https://ubuntu.com/security/CVE-2026-89630",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89634",
+      "source": "https://ubuntu.com/security/CVE-2026-89634",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89636",
+      "source": "https://ubuntu.com/security/CVE-2026-89636",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89643",
+      "source": "https://ubuntu.com/security/CVE-2026-89643",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89649",
+      "source": "https://ubuntu.com/security/CVE-2026-89649",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89650",
+      "source": "https://ubuntu.com/security/CVE-2026-89650",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89651",
+      "source": "https://ubuntu.com/security/CVE-2026-89651",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89653",
+      "source": "https://ubuntu.com/security/CVE-2026-89653",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89654",
+      "source": "https://ubuntu.com/security/CVE-2026-89654",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-151.151"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89655",
+      "source": "https://ubuntu.com/security/CVE-2026-89655",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89656",
+      "source": "https://ubuntu.com/security/CVE-2026-89656",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89658",
+      "source": "https://ubuntu.com/security/CVE-2026-89658",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89660",
+      "source": "https://ubuntu.com/security/CVE-2026-89660",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89662",
+      "source": "https://ubuntu.com/security/CVE-2026-89662",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89669",
+      "source": "https://ubuntu.com/security/CVE-2026-89669",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89674",
+      "source": "https://ubuntu.com/security/CVE-2026-89674",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89677",
+      "source": "https://ubuntu.com/security/CVE-2026-89677",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89688",
+      "source": "https://ubuntu.com/security/CVE-2026-89688",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89689",
+      "source": "https://ubuntu.com/security/CVE-2026-89689",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89697",
+      "source": "https://ubuntu.com/security/CVE-2026-89697",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89702",
+      "source": "https://ubuntu.com/security/CVE-2026-89702",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89703",
+      "source": "https://ubuntu.com/security/CVE-2026-89703",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89712",
+      "source": "https://ubuntu.com/security/CVE-2026-89712",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89775",
+      "source": "https://ubuntu.com/security/CVE-2026-89775",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89778",
+      "source": "https://ubuntu.com/security/CVE-2026-89778",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89779",
+      "source": "https://ubuntu.com/security/CVE-2026-89779",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89783",
+      "source": "https://ubuntu.com/security/CVE-2026-89783",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89786",
+      "source": "https://ubuntu.com/security/CVE-2026-89786",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89846",
+      "source": "https://ubuntu.com/security/CVE-2026-89846",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89847",
+      "source": "https://ubuntu.com/security/CVE-2026-89847",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89857",
+      "source": "https://ubuntu.com/security/CVE-2026-89857",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89914",
+      "source": "https://ubuntu.com/security/CVE-2026-89914",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89915",
+      "source": "https://ubuntu.com/security/CVE-2026-89915",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89916",
+      "source": "https://ubuntu.com/security/CVE-2026-89916",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89918",
+      "source": "https://ubuntu.com/security/CVE-2026-89918",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89930",
+      "source": "https://ubuntu.com/security/CVE-2026-89930",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89969",
+      "source": "https://ubuntu.com/security/CVE-2026-89969",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89970",
+      "source": "https://ubuntu.com/security/CVE-2026-89970",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89972",
+      "source": "https://ubuntu.com/security/CVE-2026-89972",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-89990",
+      "source": "https://ubuntu.com/security/CVE-2026-89990",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90011",
+      "source": "https://ubuntu.com/security/CVE-2026-90011",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90012",
+      "source": "https://ubuntu.com/security/CVE-2026-90012",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Not affected"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90036",
+      "source": "https://ubuntu.com/security/CVE-2026-90036",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90042",
+      "source": "https://ubuntu.com/security/CVE-2026-90042",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90049",
+      "source": "https://ubuntu.com/security/CVE-2026-90049",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90151",
+      "source": "https://ubuntu.com/security/CVE-2026-90151",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90230",
+      "source": "https://ubuntu.com/security/CVE-2026-90230",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90235",
+      "source": "https://ubuntu.com/security/CVE-2026-90235",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90413",
+      "source": "https://ubuntu.com/security/CVE-2026-90413",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-90414",
+      "source": "https://ubuntu.com/security/CVE-2026-90414",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-92489",
+      "source": "https://ubuntu.com/security/CVE-2026-92489",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-93207",
+      "source": "https://ubuntu.com/security/CVE-2026-93207",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-97413",
+      "source": "https://ubuntu.com/security/CVE-2026-97413",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-98323",
+      "source": "https://ubuntu.com/security/CVE-2026-98323",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-42.42",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-98959",
+      "source": "https://ubuntu.com/security/CVE-2026-98959",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-43.43",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-99078",
+      "source": "https://ubuntu.com/security/CVE-2026-99078",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-43.43",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-99079",
+      "source": "https://ubuntu.com/security/CVE-2026-99079",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-43.43",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-149.149"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-99153",
+      "source": "https://ubuntu.com/security/CVE-2026-99153",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-44.44",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-151.151"
+      },
+      "error": null
+    },
+    {
+      "cve": "CVE-2026-99154",
+      "source": "https://ubuntu.com/security/CVE-2026-99154",
+      "linux_status": {
+        "26.04": "26.04 LTS resolute Fixed in 7.0.0-44.44",
+        "24.04": "24.04 LTS noble Fixed in 6.8.0-151.151"
+      },
+      "error": null
+    }
+  ]
+}
