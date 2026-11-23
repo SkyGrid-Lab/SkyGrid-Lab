@@ -1,3 +1,7 @@
+## Current Dell BIOS catalog check — 23 November 2026, 14:41 UTC
+
+Resolved the stale generic-catalog gap with Dell's current CatalogIndexPC2026.11.20 and checksum-verified model-specific Precision5820/08B1catalog2026.11.18. Highest listed BIOS2.50.2 matches installed version; no update indicated by that catalog, no flash. Evidence includes source URLs, catalog hash and exact BIOS package metadata. ESXi system/I/O certification, licensing, recovery/storage gates remain unresolved. [Evidence](maintenance/evidence/2026-11-23-dell-bios-applicability.json); [current report](maintenance/2026-11-22-comprehensive-patching.md).
+
 ## Independent frozen-manifest reconciliation and storage context — 23 November 2026, 14:35 UTC
 
 Preserved the immutable21-file source manifest on physical V28 with matchingSHA256 and added a manual read-only audit joining worker hash ledgers to expected files/current metadata. SEC2of3verified; no complete latest VM chain. No duplicate worker, task or listener. Expanded known23:27–23:28ESXi log context shows AHCI abort/reset and VMFS heartbeat timeouts, narrowing investigation to storage path without proving NAND/cable/controller/driver cause; no host tuning or repair attempted. [Chain evidence](maintenance/evidence/2026-11-23-1431-independent-chain-audit.json); [current report](maintenance/2026-11-22-comprehensive-patching.md).

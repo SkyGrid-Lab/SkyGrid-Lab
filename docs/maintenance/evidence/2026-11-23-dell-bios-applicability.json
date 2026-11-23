@@ -1,0 +1,135 @@
+{
+  "observedUtc": "2026-11-23T14:39:15.769036+00:00",
+  "index": {
+    "baseLocation": "downloads.dell.com",
+    "creationDateTime": "2026-11-20T03:06:08-06:00",
+    "version": "2026.11.20",
+    "baseLocationAccessProtocols": "HTTPS",
+    "schemaVersion": "3.0"
+  },
+  "modelCatalog": {
+    "baseLocation": "downloads.dell.com",
+    "dateTime": "2026-11-18T03:47:22-06:00",
+    "identifier": "e0f6c5f9-db14-4227-baeb-a8af1050a551",
+    "releaseID": "D0T8G",
+    "version": "2026.11.18"
+  },
+  "catalogSha256": "36d9bc54df29581d43716252e2885b207f25bab44e53976479d136c49a6dab29",
+  "installedBios": "2.50.2",
+  "latestBiosEntries": [
+    {
+      "attributes": {
+        "schemaVersion": "3.0",
+        "releaseID": "6JP6Y",
+        "releaseDate": "August 25, 2026",
+        "vendorVersion": "2.50.2",
+        "dellVersion": "2.50.2",
+        "packageType": "LWXP",
+        "path": "FOLDER14852262M/1/Precision_5820_2.50.2.exe",
+        "packageID": "6JP6Y",
+        "dateTime": "2026-07-06T02:49:59-05:00",
+        "size": "22839136",
+        "identifier": "c74df791-d683-4cdd-9a0e-5be45e4e78c5"
+      },
+      "name": "Dell Precision 5820 Tower/5820 Tower X-Series System BIOS",
+      "hashes": [
+        {
+          "algorithm": "MD5",
+          "value": "7ffac73f5ac2f698fa7348fca6230e96"
+        },
+        {
+          "algorithm": "SHA256",
+          "value": "cde5f8585be161cc4aea240726611cd3d4cd6b160b4f93c440e9f603c7f42c23"
+        },
+        {
+          "algorithm": "SHA1",
+          "value": "7437196127d98af66c626dcf6f5f0ad507252931"
+        }
+      ],
+      "releaseNotes": [],
+      "supportedModels": [
+        {
+          "systemID": "08B1"
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "schemaVersion": "3.0",
+        "releaseID": "6DRNW",
+        "releaseDate": "April 09, 2025",
+        "vendorVersion": "2.42.0",
+        "dellVersion": "2.42.0",
+        "packageType": "LWXP",
+        "path": "FOLDER12867581M/1/Precision_5820_2.42.0.exe",
+        "packageID": "6DRNW",
+        "dateTime": "2025-02-21T10:43:10-06:00",
+        "size": "22735472",
+        "identifier": "186298fb-0ffe-4998-be32-0a913e80d548"
+      },
+      "name": "Dell Precision 5820 Tower and 5820 Tower X-Series System BIOS",
+      "hashes": [
+        {
+          "algorithm": "MD5",
+          "value": "9ce960c6d84d7183f61b3dbc4f617257"
+        },
+        {
+          "algorithm": "SHA256",
+          "value": "9d887ba7da7baf0f118fedfc6804e27dcec8dc23ec7d4682270d8269233715cc"
+        },
+        {
+          "algorithm": "SHA1",
+          "value": "761cc5271b71881e4e7097ac9c714cb780e1f5a5"
+        }
+      ],
+      "releaseNotes": [],
+      "supportedModels": [
+        {
+          "systemID": "08B1"
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "schemaVersion": "3.0",
+        "releaseID": "6HHXY",
+        "releaseDate": "March 11, 2025",
+        "vendorVersion": "2.41.0",
+        "dellVersion": "2.41.0",
+        "packageType": "LWXP",
+        "path": "FOLDER12762109M/1/Precision_5820_2.41.0.exe",
+        "packageID": "6HHXY",
+        "dateTime": "2025-01-10T03:48:37-06:00",
+        "size": "22736704",
+        "identifier": "e60ffc73-c3b6-424b-964c-1921225e8807"
+      },
+      "name": "Dell Precision 5820 Tower and 5820 Tower X-Series System BIOS",
+      "hashes": [
+        {
+          "algorithm": "MD5",
+          "value": "250cd97089fa3f94e518608d6f57042b"
+        },
+        {
+          "algorithm": "SHA256",
+          "value": "d70e57b44331a2736f44622b1852c0e4f235bb0a3e3de3c44d33e3e418243eec"
+        },
+        {
+          "algorithm": "SHA1",
+          "value": "c357a5c7554871c4a81979aa70eac1fab65a744c"
+        }
+      ],
+      "releaseNotes": [],
+      "supportedModels": [
+        {
+          "systemID": "08B1"
+        }
+      ]
+    }
+  ],
+  "indexSha256": "45081a2e6d59f2298a7868fd0bf22a109591b20f0f9581b372d409ae1b75a7b9",
+  "sources": {
+    "index": "https://downloads.dell.com/catalog/CatalogIndexPC.cab",
+    "modelCatalog": "https://downloads.dell.com/FOLDER15262230M/1/Precision_08B1.cab"
+  },
+  "assessment": "Installed BIOS 2.50.2 matches highest BIOS version in checksum-verified current model catalog. No BIOS flash performed; ESXi system/I/O certification remains unverified."
+}
