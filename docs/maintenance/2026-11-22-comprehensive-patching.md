@@ -1,6 +1,6 @@
 # Comprehensive SkyGrid patching — 22–23 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 14:29 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 14:35 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
 
 ## Current decision and scope
 
@@ -80,6 +80,9 @@ The existing SMTP bridge 10.90.0.2:2526 → 192.168.1.152:25 needed IP Helper re
 
 Affected SSD/path **PHYM816201EH1P9DGN** rose from 64 failed commands /31 reads /31 writes at 23:00 UTC on 22 November to **87/50/35**, failed blocks read 7,752, at 05:52 UTC on 23 November. Rechecks through approximately 13:59 UTC remained unchanged. Current authenticated vmkernel tail contains 23:28 UTC device quiescing and failed WRITE10 commands with host status 0x8 on that device; another SSD showed transient latency warnings.
 
+
+Expanded context for the known incident shows vmw_ahci ABORT at23:27:59UTC, VIRT_RESET at23:28:00UTC, queued READ/WRITE cancellations, and VMFS heartbeat timeout/reclamation through23:28:05UTC. The collected log's last line was23November07:13UTC; this is incident context, not a new14:31fault or proof of no later events. [Broadcom's status reference](https://knowledge.broadcom.com/external/article?legacyId=1029039) identifies H:0x8 as host reset; its [AHCI abort guidance](https://knowledge.broadcom.com/external/article/390700/the-system-is-experiencing-a-prolonged-d.html) calls for hardware-path diagnosis. These observations support the storage-path investigation, **not a confirmed NAND diagnosis**. No timeout, queue-depth, driver, SMART, controller or power setting was changed.
+
 A controlled SMART-query sample left counters unchanged, so the new increase was not reproduced as a collector artifact. SMART Health OK and normalized media-wear 100 do not establish remaining life or clear observed I/O faults. NAND, controller, cable/power and driver causes remain undistinguished. No counter reset, disk clean/erase, forced power operation or offline test was used.
 
 Other disk counters at the recorded recheck: Samsung boot 2/0/0; Intel ...006C 3/0/1; ...00CQ 5/2/1; ...00E6 2/0/0. All four Intel exact-model SSDSC2KG019T7R drives report OEM DL5C, matching [Dell package V141M](https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=v141m). This is an OEM-package match, not proof of physical repair or no newer firmware. No retail firmware substituted. Samsung inquiry shows only 1B6Q; full ATA firmware applicability remains unverified.
@@ -114,6 +117,23 @@ Copied the two Windows extraction utilities from the installed Veeam product to 
 Resource preflight: V28 has approximately32GiB physical RAM,22GiB free memory and255,371,792,384bytes free disk at observation. SEC's virtual disk is120GiB. Retaining a full-size extraction alongside all outstanding chain copies and the30GiB reserve is not covered by the capacity plan; no full disk extraction or VM boot was started. Metadata enumeration proves format metadata is readable, **not validation of every backup block or successful VM restoration**. Full integrity/isolated-restore testing remains open. Verified tools stay in the restricted V28 Veeam/ExtractTools12 directory for recovery.
 
 At14:27UTC both original copy workers remained live; SEC incremental reached490,733,568of621,916,160bytes after its base-file verification. No new production installer, reboot, hypervisor feature, service or network route was added in this step.
+
+
+### Frozen-chain reconciliation — 23 November, 14:31 UTC
+
+The exact frozen21-file manifest is now preserved independently on V28 with matching SHA25687c08b26666f9c6314be424cac9f9a180949e376879d653a954dd83fb8bf8c2b. A reviewed local audit joins approved worker SHA256 ledgers to that manifest and verifies destination presence, length and no later modification time. It does not rehash every file again or replace VM restore testing. **SEC has2of3files verified; no complete latest VM chain yet.** [Dated chain evidence](evidence/2026-11-23-1431-independent-chain-audit.json).
+
+| VM | Verified files | Required files | Frozen chain bytes |
+|---|---:|---:|---:|
+| ChatGPT01 | 0 | 3 | 58016333824 |
+| SKYGRID-APP01 | 0 | 3 | 51708035072 |
+| SKYGRID-DC01 | 0 | 3 | 13778890752 |
+| SKYGRID-DC02 | 0 | 3 | 15527100416 |
+| SKYGRID-EX01 | 0 | 3 | 36500758528 |
+| SKYGRID-SEC01 | 2 | 3 | 32250572800 |
+| TWITCH01 | 0 | 3 | 10744221696 |
+
+The audit is saved privately on V28 as Veeam/independent-chain-audit.ps1 with chain-audit.current.json. It starts no copy worker and adds no scheduled task or network listener. Existing workers remain the only transfer controllers.
 
 ### Active transfer and cleanup controls
 

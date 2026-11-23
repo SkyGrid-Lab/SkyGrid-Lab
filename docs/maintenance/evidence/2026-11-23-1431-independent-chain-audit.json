@@ -1,0 +1,91 @@
+{
+  "scope": "Worker SHA256 ledgers matched to immutable manifest plus current destination size/mtime; no new full-file rehash or VM restore",
+  "expected_files": 21,
+  "chains": [
+    {
+      "complete_file_set": false,
+      "verified_files": 0,
+      "vm": "ChatGPT01",
+      "expected_files": 3,
+      "pending": [
+        "ChatGPT01.11D2026-11-21T023740_A434.vbk",
+        "ChatGPT01.11D2026-11-22T020006_F61B.vib",
+        "ChatGPT01.11D2026-11-22T190004_0E78.vib"
+      ],
+      "expected_bytes": 58016333824
+    },
+    {
+      "complete_file_set": false,
+      "verified_files": 0,
+      "vm": "SKYGRID-APP01",
+      "expected_files": 3,
+      "pending": [
+        "SKYGRID-APP01.8D2026-11-21T020907_BA94.vbk",
+        "SKYGRID-APP01.8D2026-11-22T020006_7C20.vib",
+        "SKYGRID-APP01.8D2026-11-22T190004_CA74.vib"
+      ],
+      "expected_bytes": 51708035072
+    },
+    {
+      "complete_file_set": false,
+      "verified_files": 0,
+      "vm": "SKYGRID-DC01",
+      "expected_files": 3,
+      "pending": [
+        "SKYGRID-DC01.2D2026-11-21T020150_9FED.vbk",
+        "SKYGRID-DC01.2D2026-11-22T020006_8D8A.vib",
+        "SKYGRID-DC01.2D2026-11-22T190004_8BD0.vib"
+      ],
+      "expected_bytes": 13778890752
+    },
+    {
+      "complete_file_set": false,
+      "verified_files": 0,
+      "vm": "SKYGRID-DC02",
+      "expected_files": 3,
+      "pending": [
+        "SKYGRID-DC02.3D2026-11-21T020300_9210.vbk",
+        "SKYGRID-DC02.3D2026-11-22T020006_4135.vib",
+        "SKYGRID-DC02.3D2026-11-22T190004_3281.vib"
+      ],
+      "expected_bytes": 15527100416
+    },
+    {
+      "complete_file_set": false,
+      "verified_files": 0,
+      "vm": "SKYGRID-EX01",
+      "expected_files": 3,
+      "pending": [
+        "SKYGRID-EX01.4D2026-11-21T020809_7456.vbk",
+        "SKYGRID-EX01.4D2026-11-22T020006_F93A.vib",
+        "SKYGRID-EX01.4D2026-11-22T190004_AD6C.vib"
+      ],
+      "expected_bytes": 36500758528
+    },
+    {
+      "complete_file_set": false,
+      "verified_files": 2,
+      "vm": "SKYGRID-SEC01",
+      "expected_files": 3,
+      "pending": [
+        "SKYGRID-SEC01.15D2026-11-22T190004_F500.vib"
+      ],
+      "expected_bytes": 32250572800
+    },
+    {
+      "complete_file_set": false,
+      "verified_files": 0,
+      "vm": "TWITCH01",
+      "expected_files": 3,
+      "pending": [
+        "TWITCH01.1D2026-11-21T021840_B21B.vbk",
+        "TWITCH01.1D2026-11-22T020006_399C.vib",
+        "TWITCH01.1D2026-11-22T190004_1880.vib"
+      ],
+      "expected_bytes": 10744221696
+    }
+  ],
+  "independent_manifest_sha256": "87c08b26666f9c6314be424cac9f9a180949e376879d653a954dd83fb8bf8c2b",
+  "utc": "2026-11-23T14:31:59.4542904Z",
+  "expected_bytes": 218525913088
+}

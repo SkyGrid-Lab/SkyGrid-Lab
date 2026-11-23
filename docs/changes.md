@@ -1,3 +1,7 @@
+## Independent frozen-manifest reconciliation and storage context — 23 November 2026, 14:35 UTC
+
+Preserved the immutable21-file source manifest on physical V28 with matchingSHA256 and added a manual read-only audit joining worker hash ledgers to expected files/current metadata. SEC2of3verified; no complete latest VM chain. No duplicate worker, task or listener. Expanded known23:27–23:28ESXi log context shows AHCI abort/reset and VMFS heartbeat timeouts, narrowing investigation to storage path without proving NAND/cable/controller/driver cause; no host tuning or repair attempted. [Chain evidence](maintenance/evidence/2026-11-23-1431-independent-chain-audit.json); [current report](maintenance/2026-11-22-comprehensive-patching.md).
+
 ## Independent Veeam recovery-tool metadata check — 23 November 2026, 14:29 UTC
 
 Staged verified signed Veeam Windows extraction tools on physical V28CM02 through existing encrypted read-only SMB. Independent SEC01 VBK metadata enumeration exit0 found expected120GiBVM/21November point. No full disk extraction or VM boot; retaining that120GiBtest plus outstanding copies/reserve exceeds planned capacity. Exact tool hashes/versions and limitations saved in [evidence](maintenance/evidence/2026-11-23-independent-extractor-check.json) and [report](maintenance/2026-11-22-comprehensive-patching.md). Original copy workers remain live and advancing; no production package/service/network change.
