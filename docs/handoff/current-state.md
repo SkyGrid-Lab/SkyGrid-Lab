@@ -301,3 +301,12 @@ Scheduled maintenance ran 1 November: verified and repaired Linux patch selectio
 6. Enroll ChatGPT01 in monitoring and patching only after its stable identity, guest tools, and rollback path are verified.
 
 Update this file whenever any statement above materially changes. Include the date and supporting evidence in `docs/changes.md`.
+
+
+## 2026-11-23 15:16 UTC — isolated Ansible compatibility preview
+
+A separate private venv at `/var/lib/skygrid-security/staging/ansible-core-2.21.6-20261123` completed installation from ten PyPI SHA256/size-verified wheels using offline hash-pinned installation. pip dependency checks passed. Both existing security playbooks passed syntax checks. A read-only `/usr/bin/uname -r` probe using the existing inventory and SSH trust succeeded on SEC01 (Python 3.12; kernel 6.8.0-151), APP01, GAME01 and TWITCH01 (Python 3.14; kernel 7.0.0-44). The command module displayed CHANGED as its default status; the executed command only read the kernel release. Interpreter-discovery warnings remain advisory.
+
+This is a staged core compatibility test, not a production migration or CVE closure. System Ansible packages, production executables, services and schedules remain unchanged; no update playbook ran. Core 2.21.6 supports the current controller Python; the newest core branch requires a newer controller runtime. Full production migration and rollback review remain outstanding.
+
+Recovery workers A PID20556 and B PID17156 remain live with their original creation times. At 15:16 UTC Exchange base had received 16,429,088,768/25,461,567,488 bytes; SEC01 final increment 1,547,698,176/17,901,907,968 bytes, with two earlier SEC01 files verified. No seven-VM chain is complete yet. ESXi/Exchange disruptive maintenance remains on hold pending independent recovery and storage reassessment. Overall remediation remains incomplete.
