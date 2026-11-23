@@ -310,3 +310,12 @@ A separate private venv at `/var/lib/skygrid-security/staging/ansible-core-2.21.
 This is a staged core compatibility test, not a production migration or CVE closure. System Ansible packages, production executables, services and schedules remain unchanged; no update playbook ran. Core 2.21.6 supports the current controller Python; the newest core branch requires a newer controller runtime. Full production migration and rollback review remain outstanding.
 
 Recovery workers A PID20556 and B PID17156 remain live with their original creation times. At 15:16 UTC Exchange base had received 16,429,088,768/25,461,567,488 bytes; SEC01 final increment 1,547,698,176/17,901,907,968 bytes, with two earlier SEC01 files verified. No seven-VM chain is complete yet. ESXi/Exchange disruptive maintenance remains on hold pending independent recovery and storage reassessment. Overall remediation remains incomplete.
+
+
+## 2026-11-23 15:22 UTC — additional Veeam helper-appliance advisory
+
+**Additional unresolved vendor finding outside the six indexed Veeam rows:** [Veeam KB4966](https://www.veeam.com/kb4966), updated18November, covers CVE-2026-98432 in Linux helper kernels. Windows VBR12.3.2.4934 alone does not prove this fixed: the vendor supplies `VeeamBackup&Replication_12.3.2.4934_20261106_PrivateFix.exe`, SHA256 `411259ed41be5f0258452c3e6b5cd5fec5511473ee2068ec558aceb6eaa65bcb`.
+
+Read-only Veeam inventory at15:22UTC found no configured Virtual Labs and only UTIL01/ESXI01 managed servers. Three installed LiveCD ISOs have March2025 timestamps; no filename matching the private fix was found under the maintenance directory. Timestamps/filename absence do not prove patch absence; helper-kernel patch state is **unverified and requires remediation verification**. Do not deploy an unverified helper appliance for a Linux restore test. The earlier six-CVE component reconciliation remains limited to those six CVEs.
+
+The official download redirects to Veeam SSO; no fix was downloaded or installed. Obtain the authenticated official payload, verify the published SHA256 and valid publisher signature, review its documented installation/rollback/service interruption requirements, and install in a protected maintenance window after recovery/storage review. No Virtual Lab or cloud appliance was redeployed. Existing backup copying continues; no service interruption was introduced.
