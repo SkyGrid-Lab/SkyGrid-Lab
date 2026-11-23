@@ -1,0 +1,32 @@
+{
+  "observedUtc": "2026-11-23T14:25:36.8417473Z",
+  "destination": "V28CM02 independent physical recovery storage",
+  "metadataExit": 0,
+  "vm": "SKYGRID-SEC01",
+  "restorePointDate": "2026-11-21",
+  "virtualDiskGiB": 120,
+  "toolZip": {
+    "bytes": 4042796,
+    "sha256": "c1b3884bd7f19f84e5117e80c2d044c9f4cdc261e84026fcf43ee775b91726e8"
+  },
+  "tools": [
+    {
+      "name": "Extract.exe",
+      "version": "12.3.2.3617",
+      "signature": "Valid",
+      "sha256": "2aece31f84e4959a5a141ebc1318e9fbb4fed876fbcd6d1dd638051f44d4326e"
+    },
+    {
+      "name": "Veeam.Backup.Extractor.exe",
+      "version": "12.3.2.4934",
+      "signature": "Valid",
+      "sha256": "63e36dc50d05c859305de1da587ae10c5376016d723456d1e26e8742d6a092d3"
+    }
+  ],
+  "scope": "Independent read-only backup metadata enumeration; no full disk extraction, block-integrity verification or VM boot",
+  "capacity": {
+    "freeBytes": 255371792384,
+    "reserveGiB": 30,
+    "remainingCopyCommitment": "Seven frozen chains incomplete; full-size test extraction not included in the capacity plan"
+  }
+}

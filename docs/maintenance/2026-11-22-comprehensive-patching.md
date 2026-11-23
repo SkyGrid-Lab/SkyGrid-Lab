@@ -1,6 +1,6 @@
 # Comprehensive SkyGrid patching — 22–23 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 14:19 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 14:29 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
 
 ## Current decision and scope
 
@@ -106,6 +106,14 @@ Seven frozen VM chains comprise **21 files /218,525,913,088 bytes (~203.5 GiB)**
 Both Minecraft source archives passed whole tar/gzip checks and included world/level.dat. Destination selected-file restores also passed: BRC 13:59:07 UTC, ATM 14:03:32 UTC. Five files extracted to separate SYSTEM/Administrators-only directories; full bounded level.dat gzip/NBT parsing passed (36 and 230,486 nodes), JSON parsed and archived EULA/server-port property verified. **Not a full-world boot or VM restore test.** Production servers/worlds unchanged.
 
 The UTIL ZIP's 11 required members and contained stopped-cluster archive SHA256 **28bd7def8ae8405c29b8d5996da0cc1845f5c43b7b41b654e1e7c4b9e7ac10fa** matched; logical dump TOC had 10,038 entries. Original permissions, registry, exact service/job states and encrypted configuration recovery retained.
+
+### Standalone recovery-tool check — 23 November, 14:25–14:27 UTC
+
+Copied the two Windows extraction utilities from the installed Veeam product to physical V28 through existing encrypted SMB. Source and destination publisher signatures and individual hashes passed. Tool archive:4,042,796bytes, SHA256c1b3884bd7f19f84e5117e80c2d044c9f4cdc261e84026fcf43ee775b91726e8. CLI Extract.exe reports12.3.2.3617, GUI extractor12.3.2.4934; exact versions are retained rather than normalized. The [Veeam12 standalone utility](https://helpcenter.veeam.com/archive/backup/120/vsphere/extract_utility.html) ran on V28 and enumerated the independent SEC01 full backup successfully (exit0), finding SKYGRID-SEC01,120GiB,21November restore point. No backup server interaction was needed for this metadata read.
+
+Resource preflight: V28 has approximately32GiB physical RAM,22GiB free memory and255,371,792,384bytes free disk at observation. SEC's virtual disk is120GiB. Retaining a full-size extraction alongside all outstanding chain copies and the30GiB reserve is not covered by the capacity plan; no full disk extraction or VM boot was started. Metadata enumeration proves format metadata is readable, **not validation of every backup block or successful VM restoration**. Full integrity/isolated-restore testing remains open. Verified tools stay in the restricted V28 Veeam/ExtractTools12 directory for recovery.
+
+At14:27UTC both original copy workers remained live; SEC incremental reached490,733,568of621,916,160bytes after its base-file verification. No new production installer, reboot, hypervisor feature, service or network route was added in this step.
 
 ### Active transfer and cleanup controls
 
