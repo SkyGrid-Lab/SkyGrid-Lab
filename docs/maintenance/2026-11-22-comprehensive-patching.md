@@ -470,3 +470,10 @@ A separate private venv at `/var/lib/skygrid-security/staging/ansible-core-2.21.
 This is a staged core compatibility test, not a production migration or CVE closure. System Ansible packages, production executables, services and schedules remain unchanged; no update playbook ran. Core 2.21.6 supports the current controller Python; the newest core branch requires a newer controller runtime. Full production migration and rollback review remain outstanding.
 
 Recovery workers A PID20556 and B PID17156 remain live with their original creation times. At 15:16 UTC Exchange base had received 16,429,088,768/25,461,567,488 bytes; SEC01 final increment 1,547,698,176/17,901,907,968 bytes, with two earlier SEC01 files verified. No seven-VM chain is complete yet. ESXi/Exchange disruptive maintenance remains on hold pending independent recovery and storage reassessment. Overall remediation remains incomplete.
+
+
+## 2026-11-23 15:20 UTC — Veeam component and severity reconciliation
+
+Authenticated live checks on UTIL01 found Backup, Mount and Transport service executables running at 12.3.2.4934, each with a valid publisher signature. These exceed the fixed-build thresholds for all six indexed Veeam CVEs (4165 or 4465); the indexed base-MSI inventory remains 12.3.2.3617. This supports an inventory/version mismatch for those observed components, without claiming every DLL, remote repository/proxy or agent was examined. No inventory falsification or suppression was performed.
+
+Vendor severity also differs from the indexed labels: CVE-2025-48984, CVE-2026-21666 and CVE-2026-21667 are Critical in Veeam's advisories although indexed High. Preserve both labels rather than reducing risk by relying on the scanner label alone. Sources: [KB4771](https://www.veeam.com/kb4771), [KB4830](https://www.veeam.com/kb4830). [Per-CVE/component evidence](evidence/2026-11-23-veeam-component-review.json). This reconciliation does not close remaining Exchange, ESXi, Linux no-fix/ESM, recovery or lifecycle work.

@@ -1,0 +1,89 @@
+{
+  "observed_utc": "2026-11-23T15:20:43.6398881Z",
+  "components": [
+    {
+      "utc": "2026-11-23T15:20:43.6398881Z",
+      "service": "VeeamBackupSvc",
+      "state": "Running",
+      "path": "C:\\Program Files\\Veeam\\Backup and Replication\\Backup\\Veeam.Backup.Service.exe",
+      "fileversion": "12.3.2.4934",
+      "productversion": "12.3.2.4934",
+      "signature": "Valid"
+    },
+    {
+      "utc": "2026-11-23T15:20:43.7325816Z",
+      "service": "VeeamMountSvc",
+      "state": "Running",
+      "path": "C:\\Program Files\\Common Files\\Veeam\\Backup and Replication\\Mount Service\\Veeam.Backup.MountService.exe",
+      "fileversion": "12.3.2.4934",
+      "productversion": "12.3.2.4934",
+      "signature": "Valid"
+    },
+    {
+      "utc": "2026-11-23T15:20:43.7587208Z",
+      "service": "VeeamTransportSvc",
+      "state": "Running",
+      "path": "C:\\Program Files (x86)\\Veeam\\Backup Transport\\VeeamTransportSvc.exe",
+      "fileversion": "12.3.2.4934",
+      "productversion": "12.3.2.4934",
+      "signature": "Valid"
+    }
+  ],
+  "scope": "UTIL01 live service executables only; no broad deployment or exploit test, no scanner suppression",
+  "base_msi_inventory_version": "12.3.2.3617",
+  "findings": [
+    {
+      "cve": "CVE-2025-48983",
+      "scanner_severity": "Critical",
+      "vendor_severity": "Critical",
+      "fixed_build": "12.3.2.4165",
+      "component": "VeeamMountSvc",
+      "assessment": "Observed relevant service executable exceeds vendor fixed-build threshold; stale base-MSI inventory remains"
+    },
+    {
+      "cve": "CVE-2025-48984",
+      "scanner_severity": "High",
+      "vendor_severity": "Critical",
+      "fixed_build": "12.3.2.4165",
+      "component": "VeeamBackupSvc",
+      "assessment": "Observed relevant service executable exceeds vendor fixed-build threshold; stale base-MSI inventory remains"
+    },
+    {
+      "cve": "CVE-2026-21666",
+      "scanner_severity": "High",
+      "vendor_severity": "Critical",
+      "fixed_build": "12.3.2.4465",
+      "component": "VeeamBackupSvc",
+      "assessment": "Observed relevant service executable exceeds vendor fixed-build threshold; stale base-MSI inventory remains"
+    },
+    {
+      "cve": "CVE-2026-21667",
+      "scanner_severity": "High",
+      "vendor_severity": "Critical",
+      "fixed_build": "12.3.2.4465",
+      "component": "VeeamBackupSvc",
+      "assessment": "Observed relevant service executable exceeds vendor fixed-build threshold; stale base-MSI inventory remains"
+    },
+    {
+      "cve": "CVE-2026-21668",
+      "scanner_severity": "High",
+      "vendor_severity": "High",
+      "fixed_build": "12.3.2.4465",
+      "component": "VeeamTransportSvc",
+      "assessment": "Observed relevant service executable exceeds vendor fixed-build threshold; stale base-MSI inventory remains"
+    },
+    {
+      "cve": "CVE-2026-21708",
+      "scanner_severity": "Critical",
+      "vendor_severity": "Critical",
+      "fixed_build": "12.3.2.4465",
+      "component": "VeeamBackupSvc",
+      "assessment": "Observed relevant service executable exceeds vendor fixed-build threshold; stale base-MSI inventory remains"
+    }
+  ],
+  "sources": [
+    "https://www.veeam.com/kb4771",
+    "https://www.veeam.com/kb4830"
+  ],
+  "limits": "Does not attest every Veeam DLL, remote repository, proxy or agent; ongoing recovery and lifecycle obligations remain."
+}
