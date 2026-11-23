@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Supported updates, recovery and verification continue across all SkyGrid-managed systems, including ESXI01. This report is a live checkpoint, not final completion.
 
+## Recovery file tests and CA validation — 23 November 2026, 14:04 UTC
+
+Selected files from **both independent Minecraft archives** were restored on physical V28CM02 into separate protected test directories: BRC13:59:07UTC and ATM14:03:32UTC. Each archive SHA256 was rechecked before extraction; five selected files restored (world/level.dat,server.properties,ops.json,whitelist.json,eula.txt). Both level.dat files passed bounded full gzip/NBT parsing (BRC36nodes,ATM230486nodes); both JSON files parsed, archived EULA acceptance and server-port property present. Test directory ACL permits SYSTEM/Administrators. No live server, world, route or EULA changed. **This is selected-file restore validation, not a complete world/server boot or VM restore test.**
+
+CA01 runs step-ca0.30.2 and CLI0.31.0, matching the publisher's latest release metadata checked this continuation ([CA](https://github.com/smallstep/certificates/releases/tag/v0.30.2),[CLI](https://github.com/smallstep/cli/releases/tag/v0.31.0)); no unnecessary reinstall. Native step ca health with configured root returnedok; issuer/nginx active. CA01 has no Wazuh agent, so its software/service checks do not establish vulnerability-scanner coverage. Offline ROOTCA coverage remains separate.
+
+Automatic private management-certificate renewal is verified operational: UTIL/DCs have newly issued22November leaves expiring22DecemberUTC; EX renewed23November and expires23December. Three scheduled tasks last result0; EX renewal service Running. Allfour live WinRM5986 endpoints passed hostname/chain validation **with revocation checking explicitly enabled**, negotiatingTLS1.3. [Live TLS evidence](evidence/2026-11-23-management-tls-renewal.json). CA's own native9443API certificate separately produced Schannel CRYPT_E_NO_REVOCATION_CHECK; native step health passes with configured root. Do not conflate that revocation-availability limitation with the four successfully verified enrolled Windows leaves; no TLS bypass or certificate/routing change applied.
+
+ESXi all-disk failure counters unchanged this continuation (affectedSSD87/50/35); fault remains unresolved. Existing VM copy workers20556/17156 remain live; SEC base copy13,627,293,696of13,726,748,672bytes at14:04UTC, no complete verified VM chain yet. Keep recovery priority and existing disruptive-maintenance hold. No additional production package installation/reboot in this continuation.
+
 ## ESXi upgrade compatibility evidence — 23 November 2026, 13:56 UTC
 
 Read-only live inventory confirms Precision5820 Tower, XeonW-2235, BIOS2.50.2 (firmware release31July2026), ESXi7.0.3/build24784741. Networking: Intel Ethernet Connection(5)I219-LM, PCI8086:15e3/subsystem1028:0738, ne1000 0.9.0, firmware0.1-4. Storage: Intel Union Point-H AHCI8086:a282 usingvmw_ahci; IntelVMD8086:201d usingiavmd. [Sanitized hardware evidence](evidence/2026-11-23-esxi-upgrade-hardware.json).

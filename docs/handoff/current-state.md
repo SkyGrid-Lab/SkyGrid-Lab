@@ -1,3 +1,7 @@
+## Recovery verification update — 23 November 2026, 14:04 UTC
+
+Independent ATM/BRC selected-file restores now pass (gzip/NBT/JSON/config checks) in private V28 test directories; full world boot/VM restore remains untested. Four Windows management TLS renewals pass live chain/hostname/revocation checks; CA software matches current publisher releases and native health passes. CA native9443Schannel revocation availability remains a separate limitation. VM copy workers remain active and no full chain yet verified. Storage/disruptive-maintenance hold remains. See [latest comprehensive report](../maintenance/2026-11-22-comprehensive-patching.md).
+
 ## Recovery milestone — 23 November 2026, 11:09 UTC
 
 **ATM10 world backup50 is now independently copied and SHA256 verified on physical V28CM02.** Completed10:39:44UTC:7,275,533,228bytes, SHA25678ffa6ea46a8c7a6a397688e789d8120b5d8c1277be5c46a3b37dbf859ec1b7e. BRC backup51 and GAME configuration archive remain independently verified. This is targeted artifact recovery, not a full GAME VM backup or isolated restore test.

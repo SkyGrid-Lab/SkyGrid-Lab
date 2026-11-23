@@ -1,0 +1,42 @@
+{
+  "observedUtc": "2026-11-23T14:03:00Z",
+  "scope": "Live WinRM5986 TLS handshake with hostname/chain and revocation checking; public certificate metadata only",
+  "endpoints": [
+    {
+      "host": "skygrid-util01.ad.skygridlab.com",
+      "port": 5986,
+      "trusted": true,
+      "revocationCheck": true,
+      "expiresUtc": "2026-12-22T04:35:11Z",
+      "thumbprint": "C0F875310EDCF18C2439C6329D42175852087023",
+      "protocol": "Tls13"
+    },
+    {
+      "host": "skygrid-dc01.ad.skygridlab.com",
+      "port": 5986,
+      "trusted": true,
+      "revocationCheck": true,
+      "expiresUtc": "2026-12-22T04:44:13Z",
+      "thumbprint": "F519786815C08E6B4E5366E79DE9D36FDCC8C303",
+      "protocol": "Tls13"
+    },
+    {
+      "host": "skygrid-dc02.ad.skygridlab.com",
+      "port": 5986,
+      "trusted": true,
+      "revocationCheck": true,
+      "expiresUtc": "2026-12-22T04:37:29Z",
+      "thumbprint": "F84808439BC13CCDB58FE7047447819568EB9655",
+      "protocol": "Tls13"
+    },
+    {
+      "host": "skygrid-ex01.ad.skygridlab.com",
+      "port": 5986,
+      "trusted": true,
+      "revocationCheck": true,
+      "expiresUtc": "2026-12-23T13:24:21Z",
+      "thumbprint": "B4BFB12927C24288B89DA209A0A0F111CA4E0639",
+      "protocol": "Tls13"
+    }
+  ]
+}
