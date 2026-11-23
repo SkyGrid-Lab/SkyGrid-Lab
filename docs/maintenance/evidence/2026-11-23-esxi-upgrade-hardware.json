@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-23T13:55:43.2149463Z",
+  "manufacturer": "Dell Inc.",
+  "model": "Precision 5820 Tower",
+  "cpu": "Intel(R) Xeon(R) W-2235 CPU @ 3.80GHz",
+  "version": "7.0.3",
+  "build": "24784741",
+  "bios": {
+    "BiosVersion": "2.50.2",
+    "ReleaseDate": "2026-07-31T00:00:00Z",
+    "Vendor": "Dell Inc.",
+    "MajorRelease": 2,
+    "MinorRelease": 50,
+    "FirmwareMajorRelease": 255,
+    "FirmwareMinorRelease": 255,
+    "FirmwareType": null
+  },
+  "nics": [
+    {
+      "Name": "vmnic0",
+      "LinkDetected": "true",
+      "DriverInfo": {
+        "BusInfo": "0000:00:1f:6",
+        "Driver": "ne1000",
+        "FirmwareVersion": "0.1-4",
+        "Version": "0.9.0"
+      }
+    }
+  ],
+  "hbas": [
+    {
+      "Device": "vmhba0",
+      "Model": "Union Point-H AHCI Controller",
+      "Driver": "vmw_ahci",
+      "Pci": "0000:00:17.0"
+    },
+    {
+      "Device": "vmhba1",
+      "Model": "Intel Volume Management Device",
+      "Driver": "iavmd",
+      "Pci": "0000:bc:05.5"
+    }
+  ],
+  "pci": [
+    {
+      "Address": "0000:00:17.0",
+      "DeviceClassName": "SATA controller",
+      "DeviceName": "Union Point-H AHCI Controller",
+      "VendorName": "Intel Corporation",
+      "VendorID": "32902",
+      "DeviceID": "41602",
+      "SubVendorID": "4136",
+      "SubDeviceID": "1848"
+    },
+    {
+      "Address": "0000:00:1f.6",
+      "DeviceClassName": "Ethernet controller",
+      "DeviceName": "Ethernet Connection (5) I219-LM",
+      "VendorName": "Intel Corporation",
+      "VendorID": "32902",
+      "DeviceID": "5603",
+      "SubVendorID": "4136",
+      "SubDeviceID": "1848"
+    },
+    {
+      "Address": "0000:bc:05.5",
+      "DeviceClassName": "RAID bus controller",
+      "DeviceName": "Intel Volume Management Device",
+      "VendorName": "Intel Corporation",
+      "VendorID": "32902",
+      "DeviceID": "8221",
+      "SubVendorID": "4136",
+      "SubDeviceID": "1848"
+    }
+  ]
+}

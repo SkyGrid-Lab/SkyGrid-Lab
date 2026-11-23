@@ -1,3 +1,11 @@
+## ESXi upgrade compatibility evidence — 23 November 2026, 13:56 UTC
+
+Read-only live inventory confirms Precision5820 Tower, XeonW-2235, BIOS2.50.2 (firmware release31July2026), ESXi7.0.3/build24784741. Networking: Intel Ethernet Connection(5)I219-LM, PCI8086:15e3/subsystem1028:0738, ne1000 0.9.0, firmware0.1-4. Storage: Intel Union Point-H AHCI8086:a282 usingvmw_ahci; IntelVMD8086:201d usingiavmd. [Sanitized hardware evidence](evidence/2026-11-23-esxi-upgrade-hardware.json).
+
+[Dell's model-specific supported OS list](https://www.dell.com/support/home/en-us/drivers/supportedos/precision-5820-workstation) does not list ESXi. Exact target-release Broadcom system/controller/NIC certification has not been established; an I219-LM listing for a different PCI variant is not proof. [Broadcom's upgrade compatibility procedure](https://knowledge.broadcom.com/external/article/381824/checking-vmware-esxi-host-compatibility.html) requires system and I/O checks. Do not infer support from driver presence or force an upgrade past hardware checks. BIOS latest-release applicability is still unverified: Dell's accessible fixed driver page was an older2.47.0 release, so it was not treated as the current BIOS or used for a downgrade. No firmware, driver, hypervisor, boot setting or power change performed.
+
+VM copy workers remained live at13:56UTC; SEC base copy13,358,858,240of13,726,748,672bytes, still incomplete. This continuation is a verified wait plus improved host readiness evidence, not patch completion. Existing storage/recovery/license gates remain in effect.
+
 ## Refreshed vulnerability review — 23 November 2026, 13:54 UTC
 
 Fresh Wazuh inventory: **4,298 total findings:59Critical,1,226High,1,841Medium,304Low,868unrated**. Seven enrolled guest versions remain4.14.10. Feed/inventory changes reduced counts without suppression, registry edits or new patch installations in this continuation; this is not a complete-network clean result.
