@@ -2,6 +2,10 @@
 
 **Status: IN PROGRESS.** Supported updates, recovery and verification continue across all SkyGrid-managed systems, including ESXI01. This report is a live checkpoint, not final completion.
 
+## Recovery continuation — 23 November 2026, 07:05 UTC
+
+Read-only checks confirmed existing V28 workers remain alive with original creation times; no duplicate workers or installers started. Stream A (EX01) and B (SEC01) each reached 1,648,361,472 bytes at07:04UTC, with zero completed verified files so far. ATM world copy reached2,047,304,432 of7,275,533,228bytes at07:03UTC. These are incomplete copies, not restore validation. All five monitoring groups reported healthy at07:05:32UTC from UTIL01; Veeam Backup/Mount and IP Helper services running. The administration workstation's direct monitoring attempt timed out, while the same validated HTTPS probe on UTIL01 succeeded; no monitoring outage inferred. New storage failures recorded in the06:02 report remain unresolved; hold disruptive maintenance and prioritize recovery. No new package installation or reboot during this check.
+
 ## Current verified state — 2026-11-23 06:02:38 UTC
 
 **Work remains in progress. This section supersedes pending labels in the historical snapshots below. No zero-vulnerability or completed ESXi-upgrade claim is made.**
