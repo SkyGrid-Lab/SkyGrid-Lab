@@ -1,6 +1,6 @@
 # Comprehensive SkyGrid patching — 22–23 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 14:41 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 15:04 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
 
 ## Current decision and scope
 
@@ -177,6 +177,45 @@ For CVE-2026-99287, [Canonical](https://ubuntu.com/security/CVE-2026-99287) stil
 High rows: 972 kernel,247 Exchange,4 Veeam installer-inventory,3 SEC tools. SEC enabled repository candidates equal installed ansible-core 2.16.3-0ubuntu2, python3-pip 24.0+dfsg-1ubuntu1.3 and python3-wheel 0.42.0-2. Canonical's [Ansible assessment](https://ubuntu.com/security/CVE-2026-11332) remains Needs evaluation; malicious Galaxy role/dependency installation is the trigger. [Pip](https://ubuntu.com/security/CVE-2025-66418)/[wheel](https://ubuntu.com/security/CVE-2026-24049) fixes are listed through Ubuntu Pro ESM. SEC is not attached; account availability was requested, tokens to remain in the vault. No system-pip overwrite/untested Ansible major upgrade.
 
 ESXi, EDGE, ChatGPT and CA are outside enrolled Wazuh coverage; offline ROOTCA remains a separate gap. Current versions/service probes on those hosts do not establish zero vulnerabilities. Lower-severity/kernel applicability and application/container embedded dependencies require continued assessment.
+
+### Full kernel applicability review — 23 November, 14:43–15:04 UTC
+
+Reviewed **3,814 kernel finding rows /1,087 CVEs across all severities** against the official Ubuntu CVE Tracker at commit **dda032ff88b24c03d56fc60f513274886e32bd67** (commit time14:40:17UTC). Every CVE was present. The source uses generic linux package status for Ubuntu26.04/resolute and24.04/noble; other kernel variants were not substituted. Strict numeric kernel version comparison was used only for released fixed versions. Vendor pending, deferred, ignored and unevaluated states remain explicit.
+
+[Per-host/package/CVE assessments](evidence/2026-11-23-all-kernel-assessment.json) preserve all3,814rows in grouped form; [deduplicated vendor matrix](evidence/2026-11-23-all-kernel-vendor-matrix.json) records both release statuses and source paths at the pinned commit. [Live-page cross-check](evidence/2026-11-23-kernel-source-crosscheck.json): all322sampled release-state/fixed-version comparisons matched. Two individual page fetches failed in the partial page collection; the full tracker contained all CVEs. The redundant page collector was intentionally stopped after this complete-source check, and a local superseded marker prevents accidental resume. Git snapshot acquisition completed; no vendor collection worker remains active.
+
+| Vendor/version assessment | All kernel rows | Running-kernel rows |
+|---|---:|---:|
+|Released fix version satisfied|1,015|1,012|
+|Vendor not affected|22|11|
+|Older than released fix|1,009|0|
+|Vulnerable, no released fix|1,140|570|
+|Fix pending/work in progress|218|109|
+|Fix deferred|216|108|
+|Needs evaluation|162|81|
+|Ignored, requires individual review|22|11|
+|No upstream fix|10|5|
+|Total|3,814|1,907|
+
+Thus **none of the reviewed running-kernel rows is below a released fixed-version threshold in this snapshot**. That is not a vulnerability-free result:884running-kernel rows still have pending/no-fix/deferred/ignored/unevaluated status. Counts include duplicate CVEs across hosts and installed versions, not distinct exploitable vulnerabilities. The1,009below-fix rows are non-running fallback packages; do not delete rollback kernels merely to lower counts while recovery/storage is unresolved. The individual Xen runtime-prerequisite assessment above remains separate from this package/vendor review.
+
+### Remaining indexed groups and Linux tools
+
+A repeated total-count query at14:54UTC retained4,298findings. The indexed scope reconciles as follows; it does not include unenrolled systems:
+
+| Finding group | Rows | Remaining assessment |
+|---|---:|---|
+|Generic kernel images|3,814|Full vendor/version review above|
+|Exchange components/language packs|468|39Critical/247High/182Medium; supported product/SE entitlement and activation path unresolved|
+|Veeam installer inventory|6|2Critical/4High; inventory/runtime discrepancy; service-build assessment as recorded above|
+|Python tools on SEC/APP|5|2High/3Medium; ESM Apps fixes listed, neither host attached to Pro|
+|Ansible/Ansible Core on SEC|5|1High/4Medium; Canonical public and ESM status both needs-triage|
+|Total|4,298|No suppression or inventory editing|
+
+[Exact non-kernel Linux tool evidence](evidence/2026-11-23-nonkernel-tool-review.json) distinguishes scanner upstream versions from actual dpkg revisions and public from ESM Apps status. SEC affected Python rows:wheel CVE-2026-24049; pip CVE-2025-66418,66471 and2024-35195. APP python3-pip-whl adds CVE-2025-66471. Fixed ESM package versions are recorded in the evidence. APP's installed/enabled-repository candidate is25.1.1+dfsg-1ubuntu2; sanitized live Pro check confirms unattached, as already observed on SEC. Pro-account availability remains unanswered; no token or subscription was invented.
+
+Ansible findings are CVE-2026-11332,2025-14010,2024-11079,8775 and9902. Actual SEC packages are ansible9.2.0+dfsg-0ubuntu5 and ansible-core2.16.3-0ubuntu2; Canonical still marks these CVEs needs-triage, including ESM Apps. An upstream replacement requires an isolated compatibility/rollback assessment for the existing automation before cutover. No system-pip overwrite, production tool replacement, package removal or service restart was performed in this review.
+
 
 ## Residual blockers and ordered next actions
 

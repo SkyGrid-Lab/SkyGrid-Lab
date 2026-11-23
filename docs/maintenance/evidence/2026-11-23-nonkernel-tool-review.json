@@ -1,0 +1,281 @@
+{
+  "observedUtc": "2026-11-23T15:01:48.105348+00:00",
+  "trackerCommit": "dda032ff88b24c03d56fc60f513274886e32bd67",
+  "rows": [
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "python3-wheel",
+        "version": "0.42.0-2"
+      },
+      "vulnerability": {
+        "severity": "High",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2026-24049",
+          "condition": "Package less than 0.42.0-2ubuntu0.1~esm1",
+          "vendor": "Wazuh",
+          "source": "Canonical Security Tracker"
+        },
+        "id": "CVE-2026-24049"
+      },
+      "actualDpkgVersion": "0.42.0-2",
+      "sourcePackage": "wheel",
+      "vendorStatus": {
+        "public": "needed",
+        "esm_apps": "released (0.42.0-2ubuntu0.1~esm1)"
+      },
+      "classification": "esm_apps_entitlement_required",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2026-24049?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "python3-pip",
+        "version": "24.0+dfsg-1ubuntu1.3"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2025-66471",
+          "condition": "Package less than 24.0+dfsg-1ubuntu1.3+esm3",
+          "vendor": "Wazuh",
+          "source": "Canonical Security Tracker"
+        },
+        "id": "CVE-2025-66471"
+      },
+      "actualDpkgVersion": "24.0+dfsg-1ubuntu1.3",
+      "sourcePackage": "python-pip",
+      "vendorStatus": {
+        "public": "needed",
+        "esm_apps": "released (24.0+dfsg-1ubuntu1.3+esm3)"
+      },
+      "classification": "esm_apps_entitlement_required",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2025-66471?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "python3-pip",
+        "version": "24.0+dfsg-1ubuntu1.3"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2024-35195",
+          "condition": "Package less than 24.0+dfsg-1ubuntu1.3+esm1",
+          "vendor": "Wazuh",
+          "source": "Canonical Security Tracker"
+        },
+        "id": "CVE-2024-35195"
+      },
+      "actualDpkgVersion": "24.0+dfsg-1ubuntu1.3",
+      "sourcePackage": "python-pip",
+      "vendorStatus": {
+        "public": "needed",
+        "esm_apps": "released (24.0+dfsg-1ubuntu1.3+esm1)"
+      },
+      "classification": "esm_apps_entitlement_required",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2024-35195?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "python3-pip",
+        "version": "24.0+dfsg-1ubuntu1.3"
+      },
+      "vulnerability": {
+        "severity": "High",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2025-66418",
+          "condition": "Package less than 24.0+dfsg-1ubuntu1.3+esm1",
+          "vendor": "Wazuh",
+          "source": "Canonical Security Tracker"
+        },
+        "id": "CVE-2025-66418"
+      },
+      "actualDpkgVersion": "24.0+dfsg-1ubuntu1.3",
+      "sourcePackage": "python-pip",
+      "vendorStatus": {
+        "public": "needed",
+        "esm_apps": "released (24.0+dfsg-1ubuntu1.3+esm1)"
+      },
+      "classification": "esm_apps_entitlement_required",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2025-66418?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "ansible",
+        "version": "9.2.0"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2025-14010",
+          "condition": "Package less than 12.2.0",
+          "vendor": "Wazuh",
+          "source": "Open Source Vulnerabilities"
+        },
+        "id": "CVE-2025-14010"
+      },
+      "actualDpkgVersion": "9.2.0+dfsg-0ubuntu5",
+      "sourcePackage": "ansible",
+      "vendorStatus": {
+        "public": "needs-triage",
+        "esm_apps": "needs-triage"
+      },
+      "classification": "vendor_evaluation_pending",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2025-14010?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "ansible-core",
+        "version": "2.16.3"
+      },
+      "vulnerability": {
+        "severity": "High",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2026-11332",
+          "condition": "Package less than 2.16.19rc1",
+          "vendor": "Wazuh",
+          "source": "Open Source Vulnerabilities"
+        },
+        "id": "CVE-2026-11332"
+      },
+      "actualDpkgVersion": "2.16.3-0ubuntu2",
+      "sourcePackage": "ansible-core",
+      "vendorStatus": {
+        "public": "needs-triage",
+        "esm_apps": "needs-triage"
+      },
+      "classification": "vendor_evaluation_pending",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2026-11332?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "ansible-core",
+        "version": "2.16.3"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2024-9902",
+          "condition": "Package less than 2.16.13rc1",
+          "vendor": "Wazuh",
+          "source": "Open Source Vulnerabilities"
+        },
+        "id": "CVE-2024-9902"
+      },
+      "actualDpkgVersion": "2.16.3-0ubuntu2",
+      "sourcePackage": "ansible-core",
+      "vendorStatus": {
+        "public": "needs-triage",
+        "esm_apps": "needs-triage"
+      },
+      "classification": "vendor_evaluation_pending",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2024-9902?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "ansible-core",
+        "version": "2.16.3"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2024-11079",
+          "condition": "Package less than 2.16.14rc1",
+          "vendor": "Wazuh",
+          "source": "Open Source Vulnerabilities"
+        },
+        "id": "CVE-2024-11079"
+      },
+      "actualDpkgVersion": "2.16.3-0ubuntu2",
+      "sourcePackage": "ansible-core",
+      "vendorStatus": {
+        "public": "needs-triage",
+        "esm_apps": "needs-triage"
+      },
+      "classification": "vendor_evaluation_pending",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2024-11079?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-sec01"
+      },
+      "package": {
+        "name": "ansible-core",
+        "version": "2.16.3"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2024-8775",
+          "condition": "Package less than 2.16.13",
+          "vendor": "Wazuh",
+          "source": "Open Source Vulnerabilities"
+        },
+        "id": "CVE-2024-8775"
+      },
+      "actualDpkgVersion": "2.16.3-0ubuntu2",
+      "sourcePackage": "ansible-core",
+      "vendorStatus": {
+        "public": "needs-triage",
+        "esm_apps": "needs-triage"
+      },
+      "classification": "vendor_evaluation_pending",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2024-8775?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    },
+    {
+      "agent": {
+        "name": "skygrid-app01"
+      },
+      "package": {
+        "name": "python3-pip-whl",
+        "version": "25.1.1+dfsg-1ubuntu2"
+      },
+      "vulnerability": {
+        "severity": "Medium",
+        "scanner": {
+          "reference": "https://cti.wazuh.com/vulnerabilities/cves/CVE-2025-66471",
+          "condition": "Package less than 25.1.1+dfsg-1ubuntu2+esm3",
+          "vendor": "Wazuh",
+          "source": "Canonical Security Tracker"
+        },
+        "id": "CVE-2025-66471"
+      },
+      "actualDpkgVersion": "25.1.1+dfsg-1ubuntu2",
+      "sourcePackage": "python-pip",
+      "vendorStatus": {
+        "public": "needed",
+        "esm_apps": "released (25.1.1+dfsg-1ubuntu2+esm3)"
+      },
+      "classification": "esm_apps_entitlement_required",
+      "source": "https://git.launchpad.net/ubuntu-cve-tracker/tree/active/CVE-2025-66471?id=dda032ff88b24c03d56fc60f513274886e32bd67"
+    }
+  ],
+  "scope": "Recorded dpkg versions and repository/Pro preflights; Canonical public and ESM Apps statuses distinguished; no software change.",
+  "proAttachedByHost": {
+    "skygrid-sec01": false,
+    "skygrid-app01": false
+  }
+}

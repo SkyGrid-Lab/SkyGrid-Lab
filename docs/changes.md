@@ -1,3 +1,7 @@
+## All-severity kernel/vendor and remaining Linux-tool review — 23 November 2026, 15:04 UTC
+
+Reconciled all3,814indexed generic-kernel rows/1,087CVEs against a complete pinned official Canonical tracker snapshot; no missing records,322live-page release comparisons match. Running kernels satisfy every reviewed released-fix threshold;884running rows still have pending/no-fix/deferred/ignored/unevaluated status, and1,009below-fix fallback rows remain. No suppression or package/kernel deletion. Indexed total4,298/59Critical retained. Remaining non-kernel Linux rows:five Python Pro ESM findings on SEC/APP (unattached) andfive Ansible findings vendor needs-triage. Redundant web collector intentionally stopped after complete tracker review; no active vendor collector. Recovery workers remain live. [Full assessment/evidence](maintenance/2026-11-22-comprehensive-patching.md).
+
 ## Current Dell BIOS catalog check — 23 November 2026, 14:41 UTC
 
 Resolved the stale generic-catalog gap with Dell's current CatalogIndexPC2026.11.20 and checksum-verified model-specific Precision5820/08B1catalog2026.11.18. Highest listed BIOS2.50.2 matches installed version; no update indicated by that catalog, no flash. Evidence includes source URLs, catalog hash and exact BIOS package metadata. ESXi system/I/O certification, licensing, recovery/storage gates remain unresolved. [Evidence](maintenance/evidence/2026-11-23-dell-bios-applicability.json); [current report](maintenance/2026-11-22-comprehensive-patching.md).
