@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-25T16:09:08.492Z",
+  "total": 3261,
+  "severity": {
+    "Medium": 1541,
+    "-": 449,
+    "High": 1015,
+    "Critical": 55,
+    "Low": 201
+  },
+  "scope": "Indexed package findings only; source/version reconciliation and unenrolled coverage gaps remain; count drop is not patch proof",
+  "critical_groups": {
+    "Exchange": 39,
+    "kernel": 14,
+    "Veeam_base_MSI_inventory": 2
+  },
+  "critical_delta": {
+    "previous": 59,
+    "current": 55,
+    "added": 0,
+    "removed": 4,
+    "removed_identities": [
+      {
+        "host": "skygrid-sec01",
+        "package": "linux-image-6.8.0-151-generic",
+        "version": "6.8.0-151.151",
+        "cve": "CVE-2026-72329"
+      },
+      {
+        "host": "skygrid-sec01",
+        "package": "linux-image-6.8.0-151-generic",
+        "version": "6.8.0-151.151",
+        "cve": "CVE-2026-89654"
+      },
+      {
+        "host": "skygrid-sec01",
+        "package": "linux-image-6.8.0-151-generic",
+        "version": "6.8.0-151.151",
+        "cve": "CVE-2026-63978"
+      },
+      {
+        "host": "skygrid-sec01",
+        "package": "linux-image-6.8.0-151-generic",
+        "version": "6.8.0-151.151",
+        "cve": "CVE-2026-63979"
+      }
+    ],
+    "interpretation": "These four same-version kernel rows were already assessed at a vendor fixed threshold. No package install or suppression in this turn; total-row decline remains separately unreconciled."
+  }
+}

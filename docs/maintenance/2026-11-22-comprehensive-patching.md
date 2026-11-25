@@ -1,6 +1,6 @@
 # Comprehensive SkyGrid patching — 22–25 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 25 November at 13:52 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 25 November at 16:14 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
 
 ## Recovery milestone — 25 November 2026, 13:52 UTC
 
@@ -9,6 +9,14 @@
 A native standalone restore extraction of TWITCH01's latest copied22November recovery point completed13:52:14UTC with exit0 on physical V28CM02. The hash/publisher-verified Veeam tool reconstructed the full24GiBdisk plus VM configuration in a private local test directory. No Linux helper appliance, guest boot, hypervisor registration, filesystem mount or application check was performed. Restored files retained privately; destination free41,404,989,440bytes, above30GiBreserve. **One full native extraction passes; full-host and guest/application recovery testing remain incomplete.**
 
 Fresh ESXi device failure counters remain87/50/35,7752failed blocks read; stable counters do not resolve the historical AHCI/storage-path fault. No production software/service/network or credential change. Continue recovery validation and supported remediation; storage assessment, ESXi exact hardware/licensing path, Exchange entitlement, Veeam helper fix requiring authenticated download, and documented residual findings remain open. [Dated evidence](evidence/2026-11-25-1352-independent-recovery-complete.json).
+
+## Isolated restore boot and inventory refresh — 25 November 2026, 16:14 UTC
+
+**TWITCH01's independent restored VM reached its normal Ubuntu26.04.1LTS login prompt and then shut down through guest ACPI.** Existing VirtualBox7.2.22 on physical V28CM02 ran only the extracted test disk,2GiB/2CPU, with all8network adapters disabled. The ESXi VMFS descriptor was unsupported by VirtualBox; a separate desktop monolithicFlat descriptor was created, preserving the original. A second test with VBoxVGA/oneSATAport resolved console visibility; VirtualBox/NEM timing/display differences limit performance conclusions. Final test state is verified powered off. No production VM, application or network change. Guest authentication, application/network recovery and full-host recovery remain untested. [Boot evidence](evidence/2026-11-25-isolated-boot-test.json).
+
+Authenticated inventory refresh at16:09UTC reports **3,261indexed findings:55Critical,1,015High,1,541Medium,201Low,449unrated**. Critical groups:Exchange39,kernel14,Veeam base-MSI inventory2. Compared with23November, exactly4Critical rows disappeared, all SEC01 image6.8.0-151 at the same installed version for CVEs72329/89654/63978/63979, previously reviewed against vendor fixed thresholds; no new Critical identity. This is scanner/vendor reconciliation, not a package change in this turn. The1,037total-row decline is not treated as1,037new fixes. Coverage gaps and vendor-no-fix/lifecycle findings remain. [Inventory evidence](evidence/2026-11-25-inventory-refresh.json).
+
+All5monitoring groups healthy at16:14:50UTC. Newer Exchange increments for23–25November total13,259,997,184bytes; retained test disk leaves41,476,616,192bytes free, insufficient to add these while preserving30GiBreserve. Explicit cleanup approval requested for only the temporary24GiBrestored test disk; originals and evidence will be retained. Do not delete while approval is pending. Storage diagnosis/repair, supported ESXi/Exchange entitlement paths, authenticated Veeam helper fix and other residual work remain open.
 
 ## Current decision and scope
 
