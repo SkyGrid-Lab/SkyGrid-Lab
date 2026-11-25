@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-25T13:52:14.9102738Z",
+  "independent_manifest_sha256": "87c08b26666f9c6314be424cac9f9a180949e376879d653a954dd83fb8bf8c2b",
+  "independent_files": {
+    "verified": 21,
+    "expected": 21,
+    "bytes": 218525913088,
+    "complete_vm_file_sets": [
+      "SKYGRID-APP01",
+      "SKYGRID-EX01",
+      "SKYGRID-DC01",
+      "SKYGRID-DC02",
+      "SKYGRID-SEC01",
+      "TWITCH01",
+      "ChatGPT01"
+    ],
+    "audit_utc": "2026-11-25T13:47:08.7098410Z",
+    "scope": "Worker SHA256 ledgers matched to immutable independent manifest and current destination size/mtime; no new full rehash"
+  },
+  "standalone_restore": {
+    "vm": "TWITCH01",
+    "source": "TWITCH01.1D2026-11-22T190004_1880.vib",
+    "tool": "Extract.exe",
+    "tool_file_version": "12.3.2.3617",
+    "tool_sha256": "2aece31f84e4959a5a141ebc1318e9fbb4fed876fbcd6d1dd638051f44d4326e",
+    "publisher_signature": "Valid at launch",
+    "exit": 0,
+    "output_files": {
+      "TWITCH01-flat.vmdk": 25769803776,
+      "TWITCH01.nvram": 8684,
+      "TWITCH01.vmdk": 588,
+      "TWITCH01.vmx": 2977,
+      "TWITCH01.vmxf": 150
+    },
+    "scope": "Full native extraction of one latest recovery point from independent copied chain; no hypervisor registration, guest boot, filesystem mount or application verification"
+  },
+  "production_changes": "none",
+  "remaining": "Full host recovery/boot validation, hardware fault diagnosis/remediation, licensed supported ESXi and Exchange upgrade paths, vendor helper fix and other documented findings."
+}

@@ -1,3 +1,11 @@
+## Recovery milestone — 25 November 2026, 13:52 UTC
+
+**All21files/218,525,913,088bytes across the seven planned independent VM backup sets are verified.** APP01's final increment completed13:03:41UTC; independent-manifest/worker-SHA256-ledger and destination metadata audit passed13:47:08UTC for APP01, EX01, DC01, DC02, SEC01, TWITCH01 and ChatGPT01. This is not a new full-file rehash. The final copy worker is terminal; no transfer restart is needed.
+
+A native standalone restore extraction of TWITCH01's latest copied22November recovery point completed13:52:14UTC with exit0 on physical V28CM02. The hash/publisher-verified Veeam tool reconstructed the full24GiBdisk plus VM configuration in a private local test directory. No Linux helper appliance, guest boot, hypervisor registration, filesystem mount or application check was performed. Restored files retained privately; destination free41,404,989,440bytes, above30GiBreserve. **One full native extraction passes; full-host and guest/application recovery testing remain incomplete.**
+
+Fresh ESXi device failure counters remain87/50/35,7752failed blocks read; stable counters do not resolve the historical AHCI/storage-path fault. No production software/service/network or credential change. Continue recovery validation and supported remediation; storage assessment, ESXi exact hardware/licensing path, Exchange entitlement, Veeam helper fix requiring authenticated download, and documented residual findings remain open. [Dated evidence](../maintenance/evidence/2026-11-25-1352-independent-recovery-complete.json).
+
 ## Recovery completion and targeted resume — 25 November 2026, 12:04 UTC
 
 Independent destination audit at12:01:32UTC matches **20of21** frozen-manifest files to worker SHA256 records/current destination metadata. Six complete three-file sets: EX01, DC01, DC02, SEC01, TWITCH01 and now ChatGPT01. APP01 base and first increment are verified; only `SKYGRID-APP01.8D2026-11-22T190004_CA74.vib` (4,043,493,376bytes) remains. This remains file-set verification, not full VM restoration.

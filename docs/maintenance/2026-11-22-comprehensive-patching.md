@@ -1,6 +1,14 @@
-# Comprehensive SkyGrid patching — 22–23 November 2026
+# Comprehensive SkyGrid patching — 22–25 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 23 November at 15:04 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 25 November at 13:52 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+
+## Recovery milestone — 25 November 2026, 13:52 UTC
+
+**All21files/218,525,913,088bytes across the seven planned independent VM backup sets are verified.** APP01's final increment completed13:03:41UTC; independent-manifest/worker-SHA256-ledger and destination metadata audit passed13:47:08UTC for APP01, EX01, DC01, DC02, SEC01, TWITCH01 and ChatGPT01. This is not a new full-file rehash. The final copy worker is terminal; no transfer restart is needed.
+
+A native standalone restore extraction of TWITCH01's latest copied22November recovery point completed13:52:14UTC with exit0 on physical V28CM02. The hash/publisher-verified Veeam tool reconstructed the full24GiBdisk plus VM configuration in a private local test directory. No Linux helper appliance, guest boot, hypervisor registration, filesystem mount or application check was performed. Restored files retained privately; destination free41,404,989,440bytes, above30GiBreserve. **One full native extraction passes; full-host and guest/application recovery testing remain incomplete.**
+
+Fresh ESXi device failure counters remain87/50/35,7752failed blocks read; stable counters do not resolve the historical AHCI/storage-path fault. No production software/service/network or credential change. Continue recovery validation and supported remediation; storage assessment, ESXi exact hardware/licensing path, Exchange entitlement, Veeam helper fix requiring authenticated download, and documented residual findings remain open. [Dated evidence](evidence/2026-11-25-1352-independent-recovery-complete.json).
 
 ## Current decision and scope
 
@@ -10,12 +18,12 @@ The independent physical destination is V28CM02, reached through its restored Sk
 
 | Target | Verified patch/result | Remaining work or limitation |
 |---|---|---|
-| APP01 | Kernel 7.0.0-44 active; Nextcloud/Gitea/PostgreSQL/Redis updates complete; 8 containers running at validation | Independent VM chain still copying; physical datastore fault |
+| APP01 | Kernel 7.0.0-44 active; Nextcloud/Gitea/PostgreSQL/Redis updates complete; 8 containers running at validation | Independent three-file set verified; physical datastore fault |
 | GAME01 | Kernel 7.0.0-44 active; Pelican rc.4/Wings rc.3; both game routes validated | Full VM chain excluded for capacity; targeted artifacts independently verified, selected-file tests passed |
-| TWITCH01 | Kernel 7.0.0-44 active; both miners 2.6.0 | Account 1 needs its pre-existing Twitch sign-in; account 2 logged in at validation; VM copy pending |
-| SEC01 | Kernel 6.8.0-151 active; Wazuh central 4.14.10, cluster green at validation | Python Pro ESM fixes/Ansible applicability, residual kernel findings; chain incomplete |
+| TWITCH01 | Kernel 7.0.0-44 active; both miners 2.6.0 | Account 1 needs its pre-existing Twitch sign-in; account 2 logged in at validation; independent file set verified |
+| SEC01 | Kernel 6.8.0-151 active; Wazuh central 4.14.10, cluster green at validation | Python Pro ESM fixes/Ansible applicability, residual kernel findings; independent file set verified; boot recovery untested |
 | CA01 | Kernel 6.8.0-151 active; current Smallstep releases; native CA health passes | No Wazuh agent; current software version is not a full vulnerability assessment |
-| DC01/DC02 | Windows build 20348.5870; Tools 12.5.5; replication zero failures at validation | Internal LDAPS still accepts TLS 1.0/1.1; independent chains pending |
+| DC01/DC02 | Windows build 20348.5870; Tools 12.5.5; replication zero failures at validation | Internal LDAPS still accepts TLS 1.0/1.1; independent file sets verified; boot recovery untested |
 | EX01 | Tools 12.5.5; cloudflared 2026.11.1; MAPI passed and queue empty at 05:28 UTC | Windows build 20348.5761 pending November activation; Exchange 2019 CU15/SE entitlement and supported patch path unresolved |
 | UTIL01 | Windows 26100.33822 activated; PostgreSQL 15.20; Node 24.22.3; .NET 8.0.34; Veeam protection restored | .NET 8 lifecycle/migration; Veeam old installer inventory; no full VM restore test |
 | ChatGPT01 | Tools 12.5.5; Node 24.22.3; Python 3.15.2 already current | Build 26300.9711; downloaded KB5132061 targets 26300.9974, pending controlled reboot/control continuity |
