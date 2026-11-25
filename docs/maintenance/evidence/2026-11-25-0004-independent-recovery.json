@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-25T00:04:35.2305952Z",
+  "independent_manifest_sha256": "87c08b26666f9c6314be424cac9f9a180949e376879d653a954dd83fb8bf8c2b",
+  "expected_files": 21,
+  "expected_bytes": 218525913088,
+  "verified_files": 15,
+  "chains": [
+    {
+      "vm": "SKYGRID-DC01",
+      "expected_files": 3,
+      "verified_files": 3,
+      "complete_file_set": true,
+      "expected_bytes": 13778890752
+    },
+    {
+      "vm": "SKYGRID-DC02",
+      "expected_files": 3,
+      "verified_files": 3,
+      "complete_file_set": true,
+      "expected_bytes": 15527100416
+    },
+    {
+      "vm": "SKYGRID-EX01",
+      "expected_files": 3,
+      "verified_files": 3,
+      "complete_file_set": true,
+      "expected_bytes": 36500758528
+    },
+    {
+      "vm": "SKYGRID-SEC01",
+      "expected_files": 3,
+      "verified_files": 3,
+      "complete_file_set": true,
+      "expected_bytes": 32250572800
+    },
+    {
+      "vm": "TWITCH01",
+      "expected_files": 3,
+      "verified_files": 3,
+      "complete_file_set": true,
+      "expected_bytes": 10744221696
+    }
+  ],
+  "incomplete": [
+    {
+      "vm": "SKYGRID-APP01",
+      "verified_files": 0,
+      "base_received": 17536385024,
+      "base_expected": 47484878848
+    },
+    {
+      "vm": "ChatGPT01",
+      "verified_files": 0,
+      "base_received": 39715864576,
+      "base_expected": 45399420928
+    }
+  ],
+  "live_worker_pids": [
+    20556,
+    17156
+  ],
+  "keepawake_pid": 15456,
+  "workers_original_start": "2026-11-23T05:50:34Z",
+  "destination_free_bytes": 119753695232,
+  "scope": "Worker whole-file SHA256 ledgers matched to immutable independently preserved manifest, destination sizes and modification times. No new full-file rehash and no VM restore/boot test.",
+  "storage": {
+    "failed_commands": 87,
+    "failed_reads": 50,
+    "failed_writes": 35,
+    "failed_blocks_read": 7752,
+    "change": "unchanged; historical fault unresolved"
+  },
+  "production_changes": "none"
+}

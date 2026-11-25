@@ -494,3 +494,11 @@ V28CM02's Desktop Commander agent reports offline (last seen about four hours ea
 
 All five monitoring groups report healthy at23:55:05UTC; Veeam Backup/Mount are running and no installer process was returned. ESXi failed-command/read/write counters remain87/50/35, failed blocks read7752; other drive failure counters unchanged. Historical storage fault and disruptive-maintenance hold remain unresolved. Reopen Desktop Commander on V28CM02 and leave the existing VPN/copies running to restore destination verification. No production changes, new worker, reboot, or scanner suppression were performed. Existing Veeam authenticated-download and ESXi/Exchange entitlement/certification prerequisites remain open.
 
+
+
+## Independent recovery milestone — 25 November 2026, 00:04 UTC
+
+V28CM02's Desktop Commander agent is reachable again. Original workers20556/17156 and keep-awake15456 remain live with their original start times; no duplicate was started. The independent manifest audit now matches **15of21whole-file SHA256 verification records: complete three-file sets for EX01, DC01, DC02, SEC01 and TWITCH01**. APP01 base is17,536,385,024/47,484,878,848bytes; ChatGPT01 base39,715,864,576/45,399,420,928bytes. These two chains remain incomplete. Destination free119,753,695,232bytes. [Dated evidence](evidence/2026-11-25-0004-independent-recovery.json).
+
+This matches worker SHA256 ledgers to the immutable independent manifest plus current destination size/mtime; it is not a new full-file rehash, native chain validation, VM restore or boot test. Full-host protection/restore requirements remain incomplete. ESXi counters remain87failed commands/50reads/35writes,7752failed blocks read; historical storage fault unresolved. All five monitoring groups healthy at00:04:18UTC, Veeam Backup/Mount running, no installer process returned. Continue remaining copies and keep disruptive maintenance on hold. No production software, service, network or credential change.
+
