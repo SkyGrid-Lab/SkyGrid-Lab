@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-11-25T16:14:02.6714460Z",
+  "vm": "TWITCH01",
+  "test_host": "V28CM02",
+  "hypervisor": "Existing Oracle VirtualBox 7.2.22r175245",
+  "test_vm_uuid": "0dced1b4-eec5-48e8-8eba-720ec8d389bf",
+  "source": "Independent latest copied 2026-11-22 recovery point, extracted by signed/hash-verified Veeam standalone tool",
+  "memory_mb": 2048,
+  "cpus": 2,
+  "network_adapters_none": 8,
+  "result": "Visually reached Ubuntu 26.04.1 LTS twitch01 tty1 login prompt",
+  "console_evidence_sha256": "7ca92aed5aebd63a6ef93ee22d43623050116b155379659a44f4f62d2fb5beac",
+  "final_state": "poweroff",
+  "shutdown": "Guest ACPI power button; no forced power operation",
+  "adaptations": "Separate monolithicFlat desktop descriptor referencing only the extracted test disk; original ESXi descriptor preserved. VBoxVGA and one SATA port used after VMSVGA display warning.",
+  "limits": "Cross-hypervisor test with timing/display differences. No guest authentication, application/network or full-host restore validation. No production VM change; other local VMs untouched.",
+  "retention": "Private test VM/config/screenshots/disk retained. Cleanup approval requested to reclaim 24 GiB for newer Exchange increments."
+}
