@@ -1,3 +1,13 @@
+## Approved test-disk cleanup and Exchange refresh — 25 November 2026, 16:50 UTC
+
+User explicitly approved removal of only the temporary24GiBTWITCH01restore-test disk. Verified exact path/25,769,803,776bytes and powered-off test UUID, detached the disk, removed only that flat file and closed its test media registration without deleting descriptors/configuration. Original21VBK/VIBfiles and private test screenshots/results remain. Free space after cleanup67,237,285,888bytes. The successful isolated boot evidence remains valid; the test VM stays off with its disk detached.
+
+Prepared a new, separate immutable Exchange refresh manifest after checking no Veeam backup session was active. It covers23/24/25November increments plus a snapshot ZIP of current Exchange VBM metadata:4files/13,260,009,845bytes, manifestSHA256`6b524d377f95237db23929c2ef7f035c07aec1dfb8a7481cd571e63cbd060c72`. Original21-file manifest is unchanged. All source files matched size/mtime around whole-file hashing.
+
+Physical V28 copy worker**PID20204**, started16:50:22UTC (marker16:50:26), is live. It uses encrypted existing SMB, CMS credentials only in memory, independent manifest verification, resumable partials, final whole-file SHA256 and30GiBreserve checks, plus process-scoped keep-awake. At16:50:41UTC first3,408,293,888byteincrement had received4,194,304bytes; no error returned. This is **in progress**, not yet an independently verified current Exchange point. Inspect `Veeam\EX-refresh-20261125\started/progress/verified/complete/error` and PID20204 before any restart. No production package, service, job schedule or network change.
+
+The new copies improve mail recovery freshness before further maintenance. Existing storage fault, supported ESXi/Exchange hardware/licensing paths, authenticated Veeam helper fix and other residual findings remain open.
+
 ## Isolated restore boot and inventory refresh — 25 November 2026, 16:14 UTC
 
 **TWITCH01's independent restored VM reached its normal Ubuntu26.04.1LTS login prompt and then shut down through guest ACPI.** Existing VirtualBox7.2.22 on physical V28CM02 ran only the extracted test disk,2GiB/2CPU, with all8network adapters disabled. The ESXi VMFS descriptor was unsupported by VirtualBox; a separate desktop monolithicFlat descriptor was created, preserving the original. A second test with VBoxVGA/oneSATAport resolved console visibility; VirtualBox/NEM timing/display differences limit performance conclusions. Final test state is verified powered off. No production VM, application or network change. Guest authentication, application/network recovery and full-host recovery remain untested. [Boot evidence](../maintenance/evidence/2026-11-25-isolated-boot-test.json).

@@ -1,6 +1,6 @@
 # Comprehensive SkyGrid patching — 22–25 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 25 November at 16:14 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 25 November at 16:50 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
 
 ## Recovery milestone — 25 November 2026, 13:52 UTC
 
@@ -529,4 +529,16 @@ Both original copy workers are terminal. B wrote its nine-file complete marker09
 Resumed **only that missing APP increment** under workerPID24724, started12:03:20UTC, with a single-run lock, process-scoped keep-awake, unchanged frozen-manifest verification, encrypted SMB, final whole-file SHA256 and30GiBreserve checks. Prior A error retained as `stream-A.error.before-resume-20261125.json`. At12:04:06UTC20,971,520bytes copied; no current A error returned. Do not restart original workers or B; inspect PID24724 and its markers next. Free destination space71,246,184,448bytes before this4GiBcopy.
 
 All five monitoring groups healthy at12:01:44UTC; Veeam Backup/Mount running, no installer returned. No production package/service/network change. Storage/recovery hold, full restore testing, Veeam authenticated helper-fix download and ESXi/Exchange licensing/certification requirements remain open.
+
+
+
+## Approved test-disk cleanup and Exchange refresh — 25 November 2026, 16:50 UTC
+
+User explicitly approved removal of only the temporary24GiBTWITCH01restore-test disk. Verified exact path/25,769,803,776bytes and powered-off test UUID, detached the disk, removed only that flat file and closed its test media registration without deleting descriptors/configuration. Original21VBK/VIBfiles and private test screenshots/results remain. Free space after cleanup67,237,285,888bytes. The successful isolated boot evidence remains valid; the test VM stays off with its disk detached.
+
+Prepared a new, separate immutable Exchange refresh manifest after checking no Veeam backup session was active. It covers23/24/25November increments plus a snapshot ZIP of current Exchange VBM metadata:4files/13,260,009,845bytes, manifestSHA256`6b524d377f95237db23929c2ef7f035c07aec1dfb8a7481cd571e63cbd060c72`. Original21-file manifest is unchanged. All source files matched size/mtime around whole-file hashing.
+
+Physical V28 copy worker**PID20204**, started16:50:22UTC (marker16:50:26), is live. It uses encrypted existing SMB, CMS credentials only in memory, independent manifest verification, resumable partials, final whole-file SHA256 and30GiBreserve checks, plus process-scoped keep-awake. At16:50:41UTC first3,408,293,888byteincrement had received4,194,304bytes; no error returned. This is **in progress**, not yet an independently verified current Exchange point. Inspect `Veeam\EX-refresh-20261125\started/progress/verified/complete/error` and PID20204 before any restart. No production package, service, job schedule or network change.
+
+The new copies improve mail recovery freshness before further maintenance. Existing storage fault, supported ESXi/Exchange hardware/licensing paths, authenticated Veeam helper fix and other residual findings remain open.
 

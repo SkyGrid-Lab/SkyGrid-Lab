@@ -1,0 +1,50 @@
+{
+  "utc": "2026-11-25T16:49:26.4213820Z",
+  "manifest": "skygrid-exchange-refresh-20261125.ndjson",
+  "sha256": "6b524d377f95237db23929c2ef7f035c07aec1dfb8a7481cd571e63cbd060c72",
+  "files": 4,
+  "bytes": 13260009845,
+  "rows": [
+    {
+      "vm": "SKYGRID-EX01",
+      "name": "SKYGRID-EX01.4D2026-11-23T020014_2186.vib",
+      "bytes": 3408293888,
+      "sha256": "7684ce75294741ca1a2bab8b8fa8b9002edc2f099b69c4ddbf09aa3641c98ad4",
+      "source_mtime_utc": "2026-11-23T07:05:26.2480533Z"
+    },
+    {
+      "vm": "SKYGRID-EX01",
+      "name": "SKYGRID-EX01.4D2026-11-24T020002_2095.vib",
+      "bytes": 5082460160,
+      "sha256": "235f8a72fd3b02bbb5ae0d0cd99add9743be63442a75385062c2b80a22ca6d8a",
+      "source_mtime_utc": "2026-11-24T07:05:28.4439699Z"
+    },
+    {
+      "vm": "SKYGRID-EX01",
+      "name": "SKYGRID-EX01.4D2026-11-25T020017_8127.vib",
+      "bytes": 4769243136,
+      "sha256": "767ea4b28164d4488c9cac59ef43352c0d23e568843fefb98d41529fc070b1ff",
+      "source_mtime_utc": "2026-11-25T07:05:13.5146318Z"
+    },
+    {
+      "vm": "SKYGRID-EX01",
+      "name": "SkyGrid-EX01-Metadata-20261125.zip",
+      "bytes": 12661,
+      "sha256": "2212fe00fc35d454cef0c73ea26b6409e8816fe49a711e1ec208ca5412735a86",
+      "source_mtime_utc": "2026-11-25T16:48:18.9764610Z"
+    }
+  ],
+  "cleanup": {
+    "utc": "2026-11-25T16:47:34.9634360Z",
+    "explicit_user_approval": true,
+    "removed_test_disk_bytes": 25769803776,
+    "free_bytes_after": 67237285888,
+    "original_backups_preserved": true
+  },
+  "transfer": {
+    "pid": 20204,
+    "started_utc": "2026-11-25T16:50:26.5974131Z",
+    "state": "copying; not complete",
+    "scope": "Three newer Exchange increments plus metadata ZIP; independent final hashes pending"
+  }
+}
