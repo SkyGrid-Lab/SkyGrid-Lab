@@ -502,3 +502,15 @@ V28CM02's Desktop Commander agent is reachable again. Original workers20556/1715
 
 This matches worker SHA256 ledgers to the immutable independent manifest plus current destination size/mtime; it is not a new full-file rehash, native chain validation, VM restore or boot test. Full-host protection/restore requirements remain incomplete. ESXi counters remain87failed commands/50reads/35writes,7752failed blocks read; historical storage fault unresolved. All five monitoring groups healthy at00:04:18UTC, Veeam Backup/Mount running, no installer process returned. Continue remaining copies and keep disruptive maintenance on hold. No production software, service, network or credential change.
 
+
+
+## Recovery completion and targeted resume — 25 November 2026, 12:04 UTC
+
+Independent destination audit at12:01:32UTC matches **20of21** frozen-manifest files to worker SHA256 records/current destination metadata. Six complete three-file sets: EX01, DC01, DC02, SEC01, TWITCH01 and now ChatGPT01. APP01 base and first increment are verified; only `SKYGRID-APP01.8D2026-11-22T190004_CA74.vib` (4,043,493,376bytes) remains. This remains file-set verification, not full VM restoration.
+
+Both original copy workers are terminal. B wrote its nine-file complete marker09:14:55UTC, followed by an SMB-disconnect cleanup error; the destination audit confirms its data completed. A stopped11:59:10UTC with a missing UNC-path error. Authenticated source inspection confirms the exact final APP file still exists with expected size; it was not deleted. A shared SMB connection teardown is a possible explanation, not established root cause.
+
+Resumed **only that missing APP increment** under workerPID24724, started12:03:20UTC, with a single-run lock, process-scoped keep-awake, unchanged frozen-manifest verification, encrypted SMB, final whole-file SHA256 and30GiBreserve checks. Prior A error retained as `stream-A.error.before-resume-20261125.json`. At12:04:06UTC20,971,520bytes copied; no current A error returned. Do not restart original workers or B; inspect PID24724 and its markers next. Free destination space71,246,184,448bytes before this4GiBcopy.
+
+All five monitoring groups healthy at12:01:44UTC; Veeam Backup/Mount running, no installer returned. No production package/service/network change. Storage/recovery hold, full restore testing, Veeam authenticated helper-fix download and ESXi/Exchange licensing/certification requirements remain open.
+
