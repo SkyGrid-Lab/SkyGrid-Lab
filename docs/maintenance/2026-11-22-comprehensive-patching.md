@@ -1,6 +1,6 @@
-# Comprehensive SkyGrid patching — 22–25 November 2026
+# Comprehensive SkyGrid patching — 22–27 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 25 November at 16:50 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 27 November at 10:28 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
 
 ## Recovery milestone — 25 November 2026, 13:52 UTC
 
@@ -17,6 +17,16 @@ Fresh ESXi device failure counters remain87/50/35,7752failed blocks read; stable
 Authenticated inventory refresh at16:09UTC reports **3,261indexed findings:55Critical,1,015High,1,541Medium,201Low,449unrated**. Critical groups:Exchange39,kernel14,Veeam base-MSI inventory2. Compared with23November, exactly4Critical rows disappeared, all SEC01 image6.8.0-151 at the same installed version for CVEs72329/89654/63978/63979, previously reviewed against vendor fixed thresholds; no new Critical identity. This is scanner/vendor reconciliation, not a package change in this turn. The1,037total-row decline is not treated as1,037new fixes. Coverage gaps and vendor-no-fix/lifecycle findings remain. [Inventory evidence](evidence/2026-11-25-inventory-refresh.json).
 
 All5monitoring groups healthy at16:14:50UTC. Newer Exchange increments for23–25November total13,259,997,184bytes; retained test disk leaves41,476,616,192bytes free, insufficient to add these while preserving30GiBreserve. Explicit cleanup approval requested for only the temporary24GiBrestored test disk; originals and evidence will be retained. Do not delete while approval is pending. Storage diagnosis/repair, supported ESXi/Exchange entitlement paths, authenticated Veeam helper fix and other residual work remain open.
+
+## New storage-path fault; Exchange refresh completed — 27 November 2026, 10:28 UTC
+
+**Disruptive-maintenance hold remains: affected SSD/path PHYM816201EH1P9DGN counters increased87→88failed commands and50→51failed reads; failed writes35 and failed blocks read7752unchanged.** Authenticated vmkernel context records26November11:26:56UTC AHCI Port IRQ exception, device/comreset, internal-command error and failedSCSI0x28 to this exact drive (H0/D2,sense4/44). This is a new dated storage-path incident, not merely an old counter. SSD/cable/controller/power/driver root cause remains undetermined. No drive reset, tuning, repair, firmware operation or reboot attempted. [Evidence](evidence/2026-11-27-storage-path-recurrence.json).
+
+All5monitoring groups healthy at10:26:13UTC and Veeam Backup/Mount running; these do not clear the physical fault. Latest native Veeam session27November07:00–07:11:49UTC: all8VMtasksSuccess,noactive session. Repository remains on affected ESXi storage, so this is not independent protection.
+
+Corrected the stale prior transfer status: the25NovemberExchange refresh worker completed20:05:47UTC with all4files independently SHA256verified; this was authenticated on25November21:11UTC. No transfer is still presumed active. Today V28agent is offline(last seen~32hours); current destination retention/newer independent copies cannot be checked. Do not restart completed copy workers. Reopen Desktop Commander/leave V28awake and reconnect existing VPN if needed, then prioritize fresh independent recovery and physical storage-path inspection/replacement planning.
+
+User is considering licensing for~100remote company users, including Exchange Online; no purchase, migration, mail-flow or DNS change has been authorized. Existing Exchange/ESXi entitlement/compatibility, Veeam authenticated helper fix and other residual findings remain open. No new vulnerability scan was performed in this check;25November's3261/55Critical counts remain a dated observation.
 
 ## Current decision and scope
 

@@ -1,0 +1,54 @@
+{
+  "observed_utc": "2026-11-27T10:27:57Z",
+  "affected_serial": "PHYM816201EH1P9DGN",
+  "prior": {
+    "observed_utc": "2026-11-25T21:11Z",
+    "failed_commands": 87,
+    "failed_reads": 50,
+    "failed_writes": 35
+  },
+  "current": {
+    "failed_commands": 88,
+    "failed_reads": 51,
+    "failed_writes": 35,
+    "failed_blocks_read": 7752,
+    "failed_blocks_written": 0
+  },
+  "vmkernel": {
+    "tailFirst": "2026-11-09T07:01:48.854Z cpu7:2100880 opID=164476c3)SVM: 5252: Created device 2bb0e64-3900e12-cbtmirror, primary 2bb0e64, secondary 3900e12",
+    "tailLast": "2026-11-27T08:00:30.970Z cpu1:2097618)ScsiDeviceIO: 1515: Device t10.ATA_____SSDSC2KG019T7R____________________________PHYM816200CQ1P9DGN performance has improved. I/O latency reduced from 1367 microseconds to 644 microseconds.",
+    "eventWindow": [
+      "2026-11-26T11:26:56.515Z cpu1:2097618)vmw_ahci[000000170]:<1> CompletionBottomHalf:strange irq(s), 0x4000000",
+      "2026-11-26T11:26:56.515Z cpu1:2097618)vmw_ahci[000000170]:<1> CompletionBottomHalf:PORT_IRQ_IF_NONFATAL exception.",
+      "2026-11-26T11:26:56.515Z cpu1:2097618)vmw_ahci[000000170]:<1> LogExceptionSignal:Signal: --|--|--|--|--|--|IR|--|--|--|-- (0x0040) Curr: --|--|--|--|--|--|--|--|--|--|-- (0x0000)",
+      "2026-11-26T11:26:56.515Z cpu0:2097608)vmw_ahci[000000170]:<1> LogExceptionProcess:Process: --|--|--|--|--|--|IR|--|--|--|-- (0x0040) Curr: --|--|--|--|--|--|IR|--|--|--|-- (0x0040)",
+      "2026-11-26T11:26:56.515Z cpu0:2097608)vmw_ahci[000000170]:<1> ExceptionHandlerWorld:Performing device reset due to Port IRQ Error.",
+      "2026-11-26T11:26:56.515Z cpu0:2097608)vmw_ahci[000000170]:<1> ExceptionHandlerWorld:hardware stop on slot 0x7, activeTags 0x00080086",
+      "2026-11-26T11:26:56.527Z cpu0:2097608)vmw_ahci[000000170]:<1> ExecInternalCommandPolled:port status: 0x40000008, tf status: 0x84c1",
+      "2026-11-26T11:26:56.528Z cpu0:2097608)vmw_ahci[000000170]:<1> _IssueComReset:Issuing comreset...",
+      "2026-11-26T11:26:56.532Z cpu0:2097608)vmw_ahci[000000170]:<1> ExecInternalCommandPolled:FAIL!!: Internal command 2f, 00, status: Storage initiator error",
+      "2026-11-26T11:26:56.532Z cpu0:2097608)vmw_ahci[000000170]:<1> ExceptionHandlerWorld:Fail to get error log data",
+      "2026-11-26T11:26:56.533Z cpu0:2097608)vmw_ahci[000000170]:<1> _IssueComReset:Issuing comreset...",
+      "2026-11-26T11:26:56.537Z cpu0:2097608)vmw_ahci[000000170]:<1> ExceptionHandlerWorld:fail a command on slot 7",
+      "2026-11-26T11:26:56.537Z cpu0:2097608)vmw_ahci[000000170]:<1> IssueCommand:tag: 1 already active during issue, activeTags 80006 reissue_flag:1",
+      "2026-11-26T11:26:56.537Z cpu0:2097608)vmw_ahci[000000170]:<1> IssueCommand:tag: 2 already active during issue, activeTags 80006 reissue_flag:1",
+      "2026-11-26T11:26:56.537Z cpu0:2097608)vmw_ahci[000000170]:<1> IssueCommand:tag: 19 already active during issue, activeTags 80006 reissue_flag:1",
+      "2026-11-26T11:26:56.537Z cpu1:2097618)ScsiDeviceIO: 4173: Cmd(0x45b92136fa08) 0x28, CmdSN 0xfa from world 2101727 to dev \"t10.ATA_____SSDSC2KG019T7R____________________________PHYM816201EH1P9DGN\" failed H:0x0 D:0x2 P:0x0 Valid sense data: 0x4 0x44",
+      "2026-11-26T11:26:56.537Z cpu0:2097608)vmw_ahci[000000170]:<1> ProcessActiveCommands:Commands completed: 0, re-issued: 3"
+    ]
+  },
+  "assessment": "New counter increase plus dated AHCI port IRQ exception/reset and failed SCSI 0x28 command to the same device. Root cause SSD/controller/cabling/power/driver remains unproven. No repair, tuning, reset, reboot or firmware operation performed.",
+  "health": {
+    "monitoring_utc": "2026-11-27T10:26:13.1092551Z",
+    "groups": "All five healthy; does not clear physical path fault",
+    "veeam_latest": "All eight task results Success; completed 2026-11-27T07:11:49Z; repository remains on affected ESXi storage"
+  },
+  "independent_exchange_refresh": {
+    "completed_utc": "2026-11-25T20:05:47.5936695Z",
+    "observed_utc": "2026-11-25T21:11:25Z",
+    "files": 4,
+    "manifest_sha256": "6b524d377f95237db23929c2ef7f035c07aec1dfb8a7481cd571e63cbd060c72",
+    "scope": "Destination complete marker verified then; not a fresh destination recheck on 27 November"
+  },
+  "v28_agent": "Offline, last seen approximately 32 hours; no worker restart attempted"
+}

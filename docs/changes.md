@@ -1,3 +1,13 @@
+## New storage-path fault; Exchange refresh completed — 27 November 2026, 10:28 UTC
+
+**Disruptive-maintenance hold remains: affected SSD/path PHYM816201EH1P9DGN counters increased87→88failed commands and50→51failed reads; failed writes35 and failed blocks read7752unchanged.** Authenticated vmkernel context records26November11:26:56UTC AHCI Port IRQ exception, device/comreset, internal-command error and failedSCSI0x28 to this exact drive (H0/D2,sense4/44). This is a new dated storage-path incident, not merely an old counter. SSD/cable/controller/power/driver root cause remains undetermined. No drive reset, tuning, repair, firmware operation or reboot attempted. [Evidence](../maintenance/evidence/2026-11-27-storage-path-recurrence.json).
+
+All5monitoring groups healthy at10:26:13UTC and Veeam Backup/Mount running; these do not clear the physical fault. Latest native Veeam session27November07:00–07:11:49UTC: all8VMtasksSuccess,noactive session. Repository remains on affected ESXi storage, so this is not independent protection.
+
+Corrected the stale prior transfer status: the25NovemberExchange refresh worker completed20:05:47UTC with all4files independently SHA256verified; this was authenticated on25November21:11UTC. No transfer is still presumed active. Today V28agent is offline(last seen~32hours); current destination retention/newer independent copies cannot be checked. Do not restart completed copy workers. Reopen Desktop Commander/leave V28awake and reconnect existing VPN if needed, then prioritize fresh independent recovery and physical storage-path inspection/replacement planning.
+
+User is considering licensing for~100remote company users, including Exchange Online; no purchase, migration, mail-flow or DNS change has been authorized. Existing Exchange/ESXi entitlement/compatibility, Veeam authenticated helper fix and other residual findings remain open. No new vulnerability scan was performed in this check;25November's3261/55Critical counts remain a dated observation.
+
 ## Approved test-disk cleanup and Exchange refresh — 25 November 2026, 16:50 UTC
 
 User explicitly approved removal of only the temporary24GiBTWITCH01restore-test disk. Verified exact path/25,769,803,776bytes and powered-off test UUID, detached the disk, removed only that flat file and closed its test media registration without deleting descriptors/configuration. Original21VBK/VIBfiles and private test screenshots/results remain. Free space after cleanup67,237,285,888bytes. The successful isolated boot evidence remains valid; the test VM stays off with its disk detached.
