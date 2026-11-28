@@ -1,0 +1,88 @@
+{
+  "observedUtc": "2026-11-28T02:33Z",
+  "scanner": {
+    "http": 200,
+    "totalRows": 6729,
+    "severity": {
+      "Critical": 103,
+      "High": 1904,
+      "Medium": 2670,
+      "Low": 391,
+      "unrated": 1661
+    },
+    "criticalUniqueCves": 17,
+    "criticalGroups": {
+      "kernel": 62,
+      "Exchange": 39,
+      "VeeamBaseMsiInventory": 2
+    },
+    "comparedWith": "2026-11-25T16:10:31Z",
+    "addedCriticalRows": 48,
+    "addedCriticalCves": [
+      "CVE-2026-99343",
+      "CVE-2026-99344",
+      "CVE-2026-99362",
+      "CVE-2026-99385",
+      "CVE-2026-99513",
+      "CVE-2026-99634"
+    ],
+    "removedCriticalIdentities": 0,
+    "addedRowsCondition": "Package default status",
+    "assessment": "New indexed identities, not newly installed vulnerable packages, proven exploitation or 48 distinct CVEs. No suppression. Broader inventory changes are not reconciled here."
+  },
+  "vendorReview": {
+    "observedDate": "2026-11-28",
+    "package": "linux",
+    "releases": [
+      "26.04 resolute",
+      "24.04 noble"
+    ],
+    "states": "All six pages show vulnerable for both releases. For 26.04, five list work in progress in 7.0.0-45.45; CVE-2026-99634 lists vulnerable without a released version. No released fix threshold established.",
+    "sources": [
+      "https://ubuntu.com/security/CVE-2026-99343",
+      "https://ubuntu.com/security/CVE-2026-99344",
+      "https://ubuntu.com/security/CVE-2026-99362",
+      "https://ubuntu.com/security/CVE-2026-99385",
+      "https://ubuntu.com/security/CVE-2026-99513",
+      "https://ubuntu.com/security/CVE-2026-99634"
+    ],
+    "limits": "Runtime KVM/NFS/CIFS/MPTCP feature exposure not freshly tested; vendor priority and scanner severity differ. No kernel replacement/cherry-pick attempted."
+  },
+  "storage": {
+    "failedCommands": 88,
+    "failedReads": 51,
+    "failedWrites": 35,
+    "failedBlocksRead": 7752,
+    "assessment": "Unchanged counters do not clear the dated 26 November AHCI fault. Physical root cause unresolved."
+  },
+  "recovery": {
+    "v28Online": true,
+    "freeBytes": 55018344448,
+    "exchangeRefresh25CompleteMarkerPresent": true,
+    "scope": "Retained destination markers observed; no fresh whole-file rehash or restoration. No duplicate worker started. New 26/27 November increments remain on source only in this observation.",
+    "latestSourceBackup": "2026-11-27T07:11:49Z Success",
+    "activeInstallerReturned": false
+  },
+  "health": {
+    "observedUtc": "2026-11-28T02:33:12Z",
+    "monitoringGroups": "all five healthy",
+    "veeamBackup": "Running",
+    "veeamMount": "Running"
+  },
+  "certificateWork": {
+    "completedEarlierThisThread": true,
+    "renewedManagementHosts": 4,
+    "expiresUtc": "2026-12-28",
+    "v28PublicPackageCertificates": 26,
+    "liveV28TlsChecksPassed": 7,
+    "privateKeysExported": false,
+    "alertCorrection": "Retired certificate duplicates filtered while active bindings retained; lifetime-aware threshold (6 days on 30-day leaves). Zero certificate alerts is not zero vulnerabilities."
+  },
+  "remaining": [
+    "Storage diagnosis/repair and newer independent recovery",
+    "Supported ESXi hardware/license upgrade path",
+    "Exchange licensing and pending OS maintenance",
+    "Veeam authenticated helper-appliance private fix",
+    "Vendor-pending kernel fixes, other residual findings and coverage gaps"
+  ]
+}
