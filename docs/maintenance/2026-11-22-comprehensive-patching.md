@@ -1,6 +1,23 @@
-# Comprehensive SkyGrid patching — 22–27 November 2026
+# Comprehensive SkyGrid patching — 22–28 November 2026
 
-**Status: IN PROGRESS.** This is the consolidated current report, updated 27 November at 10:28 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+**Status: IN PROGRESS.** This is the consolidated current report, updated 28 November at 02:33 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
+
+## Continuation and fresh findings — 28 November 2026, 02:33 UTC
+
+All five monitoring groups are healthy; Veeam Backup/Mount are running and no setup/msiexec process was returned on UTIL01. Latest native backup remains 27 November, completed 07:11:49 UTC with Success. No duplicate installer or recovery worker was started.
+
+**Fresh authenticated index inventory: 6,729 rows, including 103 Critical, 1,904 High, 2,670 Medium, 391 Low and 1,661 unrated.** The 103 Critical rows represent 17 CVEs: 62 kernel, 39 Exchange and two Veeam base-MSI inventory rows. Relative to the 25 November export, 48 added Critical identities all concern six kernel CVEs: 99343, 99344, 99362, 99385, 99513 and 99634 (all CVE-2026). The Exchange/Veeam Critical groups are unchanged. This is an updated finding inventory, not evidence of new package installation, exploitation or 48 distinct new vulnerabilities. The broader total-row change has not been fully reconciled; prior vendor comparisons are dated, not blanket clearance of newly indexed rows.
+
+Canonical's current generic-linux tables list both Ubuntu 24.04 and 26.04 as vulnerable for these six CVEs. Five 26.04 entries identify work in progress in 7.0.0-45.45; 99634 lists vulnerable without a released fixed version. No released fix threshold was established for these added rows. Preserve scanner and vendor severity separately; runtime KVM/NFS/CIFS/MPTCP feature exposure still needs assessment. No kernel cherry-pick, test-repository replacement, suppression or reboot was performed. Sources: [99343](https://ubuntu.com/security/CVE-2026-99343), [99344](https://ubuntu.com/security/CVE-2026-99344), [99362](https://ubuntu.com/security/CVE-2026-99362), [99385](https://ubuntu.com/security/CVE-2026-99385), [99513](https://ubuntu.com/security/CVE-2026-99513), [99634](https://ubuntu.com/security/CVE-2026-99634).
+
+Affected ESXi SSD/path counters remain **88 failed commands / 51 reads / 35 writes**, failed blocks read 7,752. This does not clear the 26 November AHCI reset/read failure. The disruptive-maintenance hold remains. Physical diagnosis/repair, exact supported ESXi hardware/license path, Exchange entitlement/pending maintenance and authenticated Veeam helper fix are still open.
+
+**V28CM02 is now online**, with 55,018,344,448 bytes free at this check. Its completed 25 November Exchange refresh marker and independent/verification manifests remain present. This is marker/metadata observation, not a new full-file hash or restore. Source now holds newer 26/27 November increments; these were not represented as independently copied. Reserve remains 30 GiB; prioritize a separate immutable Exchange refresh within available capacity, then evaluate the remaining critical chains. Inspect existing workers/locks and source backup activity before starting.
+
+Earlier user-requested work in this thread renewed four Windows management certificates through **28 December UTC**, verified fresh RDP/WinRM and DC LDAPS bindings, packaged 26 public certificates on V28CM02 and passed seven live V28 TLS tests with revocation checking. Server/CA private keys stayed on their servers. Corrected lifetime-inappropriate/retired-leaf dashboard alerts; zero certificate alerts does not imply zero vulnerabilities. V28's scoped domain DNS and CA host TCP80 rule were corrected for its current VPN address; no gateway firewall change. The portal's Network tab now has protected UniFi usage graphs above Starlink, and the user-authorized single-account password-expiry exemption was applied. These changes did not resolve the outstanding patch/lifecycle/storage findings.
+
+[Dated evidence](evidence/2026-11-28-continuation-review.json). Automation remains active because remediation is incomplete.
+
 
 ## Recovery milestone — 25 November 2026, 13:52 UTC
 
