@@ -2,6 +2,21 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 14 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## Recovery reconnected and rolling-reboot authorization — 14 December 2026, 20:27 UTC
+
+V28CM02 is online in Desktop Commander (v0.3.6), VPN **192.168.2.3**, and TCP445 to UTIL01 succeeds. C: has approximately **325.9 GB free (303.5 GiB)** before the batch. Windows reports a recent installation and the previously documented recovery folder is absent; November copy verification must not be treated as currently available independent recovery. Existing recovery recipient certificate still has its private key, and CMS decryption/authentication succeeded without exporting or displaying credentials.
+
+Started a **new seven-VM recovery batch: 28 files / 198,249,797,277 bytes (184.6 GiB)**, using the latest 14 December recovery point's Veeam storage LinkId chain back to each full backup, plus frozen VBM snapshots. Scope/order: TWITCH01, DC02, DC01, EX01, SEC01, APP01, CHATGPT01. Each selected chain was checked for missing parents/cycles and a full-backup root. Older VBM catalog entries refer to files outside this selected set; this is not a copy of all retention points. GAME01's full chain is excluded for capacity; fresh targeted world recovery and CA/EDGE/configuration recovery coverage still need verification.
+
+- Destination: `C:\ProgramData\SkyGrid\Recovery\PatchSweep-20261214` on V28CM02. Access is restricted to its current admin account, local Administrators and SYSTEM.
+- UTIL01's existing read-only recovery share still enforces SMB encryption. Extended the existing scoped transfer account's expiry by two days without changing its password or access scope. Its pre-existing recipient-encrypted credential was delivered only to protected recovery storage; no secret or CMS blob is committed.
+- Worker **17536** started **20:25:44 UTC**. Verified actual first-file growth from **4,194,304 to 71,303,168 bytes** by **20:26:49 UTC**, with an authenticated UTIL01 SMB session and source file open. **Zero completed files or chains verified at this checkpoint.**
+- Worker has a single-instance lock, resumable partial files, 30 GiB free-space reserve, manifest SHA256 pin, source size/time consistency checks, source/destination SHA256 comparison and per-VM completion markers. These are copy-integrity checks, not native restore validation. No automatic reboots are embedded in the copy worker.
+- Initial attempts failed before transferring data because of local script policy and unprivileged SMB status-query access. The reviewed script uses process-only script execution policy; machine policy was unchanged. Encryption is enforced at the verified server share. The older `error.json` at20:25:11 belongs to that failed attempt; compare timestamps with later worker/progress state before treating it as current failure.
+- Manifest SHA256: `1cace6d658815ce6795390a17b0aa2906c3726d18bd963a2112e26d81e35c58b`.
+
+**New standing user authorization:** restart any restart-flagged VM, strictly one at a time. Wait for that VM to return and verify services/dependencies before restarting another; halt the sequence after a failed health check. This does not authorize an ESXi host reboot. No VM was rebooted at this checkpoint because fresh recovery is still being established under the active storage fault. The existing four-hour continuation heartbeat was updated with the worker location, recovery gates and this authorization, and confirmed ACTIVE. Keep V28CM02 awake with its VPN and Desktop Commander connected.
+
 ## Remediation resumed — 14 December 2026, 20:15 UTC
 
 **Incomplete; disruptive maintenance remains held.** This checkpoint supersedes November “current” statements below; those sections remain dated history.
