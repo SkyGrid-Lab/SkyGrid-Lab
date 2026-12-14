@@ -1,3 +1,43 @@
+# Comprehensive SkyGrid patching — current through 14 December 2026
+
+**Status: IN PROGRESS.** Latest verified checkpoint: 14 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
+
+## Remediation resumed — 14 December 2026, 20:15 UTC
+
+**Incomplete; disruptive maintenance remains held.** This checkpoint supersedes November “current” statements below; those sections remain dated history.
+
+### Completed and verified today
+
+- Updated Microsoft Defender definitions from **1.465.81.0 to 1.465.95.0** on DC01, DC02, EX01, UTIL01 and CHATGPT01. Post-update checks show **Normal mode and real-time protection enabled on all five**. Signature cmdlets briefly returned RPC errors during the platform handover; final native status, not those transient errors, establishes completion. No reboot or protection disabling was performed.
+- Revalidated ESXi version, boot epoch, VM power/tools state, Linux runtime kernels, application containers, native backup result and authenticated Wazuh inventory. All ten expected online VMs are running; ROOTCA remains intentionally powered off.
+- Monitoring returned all five service groups healthy at 20:03 UTC. The host-observer task subsequently completed at 20:09:25 UTC with result 0; an earlier published observation was stale. Service-group health does not establish storage health or authenticated application correctness.
+- Latest **SkyGrid Nightly VM Backup** finished **14 December 07:10:58 UTC**, native state Stopped/result Success. This is job-level verification, not a fresh per-VM restore test or independent recovery copy.
+
+### Current findings and outstanding work
+
+Authenticated inventory: **19,503 finding rows (exact total), 163 Critical, 3,794 High, 5,274 Medium, 1,156 Low, 9,116 unrated**. Critical rows cover **22 distinct CVEs**: 120 kernel package rows, 39 Exchange package/language-pack rows, two Veeam base-MSI rows and two pip rows. Installed old/new kernels and multiple package identities repeat findings; these are neither 163 distinct vulnerabilities nor proof of exploitation. All eight enrolled Wazuh records are active at v4.14.10. CA01, EDGE01, CHATGPT01 and ESXi still require native/manual coverage; absent scanner findings do not clear them. Counts increased from the dated November inventory; a complete row-by-row regression and applicability reconciliation is outstanding.
+
+| Priority | Open issue | Verified state and next required step |
+| --- | --- | --- |
+| P0 | ESXi storage fault / independent recovery | ESXi 7.0.3 build 24784741 booted 11 December 23:13:29 UTC. Affected SSD/path PHYM816201EH1P9DGN currently reports **188 failed commands / 155 failed reads / 31 failed writes**. Some counters reset/decreased versus November; no lifetime delta is claimed. Physical SSD/controller/cable/power diagnosis and repair remain open. V28CM02 agent and VPN recovery path remain unavailable at this checkpoint; user is bringing it online. Revalidate destination capacity, reserve, existing workers and complete recoverable chains before new copies. Nightly copies on the affected ESXi storage are not independent protection. |
+| P1 | Linux kernel activation and remaining vendor findings | APP01/GAME01/TWITCH01 run **7.0.0-44**; SEC01/CA01 run **6.8.0-151**. All report restart required. Scanner also inventories 7.0.0-48 and 6.8.0-155; package presence does not prove activation or complete remediation. Canonical [USN-9766-1](https://ubuntu.com/security/notices/USN-9766-1), published 10 December, supplies a 26.04 generic fix at **7.0.0-48.48** and requires reboot. Reconcile every outstanding CVE/vendor threshold, refresh package candidates safely, then stage rolling activation only after recovery/storage gates. November's blanket “six fixes pending” statement is obsolete. |
+| P1 | Windows pending reboots | DC01/DC02/EX01 native build **20348.5870**, UTIL01 **26100.33822**; all four have pending reboot flags. Existing December package installations were observed, not performed today. Validate activation, AD/DNS replication and mail/backup health after controlled reboots when protected. |
+| P1 | Exchange lifecycle/licensing | Scanner retains 39 Critical rows across three CVEs and 13 package identities. Licensed supported Exchange migration/upgrade, current build/applicability reconciliation, fresh independent recovery and controlled mail maintenance remain open. No license entitlement was established or Exchange upgrade performed today. |
+| P1 | Veeam applicability/private fix | Two base-MSI Critical rows persist; distinguish native patched component versions from MSI inventory. The outstanding authenticated vendor helper/private-fix acquisition and validation remain unresolved; do not install an unverified download or suppress inventory findings without evidence. |
+| P2 | pip/ESM and user-space packages | Two Critical pip records use ESM fixed-version conditions. Verify Ubuntu Pro entitlement and supported vendor remediation; do not overwrite distribution pip through an unmanaged pip install. Cached upgrades also remain for GPG/LDAP/apt/libarchive and other packages; caches were not refreshed today, so these are not an exhaustive current candidate list. |
+| P2 | Coverage / application and exposure review | Reassess external exposure, legacy TLS, unsupported software, package applicability, certificate renewal state, authenticated application workflows and restore coverage. No new penetration-test clearance or certificate-renewal completion is claimed by this checkpoint. |
+
+Current application observations: APP01's eight expected containers are running (reported health checks healthy where configured); both GAME01 Java containers are running; TWITCH01 miners report **2.8.0** and healthy. These versions are observed drift since November, not upgrades performed today. EDGE runs 7.0.0-1016-oracle. Linux dpkg audits and failed-unit checks returned no entries on APP01/GAME01/TWITCH01/CA01/SEC01; an unattended-upgrade process exists on SEC01, so further package operations must check locks/activity first.
+
+### Recovery and execution limits
+
+No new independent copy, restore test, ESXi upgrade, kernel/Windows reboot, Exchange update, firewall/DNS change, forced package action, credential rotation or storage cleanup was performed today. Prior November independent chain verification remains historical, not a current complete copy. Next order: reconnect and verify V28CM02; protect the latest critical chains within available storage; resolve the hardware fault and supported host upgrade path; then perform protected patch/reboot batches with native and scanner validation. Licensing/vendor-only fixes and unavailable recovery capacity must remain explicit blockers. A zero-vulnerability outcome cannot be certified from this inventory.
+
+[Sanitized dated evidence](evidence/2026-12-14-remediation-resume.json).
+
+
+## Historical checkpoints
+
 # Comprehensive SkyGrid patching — 22–28 November 2026
 
 **Status: IN PROGRESS.** This is the consolidated current report, updated 28 November at 02:33 UTC. It covers SkyGrid-managed systems, including ESXI01. It does not certify zero vulnerabilities or a completed host upgrade. Observation times below distinguish completed work from current transfer activity. Earlier execution checkpoints remain in [Git history](https://github.com/SkyGrid-Lab/SkyGrid-Lab/blob/3bd18bcea0bc0742d435afa781f64375dad94ae9/docs/maintenance/2026-11-22-comprehensive-patching.md).
