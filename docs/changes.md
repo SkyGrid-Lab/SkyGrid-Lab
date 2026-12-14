@@ -1,3 +1,15 @@
+## Patching resumed — 14 December 2026, 20:15 UTC
+
+Updated Defender definitions to 1.465.95.0 on DC01/DC02/EX01/UTIL01/CHATGPT01; final checks show Normal mode and real-time protection enabled on all five. Native Windows builds are 20348.5870 (DCs/EX) and 26100.33822 (UTIL); all four await reboots. No reboot or disruptive upgrade was performed.
+
+Fresh authenticated inventory: 19,503 rows; 163 Critical across 22 CVEs, 3,794 High, 5,274 Medium, 1,156 Low and 9,116 unrated. Findings include repeated installed kernel and Exchange package identities. APP/GAME/TWITCH still run 7.0.0-44; SEC/CA run 6.8.0-151, all restart-required. Newer installed package inventory is not runtime activation. Canonical released additional fixes in December; the historical November vendor-fix status is superseded by the current report.
+
+ESXi remains 7.0.3 build24784741, boot11Dec23:13UTC. Affected path now188 failed commands/155 reads/31 writes. Counter epochs changed since November; do not subtract historical counters as lifetime deltas. Active storage fault, physical assessment/repair, supported ESXi upgrade path, Exchange entitlement/migration and Veeam vendor helper remain blockers. Latest native nightly backup succeeded14Dec07:10:58UTC, but no new independent copy or restore was verified. V28CM02 still reports offline; user is bringing it online. Inspect existing workers, capacity and recoverable chain completeness before resuming copies.
+
+All five monitoring groups returned healthy; host-observer task later returned0 at20:09UTC. Healthy service checks do not clear hardware faults. TWITCH miners observed2.8.0; this was not an upgrade performed today. No credential/private-key material committed.
+
+See the [comprehensive report](maintenance/2026-11-22-comprehensive-patching.md) and [dated evidence](maintenance/evidence/2026-12-14-remediation-resume.json) for current priorities and verification limits. Resume order: independent recovery, physical storage remediation, then protected patch/reboot batches and rescans. No vulnerability-free certification.
+
 ## Actionable iPhone push alerts — 28 November 2026, 17:49 UTC
 
 Configured ntfy delivery at the user's request; the user confirmed **subscribed and test received** on their iPhone. No subscription topic, push/read token, private key or credential blob is committed.
