@@ -2,6 +2,12 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 14 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## Recovery unavailable at status check — 14 December 2026, 23:59 UTC
+
+V28CM02's Desktop Commander agent is offline (last seen about47minutes before this check); its VPN address192.168.2.3 does not answer UTIL01's ping, and UTIL01 has no SGRecovery22 SMB sessions or open recovery files. No recovery transfer is active at the source. Destination progress/error/verification markers cannot currently be read, so the completed byte/file count is **unknown**; do not treat the184.6GiB batch as complete or blindly restart its worker after reconnection. Reconnect V28CM02, its VPN and Desktop Commander, inspect its worker and markers, then resume retained partial files without duplicating a live process.
+
+All five public monitoring groups returned healthy at23:58:51UTC; this does not clear the known ESXi storage fault. Native DC01/DC02/EX01/UTIL01 boot times remain11December, so those four have not rebooted during today's work. Standing authorization for sequential VM reboots remains valid, subject to recovery verification and health checks. No additional patch completion or fresh vulnerability count is claimed at this checkpoint.
+
 ## Recovery reconnected and rolling-reboot authorization — 14 December 2026, 20:27 UTC
 
 V28CM02 is online in Desktop Commander (v0.3.6), VPN **192.168.2.3**, and TCP445 to UTIL01 succeeds. C: has approximately **325.9 GB free (303.5 GiB)** before the batch. Windows reports a recent installation and the previously documented recovery folder is absent; November copy verification must not be treated as currently available independent recovery. Existing recovery recipient certificate still has its private key, and CMS decryption/authentication succeeded without exporting or displaying credentials.
