@@ -1,0 +1,327 @@
+{
+  "observedUtc": "2026-12-14T20:15:00Z",
+  "inventoryObserved": "2026-12-14T15:09:38.972914-05:00",
+  "total": {
+    "value": 19503,
+    "relation": "eq"
+  },
+  "aggregations": {
+    "severity": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": "-",
+          "doc_count": 9116
+        },
+        {
+          "key": "Medium",
+          "doc_count": 5274
+        },
+        {
+          "key": "High",
+          "doc_count": 3794
+        },
+        {
+          "key": "Low",
+          "doc_count": 1156
+        },
+        {
+          "key": "Critical",
+          "doc_count": 163
+        }
+      ]
+    },
+    "critical": {
+      "doc_count": 163,
+      "uniqueCVE": {
+        "value": 22
+      },
+      "packages": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "linux-image-7.0.0-44-generic",
+            "doc_count": 45
+          },
+          {
+            "key": "linux-image-7.0.0-48-generic",
+            "doc_count": 45
+          },
+          {
+            "key": "linux-image-6.8.0-151-generic",
+            "doc_count": 15
+          },
+          {
+            "key": "linux-image-6.8.0-155-generic",
+            "doc_count": 15
+          },
+          {
+            "key": "Microsoft Exchange Server",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server 2019 Cumulative Update 15",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Chinese (Simplified)",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Chinese (Traditional)",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - English",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - French",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - German",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Italian",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Japanese",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Korean",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Portuguese",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Russian",
+            "doc_count": 3
+          },
+          {
+            "key": "Microsoft Exchange Server Language Pack - Spanish",
+            "doc_count": 3
+          },
+          {
+            "key": "Veeam Backup & Replication Server",
+            "doc_count": 2
+          },
+          {
+            "key": "python3-pip",
+            "doc_count": 1
+          },
+          {
+            "key": "python3-pip-whl",
+            "doc_count": 1
+          }
+        ]
+      },
+      "agents": {
+        "doc_count_error_upper_bound": 0,
+        "sum_other_doc_count": 0,
+        "buckets": [
+          {
+            "key": "SKYGRID-EX01",
+            "doc_count": 39
+          },
+          {
+            "key": "skygrid-app01",
+            "doc_count": 31
+          },
+          {
+            "key": "skygrid-sec01",
+            "doc_count": 31
+          },
+          {
+            "key": "skygrid-game01",
+            "doc_count": 30
+          },
+          {
+            "key": "twitch01",
+            "doc_count": 30
+          },
+          {
+            "key": "SKYGRID-UTIL01",
+            "doc_count": 2
+          }
+        ]
+      }
+    },
+    "agents": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": "skygrid-app01",
+          "doc_count": 4777
+        },
+        {
+          "key": "skygrid-game01",
+          "doc_count": 4770
+        },
+        {
+          "key": "twitch01",
+          "doc_count": 4770
+        },
+        {
+          "key": "skygrid-sec01",
+          "doc_count": 4595
+        },
+        {
+          "key": "SKYGRID-EX01",
+          "doc_count": 585
+        },
+        {
+          "key": "SKYGRID-UTIL01",
+          "doc_count": 6
+        }
+      ]
+    }
+  },
+  "agents": [
+    {
+      "id": 0,
+      "name": "skygrid-sec01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 253402300799,
+      "connection_status": "active",
+      "os_name": "Ubuntu",
+      "os_version": "24.04.5 LTS"
+    },
+    {
+      "id": 1,
+      "name": "skygrid-app01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278931,
+      "connection_status": "active",
+      "os_name": "Ubuntu",
+      "os_version": "26.04.1 LTS"
+    },
+    {
+      "id": 2,
+      "name": "skygrid-game01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278928,
+      "connection_status": "active",
+      "os_name": "Ubuntu",
+      "os_version": "26.04.1 LTS"
+    },
+    {
+      "id": 3,
+      "name": "twitch01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278940,
+      "connection_status": "active",
+      "os_name": "Ubuntu",
+      "os_version": "26.04.1 LTS"
+    },
+    {
+      "id": 4,
+      "name": "SKYGRID-DC01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278941,
+      "connection_status": "active",
+      "os_name": "Microsoft Windows Server 2022 Standard",
+      "os_version": "10.0.20348.5870"
+    },
+    {
+      "id": 5,
+      "name": "SKYGRID-DC02",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278929,
+      "connection_status": "active",
+      "os_name": "Microsoft Windows Server 2022 Standard",
+      "os_version": "10.0.20348.5870"
+    },
+    {
+      "id": 6,
+      "name": "SKYGRID-EX01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278941,
+      "connection_status": "active",
+      "os_name": "Microsoft Windows Server 2022 Standard",
+      "os_version": "10.0.20348.5870"
+    },
+    {
+      "id": 7,
+      "name": "SKYGRID-UTIL01",
+      "version": "Wazuh v4.14.10",
+      "last_keepalive": 1797278935,
+      "connection_status": "active",
+      "os_name": "Microsoft Windows Server 2025 Standard",
+      "os_version": "10.0.26100.33822"
+    }
+  ],
+  "defender": [
+    {
+      "Host": "SKYGRID-DC01",
+      "Build": "20348.5870",
+      "Signature": "1.465.95.0",
+      "UpdatedUtc": "2026-12-14T13:56:20Z",
+      "Mode": "Normal",
+      "RealTimeProtection": true,
+      "RebootRequired": true
+    },
+    {
+      "Host": "SKYGRID-DC02",
+      "Build": "20348.5870",
+      "Signature": "1.465.95.0",
+      "UpdatedUtc": "2026-12-14T13:56:20Z",
+      "Mode": "Normal",
+      "RealTimeProtection": true,
+      "RebootRequired": true
+    },
+    {
+      "Host": "SKYGRID-EX01",
+      "Build": "20348.5870",
+      "Signature": "1.465.95.0",
+      "UpdatedUtc": "2026-12-14T13:56:20Z",
+      "Mode": "Normal",
+      "RealTimeProtection": true,
+      "RebootRequired": true
+    },
+    {
+      "Host": "SKYGRID-UTIL01",
+      "Build": "26100.33822",
+      "Signature": "1.465.95.0",
+      "UpdatedUtc": "2026-12-14T13:56:20Z",
+      "Mode": "Normal",
+      "RealTimeProtection": true,
+      "RebootRequired": true
+    }
+  ],
+  "chatgptDefender": {
+    "signature": "1.465.95.0",
+    "mode": "Normal",
+    "realTimeProtection": true
+  },
+  "storage": {
+    "device": "PHYM816201EH1P9DGN",
+    "failedCommands": 188,
+    "bootUtc": "2026-12-11T23:13:29.936411Z",
+    "counterEpochWarning": "Do not compare as lifetime deltas against November",
+    "failedReads": 155,
+    "esxi": "7.0.3 build 24784741",
+    "failedWrites": 31
+  },
+  "backup": {
+    "endUtc": "2026-12-14T07:10:58.867026Z",
+    "job": "SkyGrid Nightly VM Backup",
+    "independentCopyVerifiedToday": false,
+    "state": "Stopped",
+    "result": "Success"
+  },
+  "recoveryDestination": "V28CM02 offline in Desktop Commander; user bringing online",
+  "limitations": [
+    "No disruptive maintenance performed",
+    "Scanner is package inventory, not exploit validation",
+    "Fresh independent recovery and hardware assessment required"
+  ]
+}
