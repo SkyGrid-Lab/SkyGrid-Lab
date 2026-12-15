@@ -1,3 +1,9 @@
+## Daily validation — 15 December 2026, 20:08 UTC
+
+Read-only validation: authenticated Wazuh inventory remains **19,503 rows: 163 Critical across22CVEs, 3,794 High, 5,274 Medium, 1,156 Low, 9,116 unrated**. All eight enrolled agent records remain active at4.14.10; coverage/applicability limits from the14December report remain. ESXi affected-path counters remain **188 failed commands /155 reads /31 writes**; unchanged counters do not resolve the physical fault.
+
+V28CM02 remains offline (agent last seen about21hours earlier), its VPN address does not answer from UTIL01, and no recovery SMB session exists. Destination copy completion remains unknown; no duplicate worker was started. No UTIL01 setup/msiexec process was returned. All five monitoring groups returned healthy at20:07:15UTC. The15December nightly backup previously verified Success ended07:11:16UTC, but is not a fresh independent copy. No additional patch or reboot completion is claimed. Sequential reboot authorization remains in force after recovery checks; the ESXi hardware/recovery/licensing/vendor blockers remain unchanged.
+
 ## Recovery unavailable at status check — 14 December 2026, 23:59 UTC
 
 V28CM02's Desktop Commander agent is offline (last seen about47minutes before this check); its VPN address192.168.2.3 does not answer UTIL01's ping, and UTIL01 has no SGRecovery22 SMB sessions or open recovery files. No recovery transfer is active at the source. Destination progress/error/verification markers cannot currently be read, so the completed byte/file count is **unknown**; do not treat the184.6GiB batch as complete or blindly restart its worker after reconnection. Reconnect V28CM02, its VPN and Desktop Commander, inspect its worker and markers, then resume retained partial files without duplicating a live process.
