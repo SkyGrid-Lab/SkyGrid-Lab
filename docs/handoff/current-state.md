@@ -1,3 +1,9 @@
+## VPN service restart verified — 16 December 2026, 02:04 UTC
+
+User approved the native UAC prompt. V28's `vpn-service-repair.json` confirms WiFiman Desktop Service restarted successfully and returned Running at02:02:40UTC. The subsequent02:03:33UTC probe still fails TCP445 and Windows still has no tunnel IP, so the user was asked to reconnect Homelab Express after the backend restart. This does not establish a working VPN.
+
+A new finite resume watcher is active as V28 worker **748** (Desktop Commander launch22704), with `vpn-watch.json` state waiting-for-backup-port at02:03:30UTC. It invokes the locked copy-v2 worker only when the known backup endpoint is reachable. No recovery SMB session or resumed copy has been observed yet. All28 source hashes are complete; one retained9.88GB full file is independently verified, with no completed VM chain or reboot claimed. Inspect watcher/copy processes before starting anything else.
+
 ## Source checksums complete; elevated VPN repair requested — 16 December 2026, 02:02 UTC
 
 UTIL01's source-hash worker completed **all28 checksum records at01:50:49UTC**. The first9,881,124,864-byte destination full remains independently verified; the VM chain is incomplete. At02:01UTC there is no recovery SMB session, V28 has no tunnel IP/route, and a fresh TCP445 probe fails. All five monitored service groups remain healthy. The earlier finite VPN watcher timed out at01:06:35UTC without starting a copy.
