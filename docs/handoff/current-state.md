@@ -1,3 +1,15 @@
+## Reconnection and safe remediation — 16 December 2026, 00:45 UTC
+
+V28CM02's Desktop Commander agent is online again. Its **SkyGrid VPN address192.168.2.3 and route to the lab are absent**, so the user was asked to activate the existing VPN. Agent connectivity alone does not restore recovery SMB access. Old copy worker17536 exited with a network-read error at00:12UTC. Its first TWITCH full backup is retained at complete size **9,881,124,864 bytes**, but the seven-VM chain set is still incomplete.
+
+Completed a supported Defender update from **1.467.11.0 to1.467.16.0** on **DC01/DC02/EX01/UTIL01**. Native final checks show **Normal mode and real-time protection enabled on all four**. CHATGPT01 was not included in this new update batch. No VM reboot or disruptive upgrade was performed.
+
+Prepared an optimized recovery worker, `copy-v2.ps1`, in the existing protected V28 recovery directory. It passed PowerShell parsing with zero errors and uses authenticated, source-side SHA256 records rather than rereading whole source backups over the VPN. It retains the manifest pin, byte/time checks, destination hashing, reserve and single-worker lock; **it has not been launched without the VPN**. The previous worker remains available.
+
+Source hash worker **5724** is active on UTIL01, launched through its Desktop Commander process13172 after the initial WinRM-launched child did not persist. State is under `C:\ProgramData\SkyGrid\Maintenance\Recovery-20261214`; checksum records are atomically published under the encrypted read-only share's `recovery-hashes-20261214` subdirectory. First full's source checksum is published; the worker has moved to the next increment. Source files and Veeam scheduling were not modified. V28 local first-full hashing is also running (process25020); compare `first-full.local-hash.json` with the trusted `first-full.source-hash.json` before claiming independent file verification. Standalone file integrity does not establish a complete VM chain or a successful restore.
+
+Continue by reconnecting the VPN, checking both workers and source/account expiry, then resuming `copy-v2.ps1` without duplicating active work. Perform authorized rolling VM reboots only after recovery/dependency validation, one VM at a time. ESXi storage, independent recovery, Exchange/licensing and vendor-fix blockers remain open. Existing continuation automation was updated and confirmed ACTIVE.
+
 ## Daily validation — 15 December 2026, 20:08 UTC
 
 Read-only validation: authenticated Wazuh inventory remains **19,503 rows: 163 Critical across22CVEs, 3,794 High, 5,274 Medium, 1,156 Low, 9,116 unrated**. All eight enrolled agent records remain active at4.14.10; coverage/applicability limits from the14December report remain. ESXi affected-path counters remain **188 failed commands /155 reads /31 writes**; unchanged counters do not resolve the physical fault.
