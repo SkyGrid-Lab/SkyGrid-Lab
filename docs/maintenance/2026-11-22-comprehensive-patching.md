@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 16 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## VPN restored; recovery worker resumed — 16 December 2026, 02:09 UTC
+
+After the user reconnected Homelab Express, V28CM02 again has tunnel address **192.168.2.3** and a fresh TCP445 probe to UTIL01 succeeded at02:05:12UTC. UTIL01 independently confirms the scoped recovery SMB session. The missing-adapter/route blocker is resolved at this checkpoint.
+
+The finite watcher reached the endpoint at02:04:40UTC, but its nested script invocation failed before copying because the Script-scope PSDrive was not visible to a called module. Restarted `copy-v2.ps1` as its own native `powershell.exe -File` process. Current worker **16032** started **02:05:55UTC** (Desktop Commander launch18276), holds the normal single-copy lock and is actively **rehashing the retained first full locally**. Native read-transfer count reached4,961,468,051bytes in this process; `progress.json` moved to a fresh02:06:07UTC hashing state. It has not yet completed this worker's first-file pass or downloaded the next increment at this checkpoint. The earlier standalone first-full verification remains valid; no completed VM chain or restore is claimed. The02:04:44UTC PSDrive error belongs to the terminated watcher attempt, not the live16032 worker.
+
+Corrected the finite watcher's invocation to use a separate native PowerShell `-File` process for future reconnects; its PowerShell parse check returns zero errors. The current copy script/process was not replaced or duplicated. All28 source checksum records remain complete. Existing scheduled continuation was updated and confirmed ACTIVE with the restored path and current worker.
+
+Keep V28CM02 awake with WiFiman and Desktop Commander connected. Inspect actual workers/markers before resuming anything. The batch is the frozen14December recovery point, not a copy of all newer source retention points; assess required freshness before disruptive maintenance. No VM/host reboot or additional vulnerability clearance is claimed. Continue one authorized VM restart at a time only after recovery and service/dependency checks; ESXi hardware and licensing/vendor blockers remain open.
+
 ## VPN service restart verified — 16 December 2026, 02:04 UTC
 
 User approved the native UAC prompt. V28's `vpn-service-repair.json` confirms WiFiman Desktop Service restarted successfully and returned Running at02:02:40UTC. The subsequent02:03:33UTC probe still fails TCP445 and Windows still has no tunnel IP, so the user was asked to reconnect Homelab Express after the backend restart. This does not establish a working VPN.
