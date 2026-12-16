@@ -2,6 +2,12 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 16 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## Source checksums complete; elevated VPN repair requested — 16 December 2026, 02:02 UTC
+
+UTIL01's source-hash worker completed **all28 checksum records at01:50:49UTC**. The first9,881,124,864-byte destination full remains independently verified; the VM chain is incomplete. At02:01UTC there is no recovery SMB session, V28 has no tunnel IP/route, and a fresh TCP445 probe fails. All five monitored service groups remain healthy. The earlier finite VPN watcher timed out at01:06:35UTC without starting a copy.
+
+Prepared a scoped `restart-wifiman-service.ps1` in the protected V28 recovery directory and requested standard Windows UAC elevation through Desktop Commander process14232. The script restarts **only WiFiman Desktop Service**, verifies Running, and records `vpn-service-repair.json`; no VM/host reboot or gateway change is included. User was asked to approve the native prompt and reconnect Homelab Express if needed. **Elevation/service restart and restored VPN connectivity are not yet verified.** Check the prompt/process/result before repeating, then validate route/TCP445 and resume the locked copy-v2 worker. Do not restart another copy or claim a completed recovery chain.
+
 ## WiFiman mismatch and first independent file verified — 16 December 2026, 00:50 UTC
 
 User supplied a WiFiman screenshot showing Homelab Express connected. Live Windows checks nevertheless show **no tunnel adapter, no192.168.2.3 address and no route to192.168.1.0/24**, including all network compartments; TCP445 to UTIL01 fails. WiFiman GUI and daemon are running. This is a VPN client/tunnel mismatch rather than an offline Desktop Commander agent. A backend service restart was attempted but denied because the remote agent cannot control that service; no service was stopped. User was asked to disconnect/reconnect the existing Homelab Express profile.
