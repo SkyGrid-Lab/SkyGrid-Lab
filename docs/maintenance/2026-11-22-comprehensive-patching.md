@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 16 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## WiFiman mismatch and first independent file verified — 16 December 2026, 00:50 UTC
+
+User supplied a WiFiman screenshot showing Homelab Express connected. Live Windows checks nevertheless show **no tunnel adapter, no192.168.2.3 address and no route to192.168.1.0/24**, including all network compartments; TCP445 to UTIL01 fails. WiFiman GUI and daemon are running. This is a VPN client/tunnel mismatch rather than an offline Desktop Commander agent. A backend service restart was attempted but denied because the remote agent cannot control that service; no service was stopped. User was asked to disconnect/reconnect the existing Homelab Express profile.
+
+**First independent file passed verification:** TWITCH01 full `TWITCH01.1D2026-12-12T024440_5398.vbk.partial`, **9,881,124,864 bytes**, SHA256 `b95ef5b3bfa1301b277804e2301c0eb0dc0be5b11902af47ac0655372817e31e`. Trusted source hash was obtained through authenticated UTIL01 administration and matched the locally computed V28 hash. Destination `first-full.verified.json` records this at00:47:57UTC. The file remains under its partial name for the normal worker to finalize; **this is one verified file, not a complete/current VM chain or restore test**.
+
+Source hash worker5724 is still active on UTIL01; four TWITCH checksum records are published and DC02 hashing is underway. A finite, single-instance `resume-when-connected.ps1` watcher was started on V28 (Desktop Commander process22136), polling only the known backup endpoint for roughly15minutes. If reachable, it invokes the reviewed, locked `copy-v2.ps1`; otherwise it records timeout without starting a copy. Check `vpn-watch.json`, current workers and destination progress before any new launch. No copy progress beyond the verified retained full is claimed here.
+
+Extended only the existing read-only transfer account's expiry to **19December00:49:38UTC** to accommodate the long recovery batch; password, share/NTFS permissions and server-enforced encryption are unchanged. No gateway rule, public DNS, mail flow, VM reboot or ESXi host restart was changed. All five monitored service groups remain healthy at00:48:25UTC; hardware/recovery/remediation blockers remain open.
+
 ## Reconnection and safe remediation — 16 December 2026, 00:45 UTC
 
 V28CM02's Desktop Commander agent is online again. Its **SkyGrid VPN address192.168.2.3 and route to the lab are absent**, so the user was asked to activate the existing VPN. Agent connectivity alone does not restore recovery SMB access. Old copy worker17536 exited with a network-read error at00:12UTC. Its first TWITCH full backup is retained at complete size **9,881,124,864 bytes**, but the seven-VM chain set is still incomplete.
