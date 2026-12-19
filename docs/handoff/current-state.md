@@ -1,3 +1,13 @@
+## Full system check — December 19, 2026, 12:28 p.m. Eastern
+
+All five monitoring groups reported healthy. Direct tests verified AD replication for the domain partition, a mounted Exchange database with an empty transport queue, both Minecraft game ports through EDGE, both healthy Twitch containers and the Wazuh inventory. The four domain Windows guests had clear CBS and Windows Update restart flags. Today's Pelican backups passed for both worlds.
+
+The affected ESXi path remains at **24 failed commands, five reads and 17 writes** in today's boot epoch, up one command and one write from the first sample. Veeam services are now Running. The last recorded nightly VM backup is **December 15, 2:11 a.m. Eastern**. The enabled next run is December 20 at 2 a.m. Eastern. V28CM02 remains offline, its transfer account is expired, and the off-host chain set is incomplete. Renew the four management certificates before **December 27, about 8:01 p.m. Eastern**. The issuing CA is currently off.
+
+The Files hostname failed via both the LAN and public paths. The Drive URL returned HTTP 200 through EDGE, and Nextcloud 34.0.6 passed its native status check. The Wazuh index still reports **163 critical findings across 22 CVEs**. The check was read-only.
+
+[Full system check and evidence](../maintenance/2026-12-19-full-system-check.md).
+
 ## ESXi storage failures recurred after host boot — 19 December 2026, 16:55 UTC
 
 **Protect workloads and validate recovery before another disruptive change.** ESXi booted at **16:39:49 UTC** and remains **7.0.3 build 24784741**. This run did not initiate the host boot; its cause is not established. The affected SSD/path **PHYM816201EH1P9DGN** already recorded **23 failed commands, five failed reads and 16 failed writes** in the new counter epoch. At16:50:09UTC, vmkernel logs show failed READ/WRITE commands on that path and AHCI virtual resets. These are fresh errors, not a decline from the previous boot's188/155/31. Physical path diagnosis/repair remains the priority; no host reboot, storage reset or new VM restart was requested by this check.
