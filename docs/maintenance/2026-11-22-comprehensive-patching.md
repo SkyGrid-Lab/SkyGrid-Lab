@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 19 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## Used-data backups on Blue-Boi G: — December 19, 2026, 6:31 p.m. Eastern
+
+The owner selected Blue-Boi's `Games #2` SSD (`G:`, Samsung SSD 870 EVO) for the three VMs outside the nightly job and requested a copy of occupied data. The independent destination is `G:\SkyGrid-Emergency-Backup\VM-Recovery-20261219`, with restricted access and 613.17 GiB free before this batch.
+
+Veeam completed and encrypted full, compressed VM backups for CA01 and ROOTCA01. CA01's 2,710,149,120-byte archive matched its source SHA-256 on G: at 23:26:14 UTC. ROOTCA01's 972,242,944-byte archive matched at 23:31:28 UTC. The issuing CA stayed powered on and ROOTCA01 remained powered off. The new 1,030,740-byte encrypted Veeam configuration backup also matched its source on G: at 23:29:02 UTC.
+
+UTIL01's native Windows Server Backup produced a 20-file, 54,407,513,518-byte set from its system volumes. The catalog confirms EFI, C:, system state and bare-metal recovery. The source image is staged and its checksum job is running. The separate source job stages occupied files and saved ACLs from the primary `Shares`, `Installers`, `Backup` and `VeeamCatalog` directories, approximately 123 GiB. The G: copy worker waits for the approved destination-encryption step in Desktop Commander before copying the utility image or file data. Restore testing is pending.
+
+The UTIL01 data volume uses about 1,322 GiB. About 1,200 GiB consists of the existing Veeam repository and related files, which exceed G:'s capacity. The current eight-VM recovery set remains a separate verified-in-progress copy on Blue-Boi D:. The G: payload covers the Windows system and primary files with the encrypted backup catalog. The older Veeam history remains on its original storage.
+
 ## Blue-Boi recovery copy and SkyGrid alert checks — December 19, 2026, 5:28 p.m. Eastern
 
 The independent copy is running to `D:\SkyGrid-Recovery\VM-Backup-20261215` on Blue-Boi, a separate Windows computer at `192.168.1.129`. D: had 696.7 GiB free before launch. The December 15 Veeam set contains eight VM chains including GAME01, 40 files and 411,216,784,849 bytes. The source published all 40 SHA-256 records. The live copy uses the encrypted, read-only SMB share and a separate folder restricted to the destination owner, SYSTEM and Administrators. At 22:28 UTC, all five DC01 files totaling 20,118,682,620 bytes had verified, and the DC02 full was copying. The worker retains partial files and records each verified file. The copy and restore validation are pending. The next scheduled native backup is December 20 at 2 a.m. Eastern.
