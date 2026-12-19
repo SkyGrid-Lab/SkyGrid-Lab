@@ -1,3 +1,11 @@
+## Planned ESXI01 shutdown for SSD connection inspection — December 19, 2026
+
+The owner authorized a graceful shutdown to inspect the SATA connection for Intel SSD serial `PHYM816201EH1P9DGN` on ESXi path `vmhba0:C0:T1:L0`. Backup and recovery transfer checks showed no active jobs. Both Minecraft instances acknowledged their saves and exited with status 0.
+
+GAME01, TWITCH01, APP01, EX01, SEC01, UTIL01, DC02 and DC01 powered off through guest shutdown by 1:04 p.m. Eastern. Both CA guests were already off. ChatGPT01 remained online to coordinate the final handoff. The independent EDGE01 server remains online.
+
+A host-local worker was staged to shut down ChatGPT01, confirm every VM is powered off, enter maintenance mode and request ESXi power-off. It halts if a guest fails to shut down. The temporary management SSH service retains its off startup policy. The operator should verify the tower is physically off before touching a connector. After inspection and power-on, exit maintenance mode to bring the VMs back. Treat the interval as planned downtime and resume maintenance checks after the host returns.
+
 ## ATM10 updated to 8.8 — December 19, 2026, 12:43 p.m. Eastern
 
 Updated the GAME01 modded Minecraft server from ATM10 8.7 to **8.8**. CurseForge server file **10433928** matched both the publisher metadata and its available integrity hashes. The verified archive SHA-256 is `58ff45e3ae3296f84e2b3b5118ab6d2e79fe16f3db7a846ec783e4c67cc8e8ce`. [Official server release](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433928).
