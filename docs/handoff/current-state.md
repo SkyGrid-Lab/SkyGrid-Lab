@@ -1,8 +1,8 @@
-## BlueBois selected for independent recovery copies — December 19, 2026
+## Blue-Boi selected for independent recovery copies — December 19, 2026
 
-The owner selected BlueBois as the backup destination. Its host and share path or attached drive are awaiting identification. The SkyGrid inventory, domain DNS, connected and known UniFi clients, and visible volumes have no matching name. Existing Veeam backup jobs and partial copies are retained.
+The owner selected the local computer **Blue-Boi** as the backup destination. UniFi identifies the connected client at `192.168.1.129`. The backup server can reach its Windows file-sharing port. Share enumeration from ChatGPT01 returned Access denied. The backup share or local drive and an authorized access method are pending. Desktop Commander has no Blue-Boi device. Existing Veeam backup jobs and partial copies are retained.
 
-The seven-VM frozen set contains 28 source files, 28 saved checksums and 184.63 GiB. The latest successful native set, from December 15, contains eight VM chains including GAME01 and requires approximately 383 GiB before working space. Verify the BlueBois storage path, free capacity and independence from ESXI01 before transferring. Confirm destination checksums and record restore evidence before treating the copy as usable for disruptive maintenance.
+The seven-VM frozen set contains 28 source files, 28 saved checksums and 184.63 GiB. The latest successful native set, from December 15, contains eight VM chains including GAME01 and requires approximately 383 GiB before working space. Verify the Blue-Boi storage path, free capacity and independence from ESXI01 before transferring. Confirm destination checksums and record restore evidence before treating the copy as usable for disruptive maintenance.
 
 ## ESXI01 returned after graceful power-off — December 19, 2026, 4:34 p.m. Eastern
 
