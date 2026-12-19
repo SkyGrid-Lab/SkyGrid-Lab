@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 19 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## Blue-Boi recovery copy and SkyGrid alert checks — December 19, 2026, 5:26 p.m. Eastern
+
+The independent copy is running to `D:\SkyGrid-Recovery\VM-Backup-20261215` on Blue-Boi, a separate Windows computer at `192.168.1.129`. D: had 696.7 GiB free before launch. The December 15 Veeam set contains eight VM chains including GAME01, 40 files and 411,216,784,849 bytes. The source published all 40 SHA-256 records. The live copy uses the encrypted, read-only SMB share and a separate folder restricted to the destination owner, SYSTEM and Administrators. At 22:26 UTC, two files and 18,350,546,944 bytes had verified. The worker retains partial files and records each verified file. The copy and restore validation are pending. The next scheduled native backup is December 20 at 2 a.m. Eastern.
+
+Started the issuing CA01 and verified nginx, Step CA and its HTTPS health check. ROOTCA01 remains offline. The existing renewal jobs issued new management certificates on UTIL01, DC01, DC02 and EX01. All four WinRM TLS endpoints and both DC LDAPS endpoints served the January 18, 2027 leaves. Both DCs returned zero replication failures.
+
+Re-ran APP01's GRUB boot-status unit successfully once its environment file was present. Started EX01 Cloudflared and verified the process and active Exchange services. HTTPS and SMTP STARTTLS both served the existing March 12, 2027 mail certificate. Exchange IIS, internal transport and the explicitly configured receive connector use that renewed leaf. The monitoring collector now omits superseded mail leaves from forecasts while retaining active IIS bindings. EDGE confirmed the obsolete certificate alert and the Cloudflared, APP01 and CA01 alerts cleared.
+
+TWITCH01's root filesystem is in emergency read-only protection mode. Both miners pass direct Docker health checks. The alert collector's expanded Docker query encounters a damaged snapshot directory and misreports the containers as stopped. A narrower query succeeded. The collector correction was prepared and is awaiting Windows elevation. The man-db and sysstat failures, ESXI01 storage fault, stale native backup and Starlink telemetry warnings remain open. The Starlink bridge responds but receives a timeout from the dish, and UTIL01 could not reach its API port. ESXI01 still reads 37 failed commands, 27 failed reads and 8 failed writes for SSD path `PHYM816201EH1P9DGN`. Avoid disruptive filesystem or host maintenance until recovery readiness and physical storage diagnosis are verified.
+
 ## ESXI01 returned after graceful power-off — December 19, 2026, 4:34 p.m. Eastern
 
 The host worker confirmed every guest was powered off at 18:08:59 UTC and ESXi accepted the power-off at 18:09:10 UTC. Both Minecraft servers had saved and exited cleanly. ESXI01 booted at 19:14:26 UTC and is connected, out of maintenance mode, on ESXi 7.0.3 build 24784741. Nine expected guests are powered on with VMware Tools running. The two CA guests are off. The temporary ESXi SSH service is stopped and its startup policy is off.
