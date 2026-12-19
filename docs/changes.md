@@ -1,3 +1,13 @@
+## Used-data backups on Blue-Boi G: — December 19, 2026, 6:31 p.m. Eastern
+
+The owner selected Blue-Boi's `Games #2` SSD (`G:`, Samsung SSD 870 EVO) for the three VMs outside the nightly job and requested a copy of occupied data. The independent destination is `G:\SkyGrid-Emergency-Backup\VM-Recovery-20261219`, with restricted access and 613.17 GiB free before this batch.
+
+Veeam completed and encrypted full, compressed VM backups for CA01 and ROOTCA01. CA01's 2,710,149,120-byte archive matched its source SHA-256 on G: at 23:26:14 UTC. ROOTCA01's 972,242,944-byte archive matched at 23:31:28 UTC. The issuing CA stayed powered on and ROOTCA01 remained powered off. The new 1,030,740-byte encrypted Veeam configuration backup also matched its source on G: at 23:29:02 UTC.
+
+UTIL01's native Windows Server Backup produced a 20-file, 54,407,513,518-byte set from its system volumes. The catalog confirms EFI, C:, system state and bare-metal recovery. The source image is staged and its checksum job is running. The separate source job stages occupied files and saved ACLs from the primary `Shares`, `Installers`, `Backup` and `VeeamCatalog` directories, approximately 123 GiB. The G: copy worker waits for the approved destination-encryption step in Desktop Commander before copying the utility image or file data. Restore testing is pending.
+
+The UTIL01 data volume uses about 1,322 GiB. About 1,200 GiB consists of the existing Veeam repository and related files, which exceed G:'s capacity. The current eight-VM recovery set remains a separate verified-in-progress copy on Blue-Boi D:. The G: payload covers the Windows system and primary files with the encrypted backup catalog. The older Veeam history remains on its original storage.
+
 ## ESXi drive-health dashboard — December 19, 2026, 5:46 p.m. Eastern
 
 Installed **SkyGrid Drive Health** in the ChatGPT01 Start menu. The dashboard runs on `http://127.0.0.1:8766` and uses the existing local credential vault for read-only PowerCLI collection. It samples the five physical ESXi drives every five minutes while running and keeps 30 days of readings in the current user's profile. The dashboard shows drive serials, storage paths, SMART attributes, VMFS extents, and per-boot I/O counters. Counter deltas and trends distinguish a reboot from a reduction in errors. The current implementation covers ESXi physical drives.
