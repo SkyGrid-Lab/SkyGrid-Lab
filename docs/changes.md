@@ -1,3 +1,9 @@
+## ESXi drive-health dashboard — December 19, 2026, 5:46 p.m. Eastern
+
+Installed **SkyGrid Drive Health** in the ChatGPT01 Start menu. The dashboard runs on `http://127.0.0.1:8766` and uses the existing local credential vault for read-only PowerCLI collection. It samples the five physical ESXi drives every five minutes while running and keeps 30 days of readings in the current user's profile. The dashboard shows drive serials, storage paths, SMART attributes, VMFS extents, and per-boot I/O counters. Counter deltas and trends distinguish a reboot from a reduction in errors. The current implementation covers ESXi physical drives.
+
+Verified a new live reading through the browser, drive selection, SMART details, chart controls, and the narrow-screen layout. The affected `PHYM816201EH1P9DGN` drive showed 37 failed commands, 27 reads, 8 writes and 28 °C at 22:46 UTC. It is marked for review even though its reported SMART summary is OK. [Broadcom ESXCLI storage reference](https://developer.broadcom.com/xapis/esxcli-command-reference/latest/namespace/esxcli_storage.html).
+
 ## Blue-Boi recovery copy and SkyGrid alert checks — December 19, 2026, 5:28 p.m. Eastern
 
 The independent copy is running to `D:\SkyGrid-Recovery\VM-Backup-20261215` on Blue-Boi, a separate Windows computer at `192.168.1.129`. D: had 696.7 GiB free before launch. The December 15 Veeam set contains eight VM chains including GAME01, 40 files and 411,216,784,849 bytes. The source published all 40 SHA-256 records. The live copy uses the encrypted, read-only SMB share and a separate folder restricted to the destination owner, SYSTEM and Administrators. At 22:28 UTC, all five DC01 files totaling 20,118,682,620 bytes had verified, and the DC02 full was copying. The worker retains partial files and records each verified file. The copy and restore validation are pending. The next scheduled native backup is December 20 at 2 a.m. Eastern.
