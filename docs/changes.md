@@ -1,3 +1,13 @@
+## ESXI01 returned after graceful power-off — December 19, 2026, 4:34 p.m. Eastern
+
+The host worker confirmed every guest was powered off at 18:08:59 UTC and ESXi accepted the power-off at 18:09:10 UTC. Both Minecraft servers had saved and exited cleanly. ESXI01 booted at 19:14:26 UTC and is connected, out of maintenance mode, on ESXi 7.0.3 build 24784741. Nine expected guests are powered on with VMware Tools running. The two CA guests are off. The temporary ESXi SSH service is stopped and its startup policy is off.
+
+The Intel SSD `PHYM816201EH1P9DGN` (`SSDSC2KG019T7R`, `vmhba0:C0:T1:L0`) reported **37 failed commands, 27 failed reads and 8 failed writes** in the new boot. The latest matching kernel failure was at 19:31:52 UTC. The same storage path still has I/O errors. Physical inspection findings are pending. Hold additional disruptive maintenance while storage and recovery readiness are assessed.
+
+ATM10 8.8 returned on port 25565. BRC 1-27 remained stopped after the shutdown. After checking its successful Pelican backup and accepted EULA, BRC was started at 21:34:05 UTC and logged `Done`. Both Minecraft servers answered status requests from the LAN and through EDGE on their assigned ports.
+
+Directory, mail and Veeam services returned. TWITCH01 miners are healthy. The latest successful native VM backup remains December 15 at 07:11 UTC. Fresh independent copies remain blocked while V28CM02 is offline.
+
 ## Planned ESXI01 shutdown for SSD connection inspection — December 19, 2026
 
 The owner authorized a graceful shutdown to inspect the SATA connection for Intel SSD serial `PHYM816201EH1P9DGN` on ESXi path `vmhba0:C0:T1:L0`. Backup and recovery transfer checks showed no active jobs. Both Minecraft instances acknowledged their saves and exited with status 0.
