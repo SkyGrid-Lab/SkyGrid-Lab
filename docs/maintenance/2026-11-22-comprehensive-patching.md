@@ -2,6 +2,20 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 19 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## ESXI01 returned after graceful power-off — December 19, 2026, 4:34 p.m. Eastern
+
+The host worker confirmed every guest was powered off at 18:08:59 UTC and ESXi accepted the power-off at 18:09:10 UTC. Both Minecraft servers had saved and exited cleanly. ESXI01 booted at 19:14:26 UTC and is connected, out of maintenance mode, on ESXi 7.0.3 build 24784741. Nine expected guests are powered on with VMware Tools running. The two CA guests are off. The temporary ESXi SSH service is stopped and its startup policy is off.
+
+The Intel SSD `PHYM816201EH1P9DGN` (`SSDSC2KG019T7R`, `vmhba0:C0:T1:L0`) reported **37 failed commands, 27 failed reads and 8 failed writes** in the new boot. The latest matching kernel failure was at 19:31:52 UTC. The same storage path still has I/O errors. Physical inspection findings are pending. Hold additional disruptive maintenance while storage and recovery readiness are assessed.
+
+All five monitoring groups returned healthy. Both DCs report directory and DNS services running, zero failures on the queried domain replication partnerships and clear observed Windows Update restart flags. Exchange Store, Transport and IIS are running. Veeam Backup, Mount and PostgreSQL are running. Both Twitch miner containers are healthy. TWITCH01 has two failed housekeeping units (`man-db` and `sysstat-collect`) to investigate.
+
+ATM10 8.8 returned on port 25565. BRC 1-27 remained stopped after the shutdown. After checking its successful Pelican backup and accepted EULA, BRC was started at 21:34:05 UTC and logged `Done`. Both Minecraft servers answered status requests from the LAN and through EDGE on their assigned ports.
+
+The latest successful native Veeam run remains December 15 at 07:11:16 UTC with eight successful tasks. V28CM02 is offline, no recovery SMB sessions are open, and the transfer account has expired. The independent copy remains incomplete. Resume only after the storage and network path are available and the transfer account expiry is renewed.
+
+The 21:34 UTC authenticated Wazuh query returned **20,232 indexed rows**, including **197 Critical rows across 29 CVEs**, 4,342 High, 7,296 Medium, 1,651 Low, 6,741 `-` and 5 `None`. The query returned findings for six agents. These are indexed package findings, with repeats across agents and packages. Running exposure remains to be validated.
+
 ## ATM10 updated to 8.8 — December 19, 2026, 12:43 p.m. Eastern
 
 Updated the GAME01 modded Minecraft server from ATM10 8.7 to **8.8**. CurseForge server file **10433928** matched both the publisher metadata and its available integrity hashes. The verified archive SHA-256 is `58ff45e3ae3296f84e2b3b5118ab6d2e79fe16f3db7a846ec783e4c67cc8e8ce`. [Official server release](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433928).
