@@ -1,3 +1,11 @@
+## ATM10 updated to 8.8 — December 19, 2026, 12:43 p.m. Eastern
+
+Updated the GAME01 modded Minecraft server from ATM10 8.7 to **8.8**. CurseForge server file **10433928** matched both the publisher metadata and its available integrity hashes. The verified archive SHA-256 is `58ff45e3ae3296f84e2b3b5118ab6d2e79fe16f3db7a846ec783e4c67cc8e8ce`. [Official server release](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433928).
+
+Pelican backup **75** matched its recorded SHA-1 and size before maintenance. The server stopped cleanly, and the rollout copied the stopped volume before switching paths atomically. The complete 8.7 volume remains at `/var/backups/skygrid/atm10-8.8-20261219/candidate`. The rollout verified that the copied world metadata, JVM arguments, server properties, EULA and user lists matched. It installed all 468 official JARs and applied 23 upstream config and script changes. The official 8.8 defaults for Smart Pickup persistence and the first-login guide were applied while retaining other local settings. NeoForge remains **21.1.268**, and the existing launcher is in use.
+
+Minecraft opened the existing world and logged `Done` at **12:43:38 p.m. Eastern**. KubeJS loaded all 22 startup and 207 server scripts with zero reported errors or warnings. Pelican installation record **24** and the volume metadata report **8.8 installed**. ATM10 responded on port 25565 over LAN and EDGE. BRC 1-27 continued responding on port 25566 with its original container start time. ESXi path counters held at **24 failed commands, five reads and 17 writes** after the rollout. Modded clients should install the matching pack. [ATM10 8.8 client release](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859).
+
 ## Full system check — December 19, 2026, 12:28 p.m. Eastern
 
 All five monitoring groups reported healthy. Direct tests verified AD replication for the domain partition, a mounted Exchange database with an empty transport queue, both Minecraft game ports through EDGE, both healthy Twitch containers and the Wazuh inventory. The four domain Windows guests had clear CBS and Windows Update restart flags. Today's Pelican backups passed for both worlds.
