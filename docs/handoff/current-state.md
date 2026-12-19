@@ -1,3 +1,9 @@
+## ESXi drive-health dashboard — December 19, 2026, 5:46 p.m. Eastern
+
+Installed **SkyGrid Drive Health** in the ChatGPT01 Start menu. The dashboard runs on `http://127.0.0.1:8766` and uses the existing local credential vault for read-only PowerCLI collection. It samples the five physical ESXi drives every five minutes while running and keeps 30 days of readings in the current user's profile. The dashboard shows drive serials, storage paths, SMART attributes, VMFS extents, and per-boot I/O counters. Counter deltas and trends distinguish a reboot from a reduction in errors. The current implementation covers ESXi physical drives.
+
+Verified a new live reading through the browser, drive selection, SMART details, chart controls, and the narrow-screen layout. The affected `PHYM816201EH1P9DGN` drive showed 37 failed commands, 27 reads, 8 writes and 28 °C at 22:46 UTC. It is marked for review even though its reported SMART summary is OK. [Broadcom ESXCLI storage reference](https://developer.broadcom.com/xapis/esxcli-command-reference/latest/namespace/esxcli_storage.html).
+
 ## SSD connection inspection and live recheck — December 19, 2026, 5:34 p.m. Eastern
 
 The owner visually checked the SSD connections and saw no loose cables. ESXI01 still reports **37 failed commands, 27 failed reads and 8 failed writes** for `PHYM816201EH1P9DGN` in the current boot, unchanged from the prior check. The latest kernel failure matching that serial remains 19:31:52 UTC. ESXi reports SMART OK. Its available SMART fields do not include the SATA link CRC counter needed to help isolate a cable or port fault. The cause remains unresolved.
