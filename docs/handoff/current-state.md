@@ -1,3 +1,9 @@
+## SSD connection inspection and live recheck — December 19, 2026, 5:34 p.m. Eastern
+
+The owner visually checked the SSD connections and saw no loose cables. ESXI01 still reports **37 failed commands, 27 failed reads and 8 failed writes** for `PHYM816201EH1P9DGN` in the current boot, unchanged from the prior check. The latest kernel failure matching that serial remains 19:31:52 UTC. ESXi reports SMART OK. Its available SMART fields do not include the SATA link CRC counter needed to help isolate a cable or port fault. The cause remains unresolved.
+
+The drive is extent 0 of the four-drive VMFS `DATASTORE`. Keep it in place while protecting the workloads. A planned test of the same drive with a known-good data cable can isolate the cable after the independent copy and recovery checks are complete. A drive replacement requires migrating or restoring the workloads to healthy storage. The Blue-Boi copy was still active with the DC01 chain verified and DC02 copying.
+
 ## Blue-Boi recovery copy and SkyGrid alert checks — December 19, 2026, 5:28 p.m. Eastern
 
 The independent copy is running to `D:\SkyGrid-Recovery\VM-Backup-20261215` on Blue-Boi, a separate Windows computer at `192.168.1.129`. D: had 696.7 GiB free before launch. The December 15 Veeam set contains eight VM chains including GAME01, 40 files and 411,216,784,849 bytes. The source published all 40 SHA-256 records. The live copy uses the encrypted, read-only SMB share and a separate folder restricted to the destination owner, SYSTEM and Administrators. At 22:28 UTC, all five DC01 files totaling 20,118,682,620 bytes had verified, and the DC02 full was copying. The worker retains partial files and records each verified file. The copy and restore validation are pending. The next scheduled native backup is December 20 at 2 a.m. Eastern.
