@@ -1,0 +1,70 @@
+{
+  "checkpointUtc": "2026-12-19T16:54:31Z",
+  "host": {
+    "version": "ESXi 7.0.3 build 24784741",
+    "bootUtc": "2026-12-19T16:39:49.938846Z",
+    "reason": "not established; no reboot initiated by this run",
+    "storage": {
+      "device": "PHYM816201EH1P9DGN",
+      "firstSample": {
+        "failedCommands": 23,
+        "failedReads": 5,
+        "failedWrites": 16
+      },
+      "epochChanged": true,
+      "recentReadWriteFailuresAndAhciResetsUtc": "2026-12-19T16:50:09Z"
+    }
+  },
+  "vulnerabilityInventory": {
+    "observedUtc": "2026-12-19T16:51:55Z",
+    "rows": 19503,
+    "critical": 163,
+    "criticalCves": 22,
+    "high": 3794,
+    "medium": 5274,
+    "low": 1156,
+    "unrated": 9116
+  },
+  "twitchReboot": {
+    "completedUtc": "2026-12-16T03:47:47.708422Z",
+    "before": "7.0.0-44-generic",
+    "after": "7.0.0-48-generic",
+    "minersHealthyAtRebootValidation": 2,
+    "rebootFlagCleared": true,
+    "latestPostHostBootObservation": "both miners running; health checks unhealthy at 16:52 UTC"
+  },
+  "nativeGuestState": {
+    "linuxKernel48": [
+      "APP01",
+      "GAME01",
+      "TWITCH01"
+    ],
+    "dcBuild": "20348.6019",
+    "dcDirectoryAndDnsRunning": true,
+    "dc01RebootFlag": false,
+    "dc02RebootFlag": true,
+    "exchangeInformationStoreAndTransportRunning": true,
+    "exchangeObservedUtc": "2026-12-19T16:54:28Z",
+    "veeamBackupService": "StartPending",
+    "veeamMountService": "Stopped",
+    "issuingCaPower": "off",
+    "offlineRootCaPower": "off"
+  },
+  "monitoring": {
+    "observedUtc": "2026-12-19T16:53:12Z",
+    "http": 200,
+    "directory": "degraded, 1/2 reporting",
+    "mail": "no recent data",
+    "otherGroups": "healthy"
+  },
+  "recovery": {
+    "v28Agent": "offline, last seen 64 hours ago",
+    "verifiedTwitchFullBytes": 9881124864,
+    "verifiedFrozenVbmBytes": 138098,
+    "workerLastReportedErrorUtc": "2026-12-16T02:23:08Z",
+    "independentChainComplete": false,
+    "sourceChecksumFiles": 28,
+    "transferAccountExpiredUtc": "2026-12-19T00:49:38.6038065Z"
+  },
+  "disruptiveActionsThisRun": []
+}
