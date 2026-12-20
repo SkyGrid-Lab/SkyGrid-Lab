@@ -1,3 +1,11 @@
+## December 20 Blue-Boi refresh verified across all eight nightly VM chains
+
+Blue-Boi D: completed the December 20 refresh at 10:24 UTC. A follow-up audit matched all 16 destination ledger records to the frozen source proofs and current destination file sizes and timestamps. The refresh is 68,666,537,415 bytes and has no partial files. Each copied December 20 catalog links its new incremental to the four verified files in the corresponding December 15 chain. The refresh and prior chain files are retained in separate folders on D:. Together they cover APP01, ChatGPT01, DC01, DC02, EX01, GAME01, SEC01 and TWITCH01.
+
+Blue-Boi G: retains the verified full backups for CA01 and ROOTCA01 plus UTIL01 recovery material. The read-only UTIL01 content audit finished at 09:47:46 UTC. Both encrypted archives decrypted successfully and all 195 payload files matched their embedded SHA-256 records. The UTIL01 set contains a Windows system image, primary files and an encrypted Veeam configuration export. Older Veeam history remains outside the copy.
+
+All 11 current VMs have recovery material on Blue-Boi. The copy and archive-content audits are complete. An isolated full restore and boot, a UTIL01 bare-metal recovery test, and the physical ESXi storage diagnosis remain open.
+
 ## Nightly backup resumed and ESXi read errors increased — December 20, 2026, 09:38 UTC
 
 The scheduled Veeam job ran at 07:00 UTC and completed successfully at 07:27:57 UTC. All eight VM tasks succeeded, including EX01 and GAME01. The December 20 restore point adds one incremental per VM to the already verified December 15 chains. The backup-age alert cleared. The next native job is scheduled for December 21 at 07:00 UTC. UTIL01 D: had 290,842,935,296 bytes free of 2,199,005,364,224 (13.2%) and triggered the low-space warning. Existing recovery sets and retention remain in place.
