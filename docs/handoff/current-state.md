@@ -1,3 +1,9 @@
+## TWITCH01 restore completed in isolation, production blocked by VMFS I/O — December 20, 2026, 23:30 UTC
+
+Owner authorized the restore to the existing ESXi datastore. Veeam succeeded, and the isolated recovery guest passed its root write test and both miner checks. After the graceful cutover at 23:24 UTC, the original TWITCH01 VM started with the replacement disk attached. Guest Tools and production application checks then stopped completing. Treat production TWITCH01 as impaired, and the public sign-in redirect as independent of backend health.
+
+A second datastore member, Intel SSD `PHYM816200CQ1P9DGN` on `vmhba0:C0:T3:L0`, has new write failures and recurring VMFS sync timeouts. Counters are 6/3/1 for this boot. The previously affected disk ending EH1P9DGN is at 4/2/0. Hold further restores on this datastore and disruptive maintenance. Verify live domain service health given transient VMware Tools issues on UTIL01 and DC01. The original disk, the independent Blue-Boi copy and the rollback record are preserved. The new production disk is in the powered-off staging VM’s folder. Preserve that folder. Resume cutover recovery only with verified healthy storage. [Full evidence and rollback](../maintenance/2026-11-22-comprehensive-patching.md)
+
 ## TWITCH01 recovery copy verified writable — December 20, 2026, 23:03 UTC
 
 TWITCH01 stays on ESXi by the owner’s decision. Its live root still reports emergency read-only after an inode I/O failure and journal abort. Both HTTP backends answer, and Wazuh and filesystem-dependent maintenance are still impaired. The sole VMware datastore spans the affected SSD and three other extents. Hold live filesystem writes, restarts aimed solely at clearing the flag, and cutover until a healthy ESXi datastore is available.
