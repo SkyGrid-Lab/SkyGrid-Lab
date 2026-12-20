@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 20 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## December 20 Blue-Boi restore test passed for TWITCH01 — 13:45 UTC
+
+Blue-Boi's December 20 refresh folder now contains all eight Veeam catalogs with their complete five-file linked chains. The 32 parent VBK/VIB entries are NTFS hard links to the verified December 15 files on the same D: drive. Their Windows file IDs matched the originals. All eight refreshed catalogs passed the link check and the signed Veeam 12.3.2 standalone extractor enumerated every December 20 VM point successfully. The hard-linked layout shares the original bytes. It adds an import location and consumes little extra storage. The verified sets should be handled as read-only recovery sources. [Veeam standalone extraction utility](https://helpcenter.veeam.com/archive/backup/120/vsphere/extract_utility.html)
+
+The signed extractor restored TWITCH01 from its December 20 incremental and produced the complete 24 GiB disk. The original VMware descriptor is preserved. A separate VirtualBox descriptor attaches only the extracted disk on Blue-Boi. The test ran with all eight network slots disabled. The boot initially stalled in a Linux RAID module under VirtualBox's Windows hypervisor backend. The guest progressed after pause/resume and reached the Ubuntu 26.04.1 LTS console login. It then shut down through guest ACPI. Power-off was verified at 13:45:22 UTC. The restricted test folder contains the saved console evidence, extraction log and boot-test verification record. No production instance or network was touched.
+
+This is an isolated full VM extraction and console boot for TWITCH01. The other seven December 20 VM points passed the metadata check. Guest sign-in, application/service restore, the other VM boots, CA recovery, and UTIL01 bare-metal restoration remain untested. Retain the 24 GiB test disk and evidence until cleanup is authorized.
+
+The authenticated ESXi read at 13:38 UTC showed build 24784741 and the same 39 failed commands, 29 reads and eight writes on the affected SSD. The 13:35 UTC EDGE snapshot still showed the ESXi storage alert, TWITCH01 read-only root and seven failed maintenance units, SEC01 patch failure, UTIL01 low space and unavailable Starlink telemetry. The native VM backup schedule remains active. Physical storage repair and any RAID rebuild remain on hold.
+
 ## December 20 Blue-Boi refresh verified across all eight nightly VM chains
 
 Blue-Boi D: completed the December 20 refresh at 10:24 UTC. A follow-up audit matched all 16 destination ledger records to the frozen source proofs and current destination file sizes and timestamps. The refresh is 68,666,537,415 bytes and has no partial files. Each copied December 20 catalog links its new incremental to the four verified files in the corresponding December 15 chain. The refresh and prior chain files are retained in separate folders on D:. Together they cover APP01, ChatGPT01, DC01, DC02, EX01, GAME01, SEC01 and TWITCH01.
