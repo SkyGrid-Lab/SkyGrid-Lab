@@ -1,3 +1,8 @@
+## TWITCH01 recovery copy verified writable — December 20, 2026, 23:03 UTC
+
+- Checked a separate copy of the December 20 TWITCH01 disk on healthy Blue-Boi storage. Both EXT4 partitions passed, the root passed a write and readback test, and both miner data directories matched the live guest.
+- Confirmed the live root remains in emergency read-only and that ESXi has only the affected VM datastore. The owner chose to keep the VM on ESXi until healthy storage becomes available. [Recovery details](maintenance/2026-11-22-comprehensive-patching.md)
+
 ## Domain sweep and service repairs — December 20, 2026, 22:26 UTC
 
 - Added the active issuing CA to ESXi’s startup sequence and verified the existing entries, startup defaults and CA health.
