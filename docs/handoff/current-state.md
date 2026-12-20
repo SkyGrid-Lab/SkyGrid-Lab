@@ -1,3 +1,9 @@
+## TWITCH01 recovery copy verified writable — December 20, 2026, 23:03 UTC
+
+TWITCH01 stays on ESXi by the owner’s decision. Its live root still reports emergency read-only after an inode I/O failure and journal abort. Both HTTP backends answer, and Wazuh and filesystem-dependent maintenance are still impaired. The sole VMware datastore spans the affected SSD and three other extents. Hold live filesystem writes, restarts aimed solely at clearing the flag, and cutover until a healthy ESXi datastore is available.
+
+Blue-Boi is online. A separate 24 GiB working disk under `D:\SkyGrid-Recovery\TWITCH01-filesystem-check-20261220` passed both offline EXT4 checks and a verified root write. The two miner data folders matched the live guest by filename and content. The original December 20 chain and isolated console-boot evidence are preserved. Once healthy ESXi storage is available, stage an isolated restore and verify writable root, application access and Wazuh before and after planned production cutover. [Patch report](../maintenance/2026-11-22-comprehensive-patching.md)
+
 ## Domain sweep and service repairs — December 20, 2026, 22:26 UTC
 
 CA01 now has a verified ESXi startup policy at order 10 with guest shutdown. SEC01’s scheduled Linux patch playbook detects and defers a guest with a read-only root. Its check passed on APP01 and correctly deferred TWITCH01. Both remediations took effect without a restart. DC01/DC02 replication and periodic Group Policy passed, EX01 MAPI passed with an empty queue, and both Minecraft servers responded. The December 20 Veeam run completed for all eight covered VMs.
