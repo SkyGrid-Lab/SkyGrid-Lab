@@ -2,6 +2,12 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 20 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## TWITCH01 recovery copy verified writable — December 20, 2026, 23:03 UTC
+
+- **Live ESXi VM.** TWITCH01 still reports `emergency_ro` on the root EXT4 filesystem. Its boot log records an unreadable inode-table block, an aborted journal and a read-only remount. Docker and both HTTP backends answered, while Wazuh and filesystem-dependent maintenance units were failed. Its only VMDK is on the four-extent `DATASTORE`. The failed-command/read/write counters on Intel SSD `PHYM816201EH1P9DGN` remained 4/2/0 for this boot during preflight. ESXi has no separate VM datastore.
+- **Independent recovery.** Reconnected to Blue-Boi and confirmed that the December 20 TWITCH01 restore point had booted in VirtualBox with all NICs disabled. Made a separate 24 GiB working copy of its extracted disk on Blue-Boi D:. On the working copy only, both identified EXT4 partitions passed offline `e2fsck` with exit 0. A root write, sync and readback passed, followed by another clean offline root check. The two miner data directories matched the live guest by filename and SHA-256 content checks. This test did not verify miner account login, running jobs or all guest files. The working disk and verification log are in `D:\SkyGrid-Recovery\TWITCH01-filesystem-check-20261220`. The original backup chain and earlier console restore were preserved. [Ubuntu e2fsck reference](https://manpages.ubuntu.com/manpages/jammy/man8/e2fsck.8.html)
+- **Production decision.** The owner chose to keep TWITCH01 on ESXi until healthy datastore capacity is available. There was no guest restart, forced remount, production filesystem repair or network cutover. Once a healthy datastore is available, validate it and restore TWITCH01 in isolation. Recheck the files changed since the backup and ensure only one guest can claim the production address. Verify root writes, both miner services and Wazuh after the controlled cutover.
+
 ## Domain sweep and service repairs — December 20, 2026, 22:26 UTC
 
 ### Changes verified in production
