@@ -2,6 +2,18 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 20 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## Nightly backup resumed and ESXi read errors increased — December 20, 2026, 09:38 UTC
+
+The scheduled Veeam job ran at 07:00 UTC and completed successfully at 07:27:57 UTC. All eight VM tasks succeeded, including EX01 and GAME01. The December 20 restore point adds one incremental per VM to the already verified December 15 chains. The backup-age alert cleared. The next native job is scheduled for December 21 at 07:00 UTC. UTIL01 D: had 290,842,935,296 bytes free of 2,199,005,364,224 (13.2%) and triggered the low-space warning. Existing recovery sets and retention remain in place.
+
+A separate refresh is copying the eight new incrementals and eight frozen catalogs to Blue-Boi D: at `D:\SkyGrid-Recovery\VM-Backup-20261220-refresh`. The checked plan totals 68,666,537,415 bytes. The existing December 15 copies are preserved. UTIL01 worker PID 9924 publishes source checksums as it finishes hashing each file. Blue-Boi worker PID 10052 uses the existing encrypted, read-only SMB share. At 09:38:52 UTC it was copying DC01's new incremental, 1,879,048,192 of 6,766,448,640 bytes. Verify the complete ledger against the source proofs and assemble the linked chain before calling December 20 an independent restore point.
+
+An additional read-only content audit is decrypting the real UTIL01 archives on Blue-Boi G: and comparing each payload file to its embedded source hash. It streams plaintext in memory. At 09:38:51 UTC it had authenticated and read 7,516,192,784 plaintext bytes of the Windows system archive. The audit is in progress. A bare-metal recovery and isolated VM boot remain separate tests.
+
+ESXI01 reported **39 failed commands, 29 failed reads and eight failed writes**, up from 37/27/8. The latest matching vmkernel error was December 20 at 08:01:04 UTC. Host build remains 24784741. Hold discretionary restarts, filesystem repair and any datastore rebuild until the physical storage issue and recoverability are addressed.
+
+The nightly SEC01 patch service returned exit 2 because TWITCH01's read-only root prevented unattended-upgrades from opening its log. EDGE's 09:33 UTC snapshot still showed TWITCH01's read-only root and six failed housekeeping units. It showed no miner-outage or public-route alerts. The UTIL01 Starlink bridge task was running. Direct TCP to the configured dish API at 192.168.100.1:9200 failed from UTIL01 and Windows selected the UniFi default route. Dish reachability remains open.
+
 ## Blue-Boi recovery copies verified — December 20, 2026, 05:36 UTC
 
 Blue-Boi D: completed the independent Veeam copy at 04:17:21 UTC. The follow-up audit matched all 40 destination files and ledger records against 40 frozen source checksum records and current destination sizes and timestamps. Total: 411,216,784,849 bytes. Each of the eight copied catalogs links three incrementals back to its full backup, with a December 15 restore point. Coverage includes DC01, DC02, EX01, APP01, SEC01, TWITCH01, ChatGPT01 and GAME01. No partial files remain. The older transfer error marker predates the completed copy.
