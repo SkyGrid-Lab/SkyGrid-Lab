@@ -1,3 +1,8 @@
+## TWITCH01 restore completed in isolation, production blocked by VMFS I/O — December 20, 2026, 23:30 UTC
+
+- Restored the December 20 point to the existing ESXi datastore on a separate thin disk. The isolated guest passed a persisted root write test and both local miner checks.
+- Gracefully shut down the original guest, preserved its original disk, and attached the restored disk to the original VM. Production did not pass validation. A second SSD showed failed writes and the datastore logged repeated sync timeouts. Further work on this storage is on hold. [Full evidence and rollback](maintenance/2026-11-22-comprehensive-patching.md)
+
 ## TWITCH01 recovery copy verified writable — December 20, 2026, 23:03 UTC
 
 - Checked a separate copy of the December 20 TWITCH01 disk on healthy Blue-Boi storage. Both EXT4 partitions passed, the root passed a write and readback test, and both miner data directories matched the live guest.
