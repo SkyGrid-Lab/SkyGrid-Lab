@@ -1,3 +1,15 @@
+## Blue-Boi recovery copies verified — December 20, 2026, 05:36 UTC
+
+Blue-Boi D: completed the independent Veeam copy at 04:17:21 UTC. The follow-up audit matched all 40 destination files and ledger records against 40 frozen source checksum records and current destination sizes and timestamps. Total: 411,216,784,849 bytes. Each of the eight copied catalogs links three incrementals back to its full backup, with a December 15 restore point. Coverage includes DC01, DC02, EX01, APP01, SEC01, TWITCH01, ChatGPT01 and GAME01. No partial files remain. The older transfer error marker predates the completed copy.
+
+Blue-Boi G: completed the encrypted UTIL01 transfer at 03:59:52 UTC. Both archive SHA-256 records and on-disk sizes matched the source manifests. The system archive contains 20 source files and 54,407,513,518 source bytes. The primary-data archive contains 175 source files and 132,321,506,369 source bytes, including ACL exports. The encrypted CA01 and ROOTCA01 full backups and UTIL01 Veeam configuration archive also have verified records on G:. The recovery instructions and certificate-wrapped envelope are present, and the small decryption test passed previously. The older 1.2 TiB Veeam history remains outside this copy.
+
+This checkpoint verifies file integrity and the copied catalog links. Full VM restoration, UTIL01 bare-metal and primary-data restoration, and coverage of changes since the December 15 VM points are still pending. The normal Veeam job was idle and scheduled for 07:00 UTC. Its latest confirmed success was December 15 at 07:11 UTC. Both independent transfer workers exited and UTIL01 showed no active recovery-account SMB session.
+
+ESXI01 remained on 7.0.3 build 24784741. The affected SATA path was steady at 37 failed commands, 27 failed reads and eight failed writes. The latest matching vmkernel entry remains December 19 at 19:31:52 UTC. The live datastore used about 2,014 GiB. The active EDGE timer recorded eight alerts: the ESXi storage fault, TWITCH01's read-only root and four failed housekeeping units, old nightly backup, and unreachable Starlink telemetry. No public-route or miner-outage alert appeared in that snapshot.
+
+Keep host upgrades, guest filesystem repair and any RAID initialization on hold pending physical storage diagnosis, isolated restore validation and recovery-point review. The proposed RAID 10 rebuild requires explicit approval before any existing datastore member is initialized. Keep the Samsung ESXi boot SSD separate if that plan goes ahead.
+
 ## Blue-Boi verification checkpoint — December 19, 2026, 8:37 p.m. Eastern
 
 UTIL01 produced both encrypted archives. `UTIL01-System.tar.age` (54,420,841,867 bytes) matched its source SHA-256 on G: at 01:37:34 UTC on December 20. `UTIL01-PrimaryFiles.tar.age` (132,354,190,955 bytes) started copying next. The independently verified Windows image and Veeam configuration archives are available. The primary data copy and a complete restore test remain pending.
