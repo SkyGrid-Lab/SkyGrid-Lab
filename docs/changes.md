@@ -1,3 +1,9 @@
+## Domain sweep and service repairs — December 20, 2026, 22:26 UTC
+
+- Added the active issuing CA to ESXi’s startup sequence and verified the existing entries, startup defaults and CA health.
+- Added a read-only-root check to SEC01’s scheduled Linux playbook. Verified that the writable APP01 passes and TWITCH01 is deferred without failing other guests. See [the patch report](maintenance/2026-11-22-comprehensive-patching.md) for the rollback file and verification.
+- Verified domain replication and recovered Group Policy, Exchange mailbox access, the Minecraft endpoints, the latest Veeam job, and the running Veeam binaries. Recorded the still-open SSD, TWITCH01, backup capacity, patch and Starlink issues in the patch report.
+
 ## ESXi post-reboot service verification — December 20, 2026, 22:10 UTC
 
 ESXI01 booted at 21:39:45 UTC and is connected on 7.0.3 build 24784741. The onboard controller is now enumerated as Wellsburg RAID Controller with the `vmw_ahci` driver. ESXi still mounts the same four Intel SSDs as separate VMFS extents. There is no evidence that an Intel RAID virtual disk replaced the production datastore. This check made no BIOS or storage configuration changes. The affected SSD was at 4 failed commands, 2 failed reads and 0 failed writes in the new boot epoch. The earlier 41/29/10 counts belong to the preceding boot and the storage incident remains open.
