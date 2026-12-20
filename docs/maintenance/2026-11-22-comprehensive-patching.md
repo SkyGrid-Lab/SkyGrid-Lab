@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 20 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## ESXi post-reboot service verification — December 20, 2026, 22:10 UTC
+
+ESXI01 booted at 21:39:45 UTC and is connected on 7.0.3 build 24784741. The onboard controller is now enumerated as Wellsburg RAID Controller with the `vmw_ahci` driver. ESXi still mounts the same four Intel SSDs as separate VMFS extents. There is no evidence that an Intel RAID virtual disk replaced the production datastore. This check made no BIOS or storage configuration changes. The affected SSD was at 4 failed commands, 2 failed reads and 0 failed writes in the new boot epoch. The earlier 41/29/10 counts belong to the preceding boot and the storage incident remains open.
+
+TWITCH01 started at 21:46 UTC. Docker and both miner containers are running. Both backend status requests returned HTTP 200 with `Login required` and `Initializing...`. The app is reachable and mining activity is unverified. The guest still recorded EXT4 inode I/O, journal-abort and read-only remount errors in the new boot, and its Wazuh agent remains failed. Hold changes that write to the affected filesystem. The independent TWITCH01 console restore remains available.
+
+CA01 was powered off following the host reboot and has no ESXi autostart entry. With host preflight clear, started only the issuing CA at 22:09:19 UTC and verified Step CA HTTPS health and active Step CA/nginx units. The next EDGE snapshot dropped the CA01 outage alert. ROOTCA01 remains intentionally powered off. Both DCs reported DNS and AD running, with zero replication failures. Exchange's database was mounted, MAPI passed, and its transport queue was empty. Both Minecraft routes returned status.
+
+The native Veeam job is idle and scheduled for December 21 at 07:00 UTC. UTIL01 D: remains at about 13.2% free. The temporary Blue-Boi recovery account reached its configured expiry at 22:09:53 UTC with no active sessions. No extension was made. The RAID trial still requires physical confirmation of blank test disks and boot media, and the verified production VMFS extents and Samsung boot disk remain the rollback path.
+
 ## TWITCH01 miner outage verified — December 20, 2026, 17:38 UTC
 
 The live TWITCH01 VM is powered on. The guest's current boot started around 16:00 UTC. The guest recorded EXT4 directory checksum and buffer I/O errors, an aborted journal, and a read-only remount around 16:00:37 UTC. Docker and its socket are failed. Docker's startup log reports that the daemon could not change permissions on its data directory because the filesystem is read-only. Containerd is retrying and Wazuh Agent is failed. Direct connections to both miner backend ports failed. This is an actual miner outage. Earlier reports that both miners were healthy no longer describe the live guest.
