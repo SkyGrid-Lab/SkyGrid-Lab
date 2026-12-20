@@ -1,3 +1,11 @@
+## Blue-Boi verification checkpoint — December 19, 2026, 8:37 p.m. Eastern
+
+UTIL01 produced both encrypted archives. `UTIL01-System.tar.age` (54,420,841,867 bytes) matched its source SHA-256 on G: at 01:37:34 UTC on December 20. `UTIL01-PrimaryFiles.tar.age` (132,354,190,955 bytes) started copying next. The independently verified Windows image and Veeam configuration archives are available. The primary data copy and a complete restore test remain pending.
+
+The separate D: recovery set has 35 verified files totaling 210,206,693,372 bytes. The complete linked chains for DC01, DC02, EX01, APP01, SEC01, TWITCH01 and ChatGPT01 are verified. GAME01 is the final chain. Its full file was copying, with 47,445,966,848 of 166,024,544,256 bytes transferred at 01:37 UTC. Both Blue-Boi workers remained active. The native Veeam nightly job was idle and enabled for 2 a.m. Eastern. Its latest completed success remains December 15 at 07:11 UTC.
+
+ESXi's affected SSD stayed at 37 failed commands, 27 failed reads and eight failed writes in the current boot epoch. The last matching kernel error remains 19:31:52 UTC on December 19. All five public monitoring groups passed. The current EDGE alerts still report the physical storage fault, TWITCH01 read-only protection with two failed housekeeping units, unreachable Starlink telemetry and the native backup age. The two false miner-outage alerts remain cleared.
+
 ## UTIL01 encrypted archive transfer — December 19, 2026, 7:12 p.m. Eastern
 
 Desktop Commander rejected the approved `cipher` command under its device blocklist. The original idle transfer worker was retired. UTIL01 now creates encrypted `age` archives on the source and Blue-Boi pulls the ciphertext over the existing encrypted, read-only recovery share. The verified Windows amd64 release is age 1.4.0. [Official age release](https://github.com/FiloSottile/age/releases/tag/v1.4.0).
