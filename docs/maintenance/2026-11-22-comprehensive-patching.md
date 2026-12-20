@@ -2,6 +2,16 @@
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 19 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
+## UTIL01 encrypted archive transfer — December 19, 2026, 7:12 p.m. Eastern
+
+Desktop Commander rejected the approved `cipher` command under its device blocklist. The original idle transfer worker was retired. UTIL01 now creates encrypted `age` archives on the source and Blue-Boi pulls the ciphertext over the existing encrypted, read-only recovery share. The verified Windows amd64 release is age 1.4.0. [Official age release](https://github.com/FiloSottile/age/releases/tag/v1.4.0).
+
+The Windows system image contains 20 files and 54,407,513,518 bytes. The primary D: stage contains 175 files and 132,321,506,369 bytes, including four saved ACL exports. Long-path validation matched the Robocopy staging logs and accepted paths through 294 characters. The original `files-status.json` error is superseded by the successful archive preflight. Older Veeam history remains a separate capacity-dependent recovery scope.
+
+Source task `SkyGrid UTIL01 Encrypted Archives 20261219` was processing `UTIL01-System.tar.age` at 00:12 UTC. `archive-status.json` is under `C:\ProgramData\SkyGrid\Maintenance\UTIL01-System-Recovery-20261219` on UTIL01. Blue-Boi worker 28264 is active. It waits for source checksums and copies each completed archive to `G:\SkyGrid-Emergency-Backup\VM-Recovery-20261219\UTIL01-Archives`. Check `.util-archive-copy\status.json` and the per-archive verified records in the parent backup folder. The existing G: CA01, ROOTCA01 and Veeam configuration checksums remain verified. The independent eight-VM copy to D: is still active.
+
+The archive identity is saved only in a CMS envelope for the Blue-Boi account's recovery certificate and the existing offline recovery certificate. Blue-Boi successfully decrypted the test file with the portable recovery tool. Recovery instructions are alongside the envelope. The two large archive transfers and a full VM restore are pending.
+
 ## Used-data backups on Blue-Boi G: — December 19, 2026, 6:31 p.m. Eastern
 
 The owner selected Blue-Boi's `Games #2` SSD (`G:`, Samsung SSD 870 EVO) for the three VMs outside the nightly job and requested a copy of occupied data. The independent destination is `G:\SkyGrid-Emergency-Backup\VM-Recovery-20261219`, with restricted access and 613.17 GiB free before this batch.
