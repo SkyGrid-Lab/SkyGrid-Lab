@@ -12,7 +12,7 @@ An additional read-only content audit is decrypting the real UTIL01 archives on 
 
 ESXI01 reported **39 failed commands, 29 failed reads and eight failed writes**, up from 37/27/8. The latest matching vmkernel error was December 20 at 08:01:04 UTC. Host build remains 24784741. Hold discretionary restarts, filesystem repair and any datastore rebuild until the physical storage issue and recoverability are addressed.
 
-The nightly SEC01 patch service returned exit 2 because TWITCH01's read-only root prevented unattended-upgrades from opening its log. EDGE's 09:33 UTC snapshot still showed TWITCH01's read-only root and six failed housekeeping units. It showed no miner-outage or public-route alerts. The UTIL01 Starlink bridge task was running. Direct TCP to the configured dish API at 192.168.100.1:9200 failed from UTIL01 and Windows selected the UniFi default route. Dish reachability remains open.
+The scheduled SEC01 patch service returned exit 2 because TWITCH01's read-only root prevented unattended-upgrades from opening its log. EDGE's 09:33 UTC snapshot still showed TWITCH01's read-only root and six failed housekeeping units. It showed no miner-outage or public-route alerts. The UTIL01 Starlink bridge task was running. Direct TCP to the configured dish API at 192.168.100.1:9200 failed from UTIL01 and Windows selected the UniFi default route. Dish reachability remains open.
 
 ## Blue-Boi recovery copies verified — December 20, 2026, 05:36 UTC
 
