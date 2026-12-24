@@ -3,6 +3,15 @@
 **Status: IN PROGRESS.** Latest verified checkpoint: 24 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
 
 
+
+## SaveDaWorld copies resumed; newer world data protected — December 24, 2026
+
+The original transfer recovered from an unexpected UTIL01 crash. At 08:25 UTC, at least 48 original files / 446.49 GB had complete verified receipts; the 246-file / 670.3 GB baseline is still incomplete. All 198 supplemental source files now pass read-access preflight. Do not restart obsolete copy workers or treat the old 04:05 incomplete marker as current failure.
+
+Both Minecraft application archives and a consistent Panel/configuration archive are independently encrypted, decrypted and hash-verified on SaveDaWorld. Current UTIL01 primary-file differences and ACL metadata are also encrypted and verified, with the unchanged-file reuse limitation recorded. Current ROOTCA01 cold export passed reconstruction/import and isolated OS boot. TWITCH01 passed a fresh full extraction, isolated console boot and graceful test shutdown; DC02 full extraction passed and its boot test is being prepared. These results do not establish complete current domain recovery.
+
+**Do not delete or initialize the datastore.** Current AD/Exchange/other VM system state, final data cutoff, broader restore tests and UTIL01 bare-metal recovery remain open. Older repository history beyond the selected chains is not yet copied. Exchange has a confirmed address conflict; the original storage I/O faults remain unresolved. Production VM shutdown has not started. Native Veeam scheduling remains paused during this work. See [the current migration checkpoint](2026-12-24-raid5-migration.md) for exact processes, evidence, scope and remaining work.
+
 ## SaveDaWorld recovery and RAID 5 preparation — December 24, 2026
 
 The owner supplied V28CM02's SaveDaWorld F: drive and authorized backup validation followed by sequential graceful shutdown of every VM for migration to the installed MegaRAID 9341-8i. The owner explicitly requires preservation of changes after December 20 before datastore deletion. The existing recovery points are December 19–20 and are copying independently; they do not satisfy the current-data requirement by themselves.
