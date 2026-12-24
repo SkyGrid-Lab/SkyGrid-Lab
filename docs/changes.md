@@ -1,3 +1,11 @@
+## SaveDaWorld recovery and RAID 5 preparation — December 24, 2026
+
+The owner supplied V28CM02's SaveDaWorld F: drive and authorized backup validation followed by sequential graceful shutdown of every VM for migration to the installed MegaRAID 9341-8i. The owner explicitly requires preservation of changes after December 20 before datastore deletion. The existing recovery points are December 19–20 and are copying independently; they do not satisfy the current-data requirement by themselves.
+
+The copy plan covers all 11 VM roles in 246 files / 670.3 GB, with chunk decryption and integrity checks. At 03:53 UTC, 18 files / 66.6 GB had passed; the transfer remains in progress. Today's ESXi configuration export and independent V28 management login passed actual verification. TWITCH01's reconstructed chain matched its source hashes and enumerated correctly; full extraction and broader restore tests remain pending. The nightly Veeam schedule was paused while idle to prevent overlap. Re-enable after recovery and repository validation.
+
+ESXi booted independently at 02:39:41 UTC. Current kernel storage timeouts and faults on two original datastore paths remain unresolved. The hardware RAID controller is recognized by lsi_mr3 but currently has no drives attached. No VM was shut down by this work, no datastore was deleted and no array initialized. Preserve the Samsung boot SSD, both TWITCH01 disks and all Blue-Boi recovery material. Read [the current recovery and migration runbook](maintenance/2026-12-24-raid5-migration.md) before acting; it supersedes earlier RAID 10/onboard-trial assumptions for the owner's selected RAID 5 migration.
+
 ## TWITCH01 restore completed in isolation, production blocked by VMFS I/O — December 20, 2026, 23:30 UTC
 
 - Restored the December 20 point to the existing ESXi datastore on a separate thin disk. The isolated guest passed a persisted root write test and both local miner checks.
