@@ -4,6 +4,15 @@
 
 
 
+
+## Minecraft archive tests passed; domain recovery remains in progress — December 24, 2026
+
+The current ATM10 and BRC archives passed full archive reads and primary world metadata checks at 08:37 UTC. The configuration archive passed its SQLite header check and matches the source database that passed integrity_check. All three files match the independently decrypted SaveDaWorld payloads. This is not a Minecraft server boot test or final data cutoff.
+
+The current ROOTCA01 cold export also completed reconstruction, native import, isolated OS boot and verified graceful test power-off. DC02's full native extraction passed; its isolated Windows boot remains under observation after correcting the test platform's EFI/display settings. All production guests remain in their prior power states: ten on, ROOTCA01 intentionally off. Current Exchange still reports its APIPA address.
+
+At 08:50 UTC, 46 of 48 core-chain files / 451.89 GB had verified receipts; supplemental recovery is still pending. The migration gate remains closed while copying, remaining recovery tests and newer domain/system state preservation continue. Do not move cables or initialize drives yet. [Recovery details](2026-12-24-raid5-migration.md)
+
 ## SaveDaWorld copies resumed; newer world data protected — December 24, 2026
 
 The original transfer recovered from an unexpected UTIL01 crash. At 08:25 UTC, at least 48 original files / 446.49 GB had complete verified receipts; the 246-file / 670.3 GB baseline is still incomplete. All 198 supplemental source files now pass read-access preflight. Do not restart obsolete copy workers or treat the old 04:05 incomplete marker as current failure.
