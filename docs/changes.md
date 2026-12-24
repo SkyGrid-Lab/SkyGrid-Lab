@@ -1,3 +1,17 @@
+## Core chains verified and current issuing-CA data protected — December 24, 2026, 09:26 UTC
+
+All 48 selected core Veeam files / 479,882,515,911 bytes now have matching complete receipts on SaveDaWorld. The aggregate check compared every receipt's name, size and source/gold hash; each receipt records the copier's completed decryption/hash verification. This aggregate check was not another full content reread. Evidence: core-48-coverage-20261224.json. This covers eight native VM chains through December 20, not all 246 baseline files or current domain state.
+
+Supplement copying is active under child PID 14216 and supervisor 14228. At 09:25 UTC, 32,212,254,720 of 54,309,945,344 bytes of UTIL01's main system-image VHDX had transferred with verified encrypted chunks; four preceding supplement files were complete. Original core PID 11428 has finished. Preserve the worker lock and do not restart obsolete workers. The remaining supplemental primary data and system-image metadata are still pending.
+
+Issuing CA01 now has a current consistent PKI-data archive from 09:22 UTC. Gracefully stopped only skygrid-step-ca while archiving the complete /etc/skygrid-pki tree, including BadgerDB and keys, plus nginx and its service unit; restarted the service in a finally block. The first immediate health probe raced listener startup; follow-up health passed with hostname and CA validation. At 09:24 UTC, SaveDaWorld's encrypted CMS payload was actually decrypted, matched the source SHA-256 and size (1,358,852 bytes), and passed a 43-member archive listing. Evidence: CA01-current-pki-verified.json and CA01-current-pki-source.json. This protects current PKI data, not a complete current CA guest OS or a final issuance cutoff. No private material was added to Git.
+
+CA's configured FQDN currently resolves to 192.168.1.176, while the VM reports 192.168.1.177; the FQDN route refused connections. Local health was verified with a per-process curl hostname-to-loopback override and strict certificate checks. No DNS or certificate configuration was changed. Diagnose the address discrepancy before declaring the public CA route healthy.
+
+DC02's isolated Windows test remained at the boot spinner with a detectable WinNT kernel; it has not reached sign-in. ACPI did not finish its shutdown. Saved the disposable, network-disconnected test successfully, retaining its disk/snapshot. This is not a production shutdown or proof that the backup is corrupt. A blocked stream-clone process was cancelled by exact command identity; a fresh clone of the saved test's immutable parent is being prepared for additional recovery work. Do not repeat conversion or delete the native archives.
+
+Migration remains blocked on the remaining baseline copies/tests, newer system/domain state, detached original Twitch disk, repository-history scope and final write cutoff. Production VM shutdown has not started. Do not move cables, delete the datastore or initialize an array yet.
+
 ## Minecraft archive tests passed; domain recovery remains in progress — December 24, 2026
 
 The current ATM10 and BRC archives passed full archive reads and primary world metadata checks at 08:37 UTC. The configuration archive passed its SQLite header check and matches the source database that passed integrity_check. All three files match the independently decrypted SaveDaWorld payloads. This is not a Minecraft server boot test or final data cutoff.
