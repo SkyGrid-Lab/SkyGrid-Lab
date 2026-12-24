@@ -1,3 +1,31 @@
+## Current TWITCH backup verified; APP cold capture started — December 24, 2026, 14:50 UTC
+
+TWITCH01's current cold native set completed at **14:23:47 UTC**: four files / **11,564,831,759 bytes** passed encryption, actual independent decryption and whole-file hash checks on SaveDaWorld. Source cutoff was its verified graceful power-off at 13:47:00 UTC; production remains off and its configuration was unchanged. Native installation media were omitted. Evidence: TWITCH01-current-cold-verified.json and current-twitch-cold-plan.json. Added that plan to Restore-SaveDaWorld.ps1, preserving the preceding helper. Current-set OS boot remains untested; its older December 20 set has independent full extraction, isolated Ubuntu login and graceful test-off evidence. The original detached Twitch disk payload is still not included.
+
+APP01 was gracefully shut down and **verified off at 14:46:36 UTC**, after confirming the earlier three guests off and TWITCH's current copy complete. Worker **RDC 15828**, native-app-current-backup.ps1, is exporting its single attached disk to protected V28 staging; received 1,287,461,146 bytes at 14:47:27 UTC. Work: Current-APP01-Cold-Native, including preflight.json/shutdown.json/status.json/error.json/complete.json. This is not a completed independent APP backup. Its byte cap is 69,764,167,991, derived from the live committed footprint plus 1 GiB; the disk's logical capacity is 200 GiB. Preflight reserved remaining existing Windows staging, 3 GiB processing margin, 10 GiB C: reserve and additional F: space. A cap, reserve or transport failure aborts only the read-only export and preserves source/partial data. No live snapshots or Veeam job changes were introduced.
+
+Freed **57,945,893,664 bytes** of exact own regenerated/cancelled test material at 14:41 UTC: five already-reconstructable DC02 chain files, the new TWITCH test's extracted flat file, and cancelled export payloads. Independent F: receipts, retained compact VDIs/saved VM/boot evidence, exact paths/sizes, media registry and inactive-process guards passed. Retained all production originals, legacy C: recovery material, source repository, F: payloads and Blue-Boi sets. Evidence: temporary-staging-cleanup-20261224-1442.json. C: free space rose from 32.0 GB to 89.95 GB before APP capture; F: had 1.296 TB free.
+
+The existing isolated UTIL01 COPY /V batch is still working on the main system-image member. Native virtual-disk counters at 14:45–14:47 show staging-disk rereads increasing from 13.15 to 13.90 GB and optical reads increasing correspondingly; the already-written 54.42 GB is being reread. Do not infer a stall from unchanged open-file size, a still main-member console line or lack of new writes. Do not restart/reformat the batch or type into its console. The twenty-file staging marker, readable catalog and actual bare-metal restore are **not yet passed**. No system recovery command has been issued.
+
+| VM | Newest protected recovery data on SaveDaWorld | Verification / current work |
+| --- | --- | --- |
+| ROOTCA01 | Current cold VM | Independent roundtrip, isolated OS boot and graceful test-off passed; production off |
+| CA01 | Current cold VM, 13:11 UTC cutoff | Independent roundtrip, isolated Ubuntu login and graceful test-off passed; production off |
+| TWITCH01 | Current cold VM, 13:47 UTC cutoff | Independent decryption/hashes passed; current-set OS boot pending; production off |
+| APP01 | December 20 baseline | Current 14:46 UTC cold export in progress; production off |
+| GAME01 | December 20 VM plus 04:03 ATM, 04:22 BRC and panel/config archives | Current application archives verified; final cutoff/full current OS still open |
+| UTIL01 | December 19 system image/primary baseline plus current primary delta/ACLs | Twenty image files reconstructed/hash-verified; isolated staging in progress; current C:/system still open |
+| DC02 | December 20 baseline | Full native extraction and compact disk passed; Windows sign-in and current capture remain open |
+| DC01 | December 20 baseline | Independent baseline integrity passed; current capture still open |
+| EX01 | December 20 baseline | Independent baseline integrity passed; current capture still open; source reports APIPA |
+| SEC01 | December 20 baseline | Independent baseline integrity passed; current capture still open |
+| ChatGPT01 | December 20 baseline | Independent baseline integrity passed; current capture and independent control handoff still open |
+
+All 246 baseline files / 670,294,958,602 bytes remain verified. At 14:47 UTC CA01, ROOTCA01, TWITCH01 and APP01 were off; the other seven production guests remained on. APP's applications/public transit are unavailable while it is off. Keep UTIL01, directory services and the current Codex workstation available until their dependent work finishes.
+
+**The datastore is not ready for deletion, RAID initialization or cable movement.** Remaining work includes the captures above, final GAME/primary-file cutoffs, detached original Twitch payload, approximately 876 GB of older repository history/capacity scope and stated restore limits. Preserve every source/original while completing this work. No host reboot, firmware flash, array creation or datastore deletion occurred.
+
 ## Sequential shutdown and current TWITCH capture — December 24, 2026, 14:02 UTC
 
 All 246 baseline files / 670,294,958,602 bytes remain independently verified on SaveDaWorld at their December 19–20 recovery points. Current CA01 passed isolated Ubuntu boot and verified ACPI test power-off at 13:36:22 UTC. Removed only its four regenerated test-Media files / 2,797,219,934 bytes after exact path, current hashes, retained independent receipts and test-off/detached checks. The original private native export, imported test VM and all encrypted F: payloads remain. Evidence: CA01-current-temporary-media-cleanup.json.
