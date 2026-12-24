@@ -1,3 +1,15 @@
+## SEC verified; DC02 recovery started — December 24, 2026, 18:48 UTC
+
+SEC01's current independent recovery set passed at **18:34:33 UTC**: four native files / **12,860,608,229 bytes**, cutoff **18:09:21 UTC**, actual SaveDaWorld decryption and whole-file hash checks. Source configuration stayed unchanged and production remains off. Current SEC OS/application boot remains pending. Evidence: SEC01-current-cold-verified.json and current-sec-cold-plan.json. Added SEC's plan to Restore-SaveDaWorld.ps1, retaining the preceding helper. Worker RDC13656 exited0; do not restart it.
+
+**Five current sets are independently verified**: ROOTCA, CA, TWITCH, APP and SEC. All eleven older baseline roles remain separately verified. The visible V28 ETA window (PID6056) correctly reports5/11 and passed SEC checks; it remains read-only.
+
+Started **one DC02 coordinator, RDC16644 at18:45 UTC**, private queue-dc02-current-stream.ps1. Its dependency gate passed: SEC recovery complete, baseline DC02 receipts, and fresh18:36 AD inbound replication observations for both DCs (Domain/Configuration/Schema, zero failures/stale rows). It keeps DC01, UTIL01 and ChatGPT01 available, verifies preceding five guests off, and permits only graceful DC02 shutdown before its cold capture. At the last observation the coordinator was still connecting/checking; **DC02 shutdown and current backup are not yet confirmed**. Inspect DC02-Stream-Coordinator-20261224 and Current-DC02-Cold-Native before any retry. No duplicate workers.
+
+Prepared a direct encrypted native export route because a large GAME export can exceed C: scratch capacity. The standard one-GiB chunk adapter passed a **1,073,807,361-byte, two-chunk** functional test, actual independent decryption/full hashes, and a full roundtrip through the existing restore helper at18:30. Synthetic native-manifest matching and wrong-checksum rejection passed. Evidence: native-stream-adapter-selftest.json. Its initial inventory timestamp omission was corrected in the finishing test; it was not a production backup failure. **Actual native API interoperability remains pending the DC02 capture.** No complete raw disk is staged by this route. Final success requires native server size/checksum comparison, all attached disks, unchanged/off source, and normal HTTPS validation.
+
+The isolated UTIL image test remains saved: staging/catalog passed, actual bare-metal recovery/OS boot pending. GAME/final worlds, DC01/DC02, EX's two disks, ChatGPT, UTIL's current system/final primary reconciliation, detached original Twitch payload and approximately876GB of older repository history remain open. Preserve source and recovery originals. No host reboot, forced production power, firmware flash, datastore deletion, RAID initialization or cable move occurred. The migration gate remains closed.
+
 # Comprehensive SkyGrid patching — current through 24 December 2026
 
 **Status: IN PROGRESS.** Latest verified checkpoint: 24 December 2026. This report covers SkyGrid-managed systems including ESXI01 and does not certify zero vulnerabilities.
