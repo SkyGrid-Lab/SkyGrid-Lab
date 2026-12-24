@@ -1,5 +1,29 @@
 # SaveDaWorld recovery and hardware RAID 5 migration — 24 December 2026
 
+## Baseline complete; current CA recovery boot passed — December 24, 2026, 13:36 UTC
+
+**The datastore is not ready for deletion or RAID initialization.** The 246-file baseline finished at 12:05:45 UTC: all 670,294,958,602 bytes have complete independent decryption/hash receipts on SaveDaWorld. This represents all eleven roles at their recorded December 19–20 points. Evidence: final coverage.json and queue.json on V28. It does not preserve all later changes.
+
+Production CA01 was gracefully shut down and verified off at 13:11:46 UTC, without forced power. Its current native cold OVF export contains four files / 2,797,219,934 bytes and passed F: encryption, actual decryption and whole-file hashes. The final summary was corrected after an output-property error; no export or encryption was repeated. Evidence: CA01-shutdown-20261224.json, current-ca-cold-plan.json and CA01-current-cold-verified.json. Reconstructed those four files from F:, verified their hashes, imported the native package and booted the isolated clone to Ubuntu 24.04.5 login with all eight NICs disabled. CA01-current-isolated-boot-test.json and its serial log record this result. Authenticated login and certificate issuance were not tested. ACPI shutdown of the disposable clone was requested; verify its final power state.
+
+At 13:35 UTC, production CA01 and the already-off ROOTCA01 were off; the other nine production guests were on with ToolsOK. Exchange still reported APIPA. No other production shutdown, datastore deletion, array creation, host reboot or firmware flash has occurred.
+
+Preserved the existing, approved Veeam configuration-backup password from UTIL01's machine-protected record by rewrapping it to V28's recovery certificate. F: Veeam-recovery-secret-20261224.cms was actually decrypted on V28, and that enrolled password successfully opened the independent encrypted CA backup's December 19 native catalog through a private console. No password was placed in command arguments, logs or Git. The legacy full-extraction attempt did not finish because of console-input handling; it is not a passed full restore and does not establish corruption. The current CA cold point above is the tested current recovery set.
+
+UTIL01's twenty December 19 image files / 54,407,513,518 bytes completed reconstruction from F: and source-hash verification at 10:16 UTC; both VHDX headers passed. Evidence: UTIL01-WSB-reconstruction-test.json. The isolated Server 2025 recovery environment now boots, has wbadmin available and sees the full 54,309,945,344-byte image through read-only optical media. Its two disks are task-created blank 128 GiB system and 64 GiB staging VDIs; all NICs are disabled. The existing staging batch is copying the twenty files into the NTFS staging disk with COPY /V and expected-length checks. **No bare-metal system recovery has started or passed.** Keep the test source files and F: drive attached while that copy runs; monitor C: free space. Console screenshots and stage-plan.json are under UTIL01-WSB-Test. The initial two-CPU EFI fault was a disposable-test configuration issue; the test now uses one CPU. COM1 is unavailable inside this WinPE, so inspect the console rather than treating the older EFI serial text as current Windows output.
+
+The source Veeam job remains idle with its schedule paused. Additional inspection confirmed single-object job support and the current retention/synthetic settings. **No retention changes, new Veeam backup job or source-heavy live snapshot job were performed.** Do not add new backup infrastructure or source writes merely to increase testing coverage.
+
+### Remaining recovery limits before destructive cutover
+
+- Preserve a current cutoff for AD/DC01/DC02, Exchange, APP01, SEC01, TWITCH01, ChatGPT01 and UTIL01 C:/system state. GAME01's verified application points still need a final cutoff/current-state decision. Keep source guests running until their documented capture/shutdown turn; the owner has already authorized sequential graceful shutdown.
+- The original detached Twitch disk's descriptor is protected, but its contents still need a separate recovery copy. A live-VM export includes only its attached replacement disk.
+- About 876 GB of older native repository history remains outside the selected chains. Account for it and destination capacity explicitly; do not silently discard it or call the whole D: volume protected. Current UTIL primary differences/ACLs are protected, while the 170 reused files still need their stated baseline/final-cutoff reconciliation.
+- TWITCH01 baseline, current ROOTCA01 and current CA01 have isolated OS boot evidence. DC02 has a full native extraction and converted disk but no verified Windows sign-in. UTIL bare-metal recovery and broader application/VM restore coverage remain unverified.
+
+Finish the existing isolated checks and document a bounded, capacity-checked current-data capture plan before further production changes. Present these remaining limits together before any destructive cutover decision. Do not move SATA cables or initialize the array yet.
+
+
 ## Current VM configuration capture and system-image testing — December 24, 2026, 09:57 UTC
 
 Preserved the current native configuration of all eleven VMs at 09:51 UTC: 56 native VMX/NVRAM/VMXF/VMSD files where present and attached disk descriptors, plus API hardware/configuration records. The detached original Twitch disk descriptor was included. SaveDaWorld's VM-current-configs-20261224.cms passed actual CMS decryption, ZIP checksum verification and all native-member hashes at 09:54 UTC. Evidence: VM-current-configs-20261224-verified.json. This contains configuration and descriptors, **not virtual disk data**, and is not a final write cutoff. The detached original Twitch disk's contents still need a separate recovery copy.
