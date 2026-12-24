@@ -1,3 +1,13 @@
+## V28 live ETA display — December 24, 2026, 15:43 UTC
+
+At the owner's request, opened **SkyGrid Recovery - Live ETA** on V28CM02's interactive desktop (session 2, UI PID 6056; RDC session 5812). Desktop shortcut: **SkyGrid Recovery ETA**. The standalone display reads existing progress/verification JSON and isolated VirtualBox I/O counters; it does not start or stop backup jobs. Closing it leaves recovery work running.
+
+Shows the active native VM's current-stage ETA, approximate Windows image readback ETA, and separate countdowns to the **December 24 10 PM–December 25 midnight Eastern planning window**. Unknown export sizes use an explicitly labelled size-cap upper estimate; package/checksum phases show no invented exact ETA. The overall window is an estimate, not a completed-readiness signal. Counts current independently verified recovery sets separately from the already-complete eleven-role baseline. The optional Keep on top checkbox is available.
+
+Verified actual window rendering/visibility and two changing telemetry snapshots. At 15:42 UTC the current APP set was 43.4 GB, with encryption/decryption/hash work still active (5.3 GB processed); it was not yet independently complete. The Windows image readback had reached 40.5 of 54.3 GB; catalog staging and bare-metal recovery remained unverified. No extra production shutdown occurred.
+
+UI source/config/live telemetry: private V28 control Show-SkyGridRecoveryETA.ps1, eta-display-config.json and eta-display-live.json. It refreshes progress every 10 seconds and native read counters every 30 seconds, follows newer Current-*-Cold-Native work folders, and opens no public listener or startup service. Future native catalog/staging/restore outcomes can be reflected via eta-recovery-state.json; only set those fields from observed evidence. The main backup and RAID readiness restrictions remain unchanged.
+
 ## Current TWITCH backup verified; APP cold capture started — December 24, 2026, 14:50 UTC
 
 TWITCH01's current cold native set completed at **14:23:47 UTC**: four files / **11,564,831,759 bytes** passed encryption, actual independent decryption and whole-file hash checks on SaveDaWorld. Source cutoff was its verified graceful power-off at 13:47:00 UTC; production remains off and its configuration was unchanged. Native installation media were omitted. Evidence: TWITCH01-current-cold-verified.json and current-twitch-cold-plan.json. Added that plan to Restore-SaveDaWorld.ps1, preserving the preceding helper. Current-set OS boot remains untested; its older December 20 set has independent full extraction, isolated Ubuntu login and graceful test-off evidence. The original detached Twitch disk payload is still not included.
