@@ -1,3 +1,15 @@
+## Bounded current-data capture plan — 2026-12-24 13:46 UTC
+
+SaveDaWorld has 1,307,455,782,912 bytes free at the last live check. All 246 baseline files / 670,294,958,602 bytes passed independent decryption and whole-file hashes. Current ROOTCA01 and CA01 cold recovery points have isolated OS boot evidence. The CA01 disposable test powered off by ACPI at 13:36:22 UTC; production CA01 and ROOTCA01 remain off.
+
+Next bounded operation: TWITCH01 only. Its December 20 independent baseline has full native extraction, isolated Ubuntu login and verified graceful test shutdown. Verify the exact production VMX and attached 24 GiB replacement VMDK, no snapshots and ToolsOK. Hold the exclusive production-shutdown lock. Budget the remaining existing Windows test staging allocation (55 GB total ceiling), the full 24 GiB source disk plus native metadata, 3 GiB processing margin and 10 GiB C: reserve before shutdown. Require at least 100 GiB free on F:. Gracefully shut down TWITCH01, wait up to ten minutes, verify off and export its native stream-optimized OVF to protected V28 C:. Encrypt using the established age recovery key and actually decrypt/hash every file on F:. Leave production off after success. On failure preserve all partial copies and original VM; never force power, delete or retry automatically. No other VM shutdown in that worker. This export includes the attached replacement disk, not the original detached Twitch payload.
+
+Subsequent current cold captures remain sequential and require individual staging/capacity checks. Keep UTIL01, both domain controllers and ChatGPT01 available until their dependent copying/control handoffs finish. The other eight non-UTIL guests still requiring current captures have an aggregate 1,284 GiB logical disk ceiling including TWITCH01; their live committed VM storage is approximately 725 GB including non-disk overhead. These are capacity bounds/estimates, not measured export sizes or completed copies. Do not reserve space based on logical provisioning alone or claim all fresh exports fit together with older history.
+
+UTIL01 needs a bounded current C:/system capture separately from its repository-heavy 2 TiB D: disk, plus final primary-file reconciliation. No such current-C route has yet been implemented. About 876 GB of older native repository history is outside the selected chains; current F: free space cannot be promised to cover that plus all fresh data and test workspace. Preserve source history and Blue-Boi originals, measure the actual fresh exports and present any remaining capacity/recovery choice together before destruction.
+
+The existing isolated Windows recovery staging batch continues without restart or interference; native bare-metal restore has not started. No new Veeam job/settings, live snapshots, datastore deletion, RAID initialization, firmware flash or cable move is authorized by this plan. The owner already authorized sequential graceful VM shutdown for cold recovery, but destructive cutover stays gated on the remaining current data, detached Twitch payload and stated recovery limitations.
+
 # SaveDaWorld recovery and hardware RAID 5 migration — 24 December 2026
 
 ## Baseline complete; current CA recovery boot passed — December 24, 2026, 13:36 UTC
@@ -82,106 +94,3 @@ Current-game archive/world metadata tests completed successfully at 08:37:31 UTC
 Pelican's queue worker was restarted once to release a SQLite write lock; an immediate-transaction check and quick_check passed. The attempted routine oldest-backup prune had removed BRC archive 67 before its database transaction failed. Confirmed the archive absent, retained rollback metadata through the verified pre-change Panel SQLite image, and completed removal of only its orphaned index row. BRC now has five indexed backups with the configured six-backup limit unchanged. No newer world archive was removed. The failed scheduled BRC backup path was replaced with the controlled archive above. SMTP/public Wings routing still needs repair.
 
 ### Current UTIL01 primary-file changes
-
-Inventoried Backup, Installers, Shares, VeeamCatalog and VeeamConfigBackup: 171 files and 126 directories. At 08:23 UTC, 170 files matched the earlier staged size and modification time; one 542-byte file differed. Captured the differing content and current full primary-file/directory ACL metadata in UTIL01-current-primary-20261224.cms. V28 actually decrypted the F: capsule, verified its source ZIP checksum and the changed member checksum at 08:25:56 UTC.
-
-UTIL01-current-primary-verified.json records the limitation: the 170 unchanged files are candidates for reuse based on metadata and still require the original independent payload receipts and a final cutoff recheck. This does not refresh the UTIL01 operating-system image or preserve its full Veeam repository history.
-
-The live native repository contains 135 top-level VBK/VIB/VBM files totaling 1,355,566,849,124 bytes. The current 48-file chain plan covers approximately 480 GB of this; roughly 876 GB of additional historical backup data is outside that plan. Prioritize current VM state, then measure remaining capacity and preserve additional history where possible. Do not claim all historical repository data has been saved or silently discard it during initialization.
-
-### Restore evidence and active tests
-
-- TWITCH01: reconstructed the complete December 20 chain from encrypted F: payloads with all original hashes matching, then successfully extracted the full 24 GiB disk. A fresh isolated VirtualBox guest reached Ubuntu 26.04.1 LTS login on ttyS0 with all eight NICs disabled. ACPI shutdown and powered-off state were verified at 08:11 UTC. Evidence is TWITCH01-isolated-boot-test.json and the serial log on F:. A fresh root write test and miner-account/application login were not performed in this clone.
-- ROOTCA01: native current cold OVF export completed while the production VM remained off. Its four files / 831,784,646 bytes passed F: encryption/decryption/hash verification. Reconstructed those files from F: and successfully imported the native OVF into an isolated V28 test VM. The guest reached multi-user/graphical targets. Source ROOTCA01 remains intentionally off. Graceful test power-off was verified and recorded in ROOTCA01-current-isolated-boot-test.json; the serial evidence is also on F:.
-- DC02: reconstructed the complete December 20 chain from F:, matching all source hashes. Native full 120 GiB extraction completed successfully. Extracted files are under RestoreTests/DC02-20261224/SKYGRID-DC02(3), not (1). The isolated boot preparation/conversion is RDC session 15092. Full extraction finished, its separate working VDI was compacted successfully, and the isolated boot is now running. The initial test EFI/display configuration was corrected to VBoxSVGA/128 MB and one CPU; current boot state is not yet verified as a sign-in screen. RDC session 11876 completed that preparation. Its production controller is VMware PVSCSI; the VirtualBox test uses AHCI, so a cross-hypervisor boot-driver failure is not by itself evidence of corrupt backup data. Preserve the VMware restore configuration.
-- Offline PowerCLI packaging and direct V28 strict-TLS ESXi administration now work. Use a process-only script execution policy when invoking the packaged helpers; the machine policy was not changed.
-- UTIL01 bare-metal recovery and remaining VM recovery tests are still open. Its native Windows image has not yet been fully copied/reconstructed/tested.
-
-For UTIL01 testing, the official Microsoft Server 2025 recovery ISO is already on F:. Oracle VirtualBox documents VISO as read-only virtual optical media mapped to host files, including large-file ISO level 3/UDF options. This may allow presenting reconstructed WindowsImageBackup files to an isolated EFI recovery VM without a new network share or physical USB passthrough. This route is a proposed test, not a verified restore. Verify large-file visibility and the recovery result. Do not detach SaveDaWorld from the host while copy workers are using it. [Oracle VISO documentation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/AdvancedTopics.html)
-
-
-A temporary V28 system-awake request now spans recovery/testing, with a 48-hour deadline from 08:54 UTC. No display-awake requirement or persistent power-plan change. Its protected control is keep-awake.json/keep-awake.lock; create keep-awake.stop after recovery and physical-preparation work no longer needs V28. PIDs can be reused: the awake helper is PID 15428, which formerly belonged to a completed BRC transfer. Verify commands and creation times before process control.
-
-Preserve the detached original TWITCH01 disk as a separate recovery artifact before any datastore destruction, in addition to the live replacement disk and older native chain. Do not assume the live VM's export includes its detached original disk.
-### Remaining cutover work
-
-Preserve and validate current AD, Exchange, application/security/CA/Twitch/ChatGPT and UTIL01 system state; the December 19–20 baseline alone does not satisfy the owner's newer-data requirement. After baseline copies and tests pass, the authorized sequential graceful shutdown can provide a controlled cold-copy route before datastore deletion. Keep the backup source available until required source work is complete and use V28 management for ChatGPT01's shutdown. Do not force production guests or repair live VMFS.
-
-Exchange's static 192.168.1.152 was confirmed Duplicate by Windows; its conflict event identified another MAC, E8-DA-20-C9-EE-57. GAME01's expected address also had an unexpected neighbor MAC. Identify/reserve the managed addresses before production recovery; do not make unapproved changes to other devices or public routes. Public login redirects are not backend-health evidence.
-
-The existing four-drive datastore still has unresolved I/O faults. Preserve the separate Samsung boot SSD, original TWITCH01 disk and live disk in the former staging directory. Verify the four Intel members through the new MegaRAID path before trusting RAID 5. The migration gate remains closed.
-
-
-## Initial preflight
-
-IN PROGRESS. Do not initialize or delete the existing datastore. The owner requires preservation of changes made after December 20, not just restoration of the older recovery points. Complete and test independent recovery before the authorized sequential graceful shutdown and physical cable move.
-
-The user installed the MegaRAID card and adapter cable and will move the SATA data connections on the morning of December 24, Eastern time. Blue-Boi is unavailable; use the available systems. SaveDaWorld on V28CM02 is the active independent destination.
-
-## Targets and capacity
-
-- ESXI01: 192.168.1.137, ESXi 7.0.3 build 24784741. It rebooted independently at 02:39:41 UTC; this session did not initiate a host reboot.
-- V28CM02 Desktop Commander device: 0a175c2b-bec6-4006-9f3a-98544cba8386. Leave awake and connected. Presently using Wi-Fi.
-- Destination: F:\\SkyGrid-Recovery-20261224 on SaveDaWorld, SanDisk Extreme 55DD, serial 2529K2A007DD, approximately 2 TB, exFAT. Existing content was preserved and the drive was not formatted.
-- Controller recognized as vmhba2, Broadcom MegaRAID SAS Fury / LSI 9341-8i, PCI 1000:005f, driver lsi_mr3 7.718.02.00, firmware 24.3.0-0077. No drives attached to this controller yet.
-- Existing DATASTORE: four separate Intel SSDSC2KG019T7R 1.92 TB extents on vmhba0/vmw_ahci. Serial suffixes EH1P9DGN, 6C1P9DGN, CQ1P9DGN, E61P9DGN.
-- Preserve the separate Samsung 870 EVO 250 GB ESXi boot SSD, serial S6PDNZ0RA17836Z, on its existing motherboard connection.
-- Eleven VMs, thirteen virtual disks, 3500 GiB aggregate provisioned capacity. Four-drive RAID 5 provides approximately 5.76 TB / 5364 GiB before overhead. Preserve thin provisioning.
-
-## Storage incident remains open
-
-In the current December 24 boot, EH reports 2 failed commands / 0 reads / 0 writes; CQ reports 6 / 3 / 1. Kernel logs contain current read/write failures, VMFS sync timeouts and VSCSI resets. SMART health and normalized wear fields do not negate actual I/O errors. The fault could involve drives, cables or the storage path. Test every member through the new controller before trusting the array; replace any member that remains faulty. A counter reset is not a repair.
-
-TWITCH01's live production disk is in [DATASTORE] TWITCH01-Recovery-20261220, even though the former staging VM is absent. Preserve that directory and the original detached disk under TWITCH01. Do not repeat the December 20 restore onto this datastore.
-
-## Recovery copying now
-
-The existing recovery plan contains 246 files / 670,294,958,602 plaintext bytes, representing all eleven VM roles:
-- Eight native Veeam chains, 48 files / 479,882,515,911 bytes, with latest points December 20: TWITCH01, DC01, DC02, EX01, APP01, SEC01, ChatGPT01 and GAME01.
-- Supplemental December 19 sets, 198 files / 190,412,442,691 bytes: CA01 and ROOTCA01 native full backups, UTIL01 Windows system image, primary D: folders/ACL records and Veeam configuration.
-- Full historical Veeam repository copies and temporary duplicate recovery staging are not recopied as unique application data.
-
-Persistent payload uses standard age encryption in independently verifiable 1 GiB chunks because exFAT has no NTFS permissions. Existing source gold hashes verify known native chains and the system image. Other supplemental files use source/chunk/decrypted-destination integrity checks and before/after source metadata. Do not equate these with a full application restore.
-
-At 03:53 UTC, 18 files / 66,622,100,651 bytes were fully verified; Exchange's full was copying. TWITCH01, DC01 and DC02 chains have copied and matched. Copy is not complete.
-
-V28 control: C:\\ProgramData\\SkyGrid\\Recovery\\SaveDaWorld-20261224.
-- Active original core worker PID 1780, RDC outer session 13228, exclusive worker.lock.
-- Supplement supervisor PID 10740, RDC outer session 3256. It waits for the same lock, then runs supplement-plan.json. Do not launch duplicate workers.
-- progress.json is current transfer evidence. queue.json and final coverage.json identify supplemental/aggregate state. coverage requires all 246 complete receipts and retains migrationReady=false.
-- A stale setup error was renamed error-before-active-20261223T220548.json. Inspect timestamps and active progress before treating an old error as current.
-- copy-recovery.ps1 was corrected on disk for resume and supplemental work; the already running core worker parsed the earlier version. Resume only after verifying the current process/lock state. Preserve completed encrypted chunks and recovery originals.
-- Source is UTIL01's scoped, encrypted, read-only SkyGridRecovery22 SMB share. Its existing account expiration was extended to December 25 at 14:58:29 UTC for this authorized transfer. Password unchanged. End access when no longer needed.
-- The native SkyGrid Nightly VM Backup schedule was disabled at 03:35:17 UTC while idle to avoid overlap and chain rotation. Prior state was enabled. Evidence is on UTIL01 under C:\\ProgramData\\SkyGrid\\Maintenance\\SaveDaWorld-20261224. Re-enable after repository/restore health checks; do not leave it disabled silently.
-
-## Recovery tools and tests
-
-- Today's native ESXi configuration bundle was encrypted, copied, decrypted on V28 and matched by SHA-256. F: contains ESXI01-config-20261224.cms and verification records. Host build 24784741.
-- V28's existing personal recovery certificate has its private key and passed decrypt tests. The encrypted identity and recovery material depend on that certificate/profile; ordinary machine-bound DPAPI records are not portable recovery exports.
-- Direct strict-TLS ESXi administration from V28 was enrolled in certificate-encrypted local/F: storage and tested. Connect-ESXiRecovery.ps1 permits management while server VMs are offline. No plaintext secret, credential export or private key belongs in Git.
-- Offline PowerCLI dependencies are being packaged; installed PowerCLI 13.3 management already passed. VMware.Vim has version 8.3 and must not be filtered to 13.3.
-- Vendor-checksummed age 1.4.0 and signed Veeam native standalone extractor tools are on F:. Extractor GUI is 12.3.2.4934; CLI is 12.3.2.3617. Do not mislabel both as the same build.
-- Official Microsoft Windows Server 2025 recovery media downloaded successfully: 8,152,356,864 bytes, ISO signature CD001, local SHA-256 7b052573ba7894c9924e3e87ba732ccd354d18cb75a883efa9b900ea125bfd51. Source provenance is Microsoft Evaluation Center; no independent vendor-published hash was obtained.
-- Dell OEM 9341 firmware candidate 24.12.0-0020 A02 was downloaded and matched Dell's published SHA-256. Staged only; not flashed. Confirm OEM card and driver compatibility before considering firmware changes. Do not cross-flash or combine unrelated updates with the migration.
-- TWITCH01's complete December 20 chain was reconstructed from the F: encrypted payload and matched original whole-file hashes. The native extractor enumerated the December 20 VM point. A full extraction test was started to a separate C: working folder at approximately 04:00 UTC (RDC PID 13264). Its completion and a fresh isolated boot remain to be checked.
-- Earlier Blue-Boi isolated boots for TWITCH01 and DC02 remain historical evidence. They do not prove all eleven new destination sets restore, all applications work, or UTIL01 bare-metal recovery succeeds.
-
-## Required current-data preservation
-
-The owner explicitly chose: preserve newer data before deleting the datastore. Do not mark migration ready using only December 19–20 files.
-
-Identify a safe current recovery route for all changed VM data, particularly both Minecraft worlds/panel databases, mail database/logs, AD, CA keys/state, application databases/files, security state and administrative configuration. Prefer targeted application-consistent copies while guests remain accessible. If current guest access is impaired, finish/test the older independent recovery sets first, then use the authorized graceful guest shutdown to capture and validate current cold VM/application data before any deletion. Avoid a heavy new live backup with snapshot writes on the failing datastore.
-
-Inventory occupied data and destination headroom before choosing cold exports. UTIL01 has a 2048 GiB D: disk containing already copied repository history and staging; do not blindly duplicate the entire provisioned disk or omit unique current primary data. Capture current C:/system and unique D: application/configuration/primary data, permissions and a current Veeam configuration as appropriate. Report any unreadable files or unavailable newer state explicitly. User has not accepted loss of changes after December 20.
-
-## Shutdown and physical migration
-
-After independent recovery is complete and tested, shut down production guests gracefully one at a time, confirming each is off before the next. Keep UTIL01 available until source copies and tests no longer need it; keep directory/DNS until dependent guests stop. ROOTCA01 is intentionally off. Use verified V28 direct ESXi management for ChatGPT01's final shutdown, since this Codex session runs inside that VM. Do not force-power an unresponsive guest; diagnose and seek a concrete decision if graceful shutdown cannot finish.
-
-Do not move SATA connectors with the host powered. After all VMs are confirmed off and required cold copies are validated, shut down ESXi gracefully for the physical move. Label and move only the four Intel data SSD data connections to the MegaRAID breakout. Preserve boot disk connections and existing host boot settings.
-
-Before array initialization, verify the exact four serials, controller recognition/health, complete independent backups, current-data preservation and restore-test results. Creating RAID 5 destroys the old four-extent VMFS layout. No array initialization, datastore deletion or disk erasure has occurred.
-
-Create one hardware RAID 5 virtual disk on the four verified healthy data SSDs, with safe controller defaults; do not force unprotected write-back. Verify the logical disk in ESXi through lsi_mr3, create VMFS6, and restore thin disks. Bring DC01/DNS back first, then DC02 and replication, issuing CA, UTIL01, Exchange and applications in dependency order. UTIL01 requires its Windows system image plus primary data, rather than the eight-VM Veeam workflow. Keep isolated test clones disconnected from production.
-
-After recovery, verify AD/DNS/SYSVOL, Exchange mounted database/MAPI/queues, CA, web/Pelican, both Minecraft worlds and endpoints, miners, Wazuh, RAID member health and a fresh independent backup. Restore the native backup schedule after paths and health are verified. Continue the still-open patch and vulnerability work on stable storage. This migration does not certify a vulnerability-free network.
