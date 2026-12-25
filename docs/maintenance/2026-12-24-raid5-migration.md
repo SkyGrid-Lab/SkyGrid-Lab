@@ -1,3 +1,9 @@
+## Blue-Boi UTIL archive comparison passed — 2026-12-25 17:35 UTC
+
+Both existing Blue-Boi UTIL archive ciphertext lengths and SHA-256 hashes matched their recorded receipts. A separate read-only authenticated decryption of the primary archive compared actual member lengths and SHA-256 hashes with the December 25 source inventory. Of 171 current files, 170 matched, one differed and none were missing. The changed 542-byte VeeamCatalog Index/Machines/unpacked_data.txt is included in the independently verified V28 F: current delta. The archive remains a December 19 copy. This comparison does not cover older repository history or all staged archives.
+
+The Blue-Boi ETA window was refreshed to show the comparison result and the primary checkpoint was synced. No production file was changed, transferred or deleted. Preserve original data and restore dependencies. Full VM packages remain 10/11 and RAID migration readiness remains pending.
+
 ## UTIL occupied-data review — 2026-12-25 16:40 UTC
 
 The owner clarified that only occupied UTIL data is wanted. No full 2 TiB disk capture is requested. The December 25 bounded inventory recorded 1,875.05 GB of logical files, including approximately 132.32 GB of selected primary data with independent recovery evidence. VeeamBackups accounted for 1,742.73 GB. Its nested Blue-Boi staging accounted for 386.99 GB, including approximately 196.58 GB of UTIL archives and 186.73 GB of UTIL staging. Older repository history was separately estimated at 875.68 GB outside selected chains. These figures overlap and cannot be summed.
