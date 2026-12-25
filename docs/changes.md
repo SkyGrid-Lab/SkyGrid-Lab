@@ -1,3 +1,11 @@
+## Blue-Boi selected for UTIL primary recovery — 2026-12-25 17:42 UTC
+
+The owner selected the verified Blue-Boi primary archive as the UTIL01 recovery base. A small current supplement was re-encrypted to the enrolled Blue-Boi recovery certificate and placed beside the archive. Its ciphertext hash matched after transfer. Blue-Boi decrypted it in memory and verified all eight overlay members against the December 25 source hashes. The current inventory binds 171 files and 126 directories with ACL and timestamp metadata. The authenticated base matched 170 files, with one difference and zero missing. The overlay covers that difference.
+
+The verified plan and readable restore instructions are in Blue-Boi's `UTIL01-Archives/Current-20261225` folder. The original archive remains unchanged. F: holds `current-util-blue-boi-primary-plan-20261225.json` and the original protected delta. Both ETA displays show the selected primary plan. No production restore, source restart, deletion or full-disk copy occurred.
+
+This establishes primary-file recovery scope. An isolated full restore and service validation remain untested. Older repository history and staged archives remain outside this plan. The system-only VM package remains separate, and full VM packages remain 10/11. RAID migration readiness remains false.
+
 ## Blue-Boi UTIL archive comparison passed — 2026-12-25 17:35 UTC
 
 Both existing Blue-Boi UTIL archive ciphertext lengths and SHA-256 hashes matched their recorded receipts. A separate read-only authenticated decryption of the primary archive compared actual member lengths and SHA-256 hashes with the December 25 source inventory. Of 171 current files, 170 matched, one differed and none were missing. The changed 542-byte VeeamCatalog Index/Machines/unpacked_data.txt is included in the independently verified V28 F: current delta. The archive remains a December 19 copy. This comparison does not cover older repository history or all staged archives.
