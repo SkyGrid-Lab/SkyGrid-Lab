@@ -1,3 +1,7 @@
+## UTIL focused verification in progress — 2026-12-25 23:53 UTC
+
+Opened a network-isolated UTIL console after preserving an additional snapshot for the requested functional Veeam check. Owner sign-in and the read-only query remain pending. Synthetic protected-DACL rule testing with placeholder domain SIDs matched 171 files and 96 directories, with 30 directory comparisons differing. This does not validate original domain access or ownership. No source files, production settings or RAID layout were changed. Historical and staged data remain unverified.
+
 ## RAID start held after live storage check — 2026-12-25 23:40 UTC
 
 A read-only strict-TLS ESXi check found DATASTORE on four Intel SSDs on vmhba0 and no device paths on MegaRAID vmhba2. All 11 production VMs were powered off. The affected SSD remained at 63 failed commands and 29 failed reads since the prior check. No storage configuration changed. Full native packages remain 10/11 and migration readiness remains false pending protected data scope, functional validation and hardware cutover gates. The timestamped readiness receipt is stored on V28CM02 under `F:\SkyGrid-Recovery-20261224`.
