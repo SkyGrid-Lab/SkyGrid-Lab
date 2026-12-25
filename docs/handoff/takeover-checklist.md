@@ -1,3 +1,9 @@
+## UTIL01 restore checkpoint — 2026-12-25 21:04 UTC
+
+The selected Blue-Boi archive and supplement are on V28 and verified. The isolated file test checked 171 current files, materialized and rehashed 169, and stream-verified two large files. ACL syntax was checked with domain aliases normalized; original ACLs were not applied. The current encrypted system disk passed source authentication and written-block readback. The isolated v3 VM has no NICs and reached Windows “Getting ready” before its screen went black. Sign-in and application checks remain open. A normal ACPI shutdown request did not stop the test by the checkpoint. Preserve the VM, snapshot, encrypted disk, protected password envelope and earlier test evidence.
+
+The earlier v2 boot test lost encryption registration after closing the medium. Its correction is preserved. Use the v3 registered encrypted disk for the current test. The live ETA displays reflect the limited result. All 11 production VMs were off at the 21:03 strict-TLS check. Full VM packages remain 10/11. Older history, staged archives, application validation and RAID hardware/cutover gates remain open. No production changes or RAID initialization occurred. See F: `UTIL01-restore-validation-20261225.json`.
+
 ## DC01 current capture verified; RAID readiness pending — 2026-12-25 14:50 UTC
 
 DC01 was gracefully shut down and verified off at 14:37:37 UTC after the other ten production guests were off. The V28 control path uses router DNS and direct strict-TLS ESXi access. Guest shutdown and powered-off events were recorded with no reconfiguration event. DC01's four-file, 13,148,516,143-byte native package passed independent decryption and hashes at 14:48:20 UTC, with source off and configuration unchanged. A descriptor reconstruction passed. No duplicate capture was started.
