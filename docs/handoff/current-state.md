@@ -1,3 +1,13 @@
+## Native UTIL recovery completed; isolated boot pending — December 25, 2026, 02:10 UTC
+
+The existing isolated UTIL01 Windows recovery test completed the native system recovery successfully. At02:05 the console reported both EFI100MB and Windows C: recovered and returned to X:\sources>. The first subsequent guest command was `echo WBADMIN_BMR_EXIT=%ERRORLEVEL%`, which returned **0**. Screenshots **UTIL01-WSB-BMR-native-success.png** and **UTIL01-WSB-BMR-exit.png** and receipt **UTIL01-WSB-BMR-native-complete.json** are retained on SaveDaWorld.
+
+Requested normal WinPE shutdown, verified this exact test VM off with all eight NICs none and the original target/staging UUIDs, ejected only its virtual DVD, selected disk boot and started the same test. Windows boot manager/kernel loaded; the02:09 screen showed the Windows spinner. **A usable Windows sign-in screen and authenticated/application functionality have not yet passed.** Do not rerun sysrecovery or claim full OS recovery. The Dec19 baseline test does not protect production UTIL01's current system or later D: cutoff. Physical F: and both own virtual disks remain intact.
+
+GAME01's sole native encrypted export was still active at02:09, **121,254,277,360bytes** received; no error/final receipt observed. Current independently verified VM count remains **6/11**. Its final export size and independent decryption time remain unknown. The earlier10PM–midnight Eastern readiness window is under reassessment and is not a completion promise; current DC01/EX01/ChatGPT01/UTIL01 captures and remaining restore/history/scope work are still open.
+
+Production shutdown/cutover gates are unchanged. No production restart, host reboot, physical detach, datastore deletion, RAID initialization, firmware flash or cable move. Next: inspect this same isolated first boot, continue the sole GAME producer without duplication, and verify before counting completion.
+
 ## UTIL primary refresh preserved — December 25, 2026, 00:15 UTC
 
 A fresh read-only primary-data inventory at00:08 found the same171files/126directories. Of the170 baseline reuse candidates, file size/time/ACL metadata stayed matched; directory ACLs also matched. The same542-byte Veeam catalog index had a newer modification time (22:06 versus07:06). Captured it again with current inventory/ACL metadata into **UTIL01-current-primary-20261225-0010.cms**, preserving the earlier capsule.
