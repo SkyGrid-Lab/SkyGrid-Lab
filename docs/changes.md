@@ -1,3 +1,7 @@
+## RAID start held after live storage check — 2026-12-25 23:40 UTC
+
+A read-only strict-TLS ESXi check found DATASTORE on four Intel SSDs on vmhba0 and no device paths on MegaRAID vmhba2. All 11 production VMs were powered off. The affected SSD remained at 63 failed commands and 29 failed reads since the prior check. No storage configuration changed. Full native packages remain 10/11 and migration readiness remains false pending protected data scope, functional validation and hardware cutover gates. The timestamped readiness receipt is stored on V28CM02 under `F:\SkyGrid-Recovery-20261224`.
+
 ## UTIL01 interactive sign-in verified — 2026-12-25 23:28 UTC
 
 The owner confirmed sign-in and the isolated Security log recorded a cached interactive sign-in. Normal shutdown did not complete. The authorized isolated-only force stop preserved the encrypted state with matching hashes. A Veeam database-version marker was found in the boot-window service log. No functional Veeam query was verified. No production change or duplicate backup occurred. The ETA readiness note reflects the new evidence. Native coverage remains 10/11 and RAID migration remains on hold.
