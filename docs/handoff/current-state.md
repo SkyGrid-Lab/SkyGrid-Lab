@@ -1,3 +1,9 @@
+## Surviving control workspace prepared — December25 2026 11:25 UTC
+
+Prepared private **C:\ProgramData\SkyGrid\Recovery\ControlHandoff-20261225** on V28CM02 with nine operational references matching their canonical Git blob hashes and START-HERE.md. It is a reference snapshot, not a Git checkout: direct noninteractive Git read was unavailable. Codex CLI reported stored ChatGPT sign-in under the running app's Windows owner; raw authentication output was not recorded and no credentials/tokens or new model session were transferred.
+
+**Live primary control is not yet handed off.** Asked the owner to resume this same SkyGrid chat on V28 and send “Continue from V28CM02.” Verify the actual LOCAL execution host, connected tools/repository and surviving scheduler before shutting ChatGPT01 down; an option selection or cached login is insufficient. Keep one primary control session. The UTIL system-only producer continues independently; no new production power or storage action occurred. The existing isolated Windows-test force/RAM approval remains separately unanswered.
+
 ## Current UTIL primary verified; normal shutdown and system-only capture — December25 2026 11:00 UTC
 
 The fresh read-only primary-data pass **completed10:21:58 UTC / EXIT0**: all171 files / **132,321,347,485bytes** had actual SHA256 reads, no unavailable hashes and matching source file/directory metadata before/after. Independent V28 CMS decryption, inner length/hash and comparison against actual F: payload receipts passed10:38:19: **170files matched; one542-byte catalog file differed**. Blank SHA256 fields in the source supplement plan were correctly excluded from the comparison. No132GB duplicate read was needed. Four additional old primary paths remain preserved in the175-file baseline.
