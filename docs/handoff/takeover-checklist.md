@@ -1,3 +1,11 @@
+## DC01 current capture verified; RAID readiness pending — 2026-12-25 14:50 UTC
+
+DC01 was gracefully shut down and verified off at 14:37:37 UTC after the other ten production guests were off. The V28 control path uses router DNS and direct strict-TLS ESXi access. Guest shutdown and powered-off events were recorded with no reconfiguration event. DC01's four-file, 13,148,516,143-byte native package passed independent decryption and hashes at 14:48:20 UTC, with source off and configuration unchanged. A descriptor reconstruction passed. No duplicate capture was started.
+
+Full current VM packages now stand at 10/11. UTIL01 remains system-only with its 2 TiB D: disk excluded. Selected current primary data is separately protected, but whole-D coverage and approximately 875.7 GB of older repository history remain unresolved. The detached original Twitch disk, broader isolated OS and application restore checks, and hardware/cutover readiness remain open. The Dec 24 AD replication proof predates DC02 shutdown; no current bidirectional replication claim is made. All eleven production guests were verified off at 14:49 UTC.
+
+The live ETA PowerShell display on V28 was refreshed and verified visible. It shows 10/11 full VM sets, UTIL system-only scope, and remaining RAID readiness blockers. Overall ETA remains pending. SSD failed commands/reads/writes were 63/29/32, unchanged from 13:50 and above the specified 22/20 baseline. Preserve originals and all test dependencies. No host reboot, live VMFS repair, firmware flash, datastore deletion, RAID initialization or cable move was performed. MigrationReady=false.
+
 ## V28 primary accepted; UTIL system-only verified — 2026-12-25 13:44 UTC
 
 The V28 local controller is accepted. Verify the active heartbeat and F: transition receipt before any ChatGPT01 shutdown. Keep DC01 available for directory dependencies and evaluate current capture capacity and source guards before each operation. Keep the old ChatGPT01 heartbeat paused.
