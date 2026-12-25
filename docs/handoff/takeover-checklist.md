@@ -1,3 +1,7 @@
+## UTIL01 interactive validation — 2026-12-25 23:28 UTC
+
+The isolated cached interactive sign-in is independently verified. The test is stopped and encrypted state is preserved. A Veeam database-version log marker was observed, but a functional configuration query remains open. Older history, staged archives and hardware gates remain unresolved. Full native packages remain 10/11. Keep migrationReady false.
+
 ## UTIL01 isolated boot follow-up — 2026-12-25 23:08 UTC
 
 The VBoxSVGA retry reached the sign-in screen. System events show PostgreSQL, Veeam Backup, Broker, Guest Catalog and Mount started. The isolated console is open for manual user sign-in. Keep NICs disabled and preserve encrypted snapshots and protected configurations. Verify interactive sign-in and a local read-only Veeam configuration query before claiming application functionality. Older history, staged archives and hardware gates remain open. Native packages are 10/11 and migrationReady remains false.
