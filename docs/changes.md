@@ -1,3 +1,11 @@
+## Detached Twitch original verified — 2026-12-25 15:12 UTC
+
+The distinct detached original Twitch extent and its descriptor were encrypted directly from the ESXi datastore and independently decrypted and SHA-256 checked. The 25,769,803,776-byte extent matched the archived descriptor mapping; the source descriptor and extent size remained unchanged, and no VM referenced the original. This is a source-stream hash comparison with independent readback. ESXi supplied no native server checksum. The descriptor restore-helper test passed.
+
+Full current VM sets remain 10/11. UTIL01 has a verified system-only package and selected current primary data, with its 2 TiB D: disk excluded. Approximately 875.7 GB of older repository history exceeds current F: free space of 855.5 GB even before reserve. Additional staged/aborted archives have unresolved overlap and scope. Preserve all source storage and originals. UTIL remains off; a later startup requires a renewed cutoff review and explicit coordination.
+
+The live V28 ETA display tracks the detached copy and reports it verified, with overall RAID readiness pending. Broader OS/application restore checks and hardware/cutover gates remain open. No duplicate backup, destructive storage action, host reboot, firmware flash or cable move occurred. MigrationReady=false. The next decision concerns additional protected capacity and the retained D:/history scope.
+
 ## DC01 current capture verified; RAID readiness pending — 2026-12-25 14:50 UTC
 
 DC01 was gracefully shut down and verified off at 14:37:37 UTC after the other ten production guests were off. The V28 control path uses router DNS and direct strict-TLS ESXi access. Guest shutdown and powered-off events were recorded with no reconfiguration event. DC01's four-file, 13,148,516,143-byte native package passed independent decryption and hashes at 14:48:20 UTC, with source off and configuration unchanged. A descriptor reconstruction passed. No duplicate capture was started.
