@@ -1,3 +1,9 @@
+## Blue-Boi UTIL archive comparison passed — 2026-12-25 17:35 UTC
+
+Both existing Blue-Boi UTIL archive ciphertext lengths and SHA-256 hashes matched their recorded receipts. A separate read-only authenticated decryption of the primary archive compared actual member lengths and SHA-256 hashes with the December 25 source inventory. Of 171 current files, 170 matched, one differed and none were missing. The changed 542-byte VeeamCatalog Index/Machines/unpacked_data.txt is included in the independently verified V28 F: current delta. The archive remains a December 19 copy. This comparison does not cover older repository history or all staged archives.
+
+The Blue-Boi ETA window was refreshed to show the comparison result and the primary checkpoint was synced. No production file was changed, transferred or deleted. Preserve original data and restore dependencies. Full VM packages remain 10/11 and RAID migration readiness remains pending.
+
 ## Blue-Boi ETA mirror and archive check — 2026-12-25 17:05 UTC
 
 Desktop Commander verified Blue-Boi online. Its G: had 265.96 GB free and D: had 167.30 GB free. The prior encrypted UTIL system and primary archives remain present. A new read-only SHA-256 check of the system archive matched the recorded length and digest. The primary archive check was still running at the last successful observation. The December 20 content audit covered 20 system and 175 primary files, which does not establish equivalence to the December 25 primary inventory.
