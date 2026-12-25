@@ -1,3 +1,22 @@
+## UTIL system-only capture restarted after diagnosis — December25 2026 12:15 UTC
+
+Read-only authenticated diagnostics at12:06:48 confirmed all11 exact production guests: nine off, DC01/ChatGPT01 on; UTIL MoRef14 remains off with unchanged config2026-12-24T02:40:52.642326Z. Paged supported standalone DiagnosticManager calls to EOF: vmkernel57,136lines/58pages, hostd7,263lines/8pages. Kernel's latest timestamp was10:56:02, so no contemporaneous kernel record establishes storage health at the11:29 timeout. Hostd records a75,190ms write followed by broken pipe, HTTP NFC transfer failure/reset at11:30:34, and export task timeout at11:39:07. This corroborates failed transport termination but does not isolate physical storage versus client/network cause. Existing physical storage faults remain open. Sanitized F: UTIL01-export-paged-diagnostics-20261225-1205.json is preserved; current API behavior was checked against Broadcom's BrowseDiagnosticLog documentation.
+
+V28 read-only checks at12:07:57 confirmed no other capture producer, original reviewed capture/module hashes,74.7GB C /984.6GB F free and direct Wi-Fi192.168.1.203 route to192.168.1.137. Last WLAN association informational events were11:30; those do not prove cause. Rechecked exact SaveDaWorld SanDisk2529K2A007DD, existing normal-off/readiness receipts and all nine-off/two-on dependencies. A fresh authenticated preflight found no active native export and no UTIL power-on event since the10:56:05 cutoff. No route, source power/config/data or service change occurred.
+
+Launched **one reviewed retry**, using the unchanged hash-verified selected capture and standard encryption module, without a retry loop or overwriting anything:
+- Coordinator **RDC3476 / child19196**, capture **17820**.
+- Wrapper **retry-util-system-only-20261225-1210.ps1**, SHA256 **5334e073e7c82916753b09da01fc63a76e6d941c388ec871c1dd33c603a76f20**.
+- Work **UTIL01-System-Retry-20261225-1210**; actual capture **Current-UTIL01-SYSTEM-SystemOnlyRetry1210-Cold-Native**.
+- Review passed12:11:01; actual selected C transfer active12:12:20 at **71,920,418bytes**, no new observed error.
+- **C plus NVRAM only**,121GiB native cap; both original source disks stay attached,2TiB D explicitly excluded. Original SystemOnlyV1 error,15 encrypted chunks/receipts and partial remain preserved.
+
+Native server checks, lease/selected descriptor completion and actual independent F: decryption/full hashes remain pending. Unexpected behavior stops; no duplicate or automatic retry. Current proof/plan must remain system-only and outside full-role count. Restore helper stays unchanged until actual partial success can be integrated with explicit limitations. Review: F: UTIL01-system-only-retry-review-20261225-1210.json.
+
+**Full independently decrypted/hash-verified coverage remains8/11**: ROOTCA,CA,TWITCH,APP,SEC,DC02,GAME,EX. UTIL/DC01/ChatGPT01 remain incomplete. UTIL's selected current primary171files/132,321,347,485bytes remain independently protected by actual baseline receipts plus the1055 delta/cutoff; this is neither whole-D nor full-VM recovery.875,684,333,213bytes older repository history, staged archive scope/capacity, detached Twitch original and other previously stated limits remain open. Only ROOTCA/CA/TWITCH have current isolated OS boot observations; other boots/authenticated applications remain limited.
+
+Nine production guests remain off intentionally. Live V28 primary control handoff is still pending; owner step was already requested, so do not repeat it unchanged. Verify LOCAL execution host/tools/GitHub/surviving scheduler before stopping ChatGPT01. The separate isolated UTIL force/RAM approval remains unanswered; no force/resize/reset/repeated BMR occurred. All source/F:/legacy/Blue-Boi originals and test/snapshot dependencies remain preserved. No host reboot, VMFS repair, firmware flash, datastore deletion, RAID initialization or cable move. MigrationReady=false; no overall ETA, complete-recoverability or vulnerability-free claim.
+
 ## UTIL export timed out; three current recovery sets remain — December25 2026 11:45 UTC
 
 Current full independently decrypted/hash-verified coverage remains **8/11**: ROOTCA, CA, TWITCH, APP, SEC, DC02, GAME and EX. **UTIL01, DC01 and ChatGPT01 still lack complete current recovery sets.** Only ROOTCA/CA/TWITCH have current isolated OS boot observations; other boots and authenticated application checks remain limited.
