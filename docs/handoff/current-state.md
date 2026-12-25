@@ -1,3 +1,7 @@
+## UTIL01 offline configuration checked — 2026-12-25 22:17 UTC
+
+The restored encrypted system disk was inspected read-only. Windows build 26100 (24H2), core sign-in binaries and registry hives are present. The active control set contains 21 matching service entries. The configured binaries for Veeam Backup, Broker, Catalog, Transport, Mount and PostgreSQL were found and their PE headers and SHA-256 hashes were checked. This establishes offline configuration and file presence only. The isolated console remained black after secure-attention input, with all NICs disabled. Live sign-in and service startup remain unverified. Full native packages remain 10/11 and RAID migration remains on hold. Evidence is on F: in UTIL01-offline-verification-20261225.json and UTIL01-offline-configuration-binaries-20261225.json.
+
 ## UTIL01 selected restore validated on V28 — 2026-12-25 21:04 UTC
 
 The Blue-Boi encrypted primary archive, current supplement and protected archive-key envelope were copied to F: on V28 and all three ciphertext SHA-256 values matched. The supplement was also rewrapped for the enrolled V28 recovery certificate and independently opened with the same ZIP hash. The temporary transfer listener and firewall rule were removed and verified absent.
