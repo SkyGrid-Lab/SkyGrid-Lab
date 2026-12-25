@@ -1,3 +1,9 @@
+## RAID readiness remains closed — 2026-12-25 17:55 UTC
+
+A strict-TLS read-only ESXi check found all 11 production VMs powered off. DATASTORE still spans four Intel SSDs on vmhba0. The Samsung boot/OSDATA device also remains on vmhba0. The Broadcom MegaRAID controller is detected as vmhba2 with no active device paths. The affected SSD PHYM816201EH1P9DGN reports 63 failed commands, 29 failed reads and 32 failed writes. A second member PHYM816200CQ1P9DGN reports 25, 16 and 7 respectively. These are cumulative counters and do not establish a new failure during this check.
+
+The selected Blue-Boi primary-data plan is verified, including the current overlay. Full VM packages remain 10/11, and an isolated full UTIL restore, broader application validation, older repository history and staged archive disposition remain open. Hardware target layout and destructive cutover require explicit approval. No storage changes occurred. MigrationReady=false. The sanitized live receipt is F: `RAID-readiness-readonly-20261225-1755.json`.
+
 ## Blue-Boi selected for UTIL primary recovery — 2026-12-25 17:42 UTC
 
 The owner selected the verified Blue-Boi primary archive as the UTIL01 recovery base. A small current supplement was re-encrypted to the enrolled Blue-Boi recovery certificate and placed beside the archive. Its ciphertext hash matched after transfer. Blue-Boi decrypted it in memory and verified all eight overlay members against the December 25 source hashes. The current inventory binds 171 files and 126 directories with ACL and timestamp metadata. The authenticated base matched 170 files, with one difference and zero missing. The overlay covers that difference.
