@@ -1,3 +1,11 @@
+## UTIL primary refresh preserved — December 25, 2026, 00:15 UTC
+
+A fresh read-only primary-data inventory at00:08 found the same171files/126directories. Of the170 baseline reuse candidates, file size/time/ACL metadata stayed matched; directory ACLs also matched. The same542-byte Veeam catalog index had a newer modification time (22:06 versus07:06). Captured it again with current inventory/ACL metadata into **UTIL01-current-primary-20261225-0010.cms**, preserving the earlier capsule.
+
+Independent V28 verification passed at**00:13:30 UTC**: encrypted transfer byte hash, actual CMS decryption, ZIP length/hash, exact members, changed-file source/content hash and170 original independent receipts. Evidence: **UTIL01-current-primary-20261225-0010-verified.json**. The170 reused files were not freshly content-hashed, and **this is not a final cutoff or a current UTIL system-disk backup**. Native repository history scope remains separate.
+
+At00:05 GAME's full export had received67,424,394,354bytes and the isolated Windows C: recovery was at59percent; both remained active without a new error. Current verified VM sets remain6/11, with all previous shutdown/dependency/destructive-cutover gates unchanged. The live display was refreshed from these observations.
+
 ## Workspace cleared; native Windows restore running — December 24, 2026, 21:55 UTC
 
 The seven-file temporary cleanup **completed21:46:14 UTC**, worker19368 EXIT0: **54,757,450,243bytes** of own verified SEC/DC02 raw staging, two failed regenerated clones and three generated/decoded selftest files were removed. Fresh hashes matched the independent receipts/generated source; exact path/time/size/exclusive-open and six VM/snapshot reference checks passed. Only the two unused failed clone media were unregistered. C: free110.73→169.35GB also reflects release of the resumed test's saved-state file. **All F:/source/legacy/Blue-Boi originals, compact VDIs, current metadata and populated WSB staging remain intact.** Evidence: workspace-cleanup-2135.json. Rehydrate deleted current raw disks from F: if needed; do not rerun completed copiers/selftests against their old paths.
