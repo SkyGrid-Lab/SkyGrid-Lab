@@ -1,3 +1,7 @@
+## UTIL01 offline configuration verified — 2026-12-25 22:17 UTC
+
+Inspected the restored encrypted system disk read-only. Windows core files and hives were present. Six configured Veeam and PostgreSQL service binaries had valid PE headers and were hashed. The isolated console remained black after secure-attention input. Live sign-in and service startup remain unverified. No production changes or duplicate exports were made. The read-only ETA notes were updated. Evidence is in the two UTIL01 offline verification receipts on F:. Full native packages remain 10/11 and RAID migration remains on hold.
+
 ## UTIL01 selected restore and transfer verified — 2026-12-25 21:04 UTC
 
 Copied the selected encrypted Blue-Boi primary archive, supplement and protected archive-key envelope to V28 F:. Independent ciphertext hashes matched. Rewrapped the supplement for V28 and verified the unchanged ZIP hash. The temporary listener and scoped firewall rule were removed.
