@@ -1,3 +1,9 @@
+## Blue-Boi ETA mirror and archive check — 2026-12-25 17:05 UTC
+
+Desktop Commander verified Blue-Boi online. Its G: had 265.96 GB free and D: had 167.30 GB free. The prior encrypted UTIL system and primary archives remain present. A new read-only SHA-256 check of the system archive matched the recorded length and digest. The primary archive check was still running at the last successful observation. The December 20 content audit covered 20 system and 175 primary files, which does not establish equivalence to the December 25 primary inventory.
+
+A visible read-only ETA display was launched and its window visibility verified on Blue-Boi. The primary V28 heartbeat is configured to refresh sanitized checkpoints through Desktop Commander when reachable. The display marks checkpoints older than 45 minutes stale. Local hash-worker I/O provides an approximate verification-only ETA while the worker is active. No second controller, backup, transfer or deletion was started.
+
 ## UTIL occupied-data review — 2026-12-25 16:40 UTC
 
 The owner clarified that only occupied UTIL data is wanted. No full 2 TiB disk capture is requested. The December 25 bounded inventory recorded 1,875.05 GB of logical files, including approximately 132.32 GB of selected primary data with independent recovery evidence. VeeamBackups accounted for 1,742.73 GB. Its nested Blue-Boi staging accounted for 386.99 GB, including approximately 196.58 GB of UTIL archives and 186.73 GB of UTIL staging. Older repository history was separately estimated at 875.68 GB outside selected chains. These figures overlap and cannot be summed.
