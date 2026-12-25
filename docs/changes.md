@@ -1,3 +1,11 @@
+## UTIL01 selected restore and transfer verified — 2026-12-25 21:04 UTC
+
+Copied the selected encrypted Blue-Boi primary archive, supplement and protected archive-key envelope to V28 F:. Independent ciphertext hashes matched. Rewrapped the supplement for V28 and verified the unchanged ZIP hash. The temporary listener and scoped firewall rule were removed.
+
+An isolated file restore authenticated all 171 selected current files, materializing and rehashing 169 and stream-verifying two large files. ACL syntax was checked with source-domain aliases normalized; original ACLs were not applied. The current encrypted system disk was reconstructed and every written block read back. The v3 isolated VM reached Windows “Getting ready” with all NICs disabled; later screens were black. Sign-in and services remain unverified. A normal ACPI shutdown was requested, and the test remained running at the checkpoint. The earlier v2 test lost encryption registration when the medium was closed and failed to boot. Its correction and saved state remain preserved.
+
+The strict-TLS production check at 21:03 UTC found all 11 production VMs off. No production or RAID changes occurred. Full native VM packages remain 10/11; history, staged archive disposition, broader restore checks and hardware gates remain open. MigrationReady=false. See F: `UTIL01-restore-validation-20261225.json`.
+
 ## RAID readiness remains closed — 2026-12-25 17:55 UTC
 
 A strict-TLS read-only ESXi check found all 11 production VMs powered off. DATASTORE still spans four Intel SSDs on vmhba0. The Samsung boot/OSDATA device also remains on vmhba0. The Broadcom MegaRAID controller is detected as vmhba2 with no active device paths. The affected SSD PHYM816201EH1P9DGN reports 63 failed commands, 29 failed reads and 32 failed writes. A second member PHYM816200CQ1P9DGN reports 25, 16 and 7 respectively. These are cumulative counters and do not establish a new failure during this check.
