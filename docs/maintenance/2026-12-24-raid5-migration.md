@@ -1,3 +1,11 @@
+## UTIL occupied-data review — 2026-12-25 16:40 UTC
+
+The owner clarified that only occupied UTIL data is wanted. No full 2 TiB disk capture is requested. The December 25 bounded inventory recorded 1,875.05 GB of logical files, including approximately 132.32 GB of selected primary data with independent recovery evidence. VeeamBackups accounted for 1,742.73 GB. Its nested Blue-Boi staging accounted for 386.99 GB, including approximately 196.58 GB of UTIL archives and 186.73 GB of UTIL staging. Older repository history was separately estimated at 875.68 GB outside selected chains. These figures overlap and cannot be summed.
+
+The inventory is dated and did not prove unique allocated bytes or complete file-content coverage. UTIL remains off. Blue-Boi SMB was unreachable from V28 during this review, so current destination capacity and copy integrity could not be checked. Staged copies and the aborted archive are candidates for comparison only. Verify hashes, unique content, linked-chain dependencies and retention before any removal. Preserve all originals. No move, deletion, restart or backup was initiated.
+
+The live V28 ETA now displays occupied-data scope review. The local occupied-data review lists the available categories. Full current VM packages remain 10/11 and migration readiness remains false.
+
 ## DC01 isolated boot remains unvalidated — 2026-12-25 16:32 UTC
 
 On V28CM02, reconstructed the already verified DC01 package and imported a separate isolated VirtualBox test with all eight network adapters disabled. No production source reads or production changes occurred. EFI showed the Microsoft and Boot directories. Selecting the fallback loader produced a bootmgfw.efi load in the VirtualBox log, but no Windows sign-in was observed. The test is saved with its own media retained. This does not establish a successful OS or application restore.
