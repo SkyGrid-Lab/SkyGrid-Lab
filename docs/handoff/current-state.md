@@ -1,3 +1,13 @@
+## UTIL01 selected restore validated on V28 — 2026-12-25 21:04 UTC
+
+The Blue-Boi encrypted primary archive, current supplement and protected archive-key envelope were copied to F: on V28 and all three ciphertext SHA-256 values matched. The supplement was also rewrapped for the enrolled V28 recovery certificate and independently opened with the same ZIP hash. The temporary transfer listener and firewall rule were removed and verified absent.
+
+An isolated file restore authenticated the archive and verified all 171 current file contents using the eight-file overlay. It materialized and rehashed 169 files on a private NTFS test folder; two large files were verified through the authenticated stream. All 297 file/directory ACL strings passed syntax checks with source-domain aliases normalized for validation only. Original ACLs were not applied. File timestamps were applied to the materialized files.
+
+The current 120 GiB logical system disk was reconstructed to a registered encrypted VirtualBox VDI, with all written blocks read back and the native source SHA-256 matched. The isolated VM uses an encrypted differencing snapshot and all eight NICs are disabled. Windows reached “Getting ready”; later screens were black. Sign-in and application functionality remain unverified. A normal ACPI shutdown was requested and the isolated VM was still running at the checkpoint. An earlier test lost its encryption registration after the medium was closed and failed to boot; its correction and saved state are preserved. The v3 test retains the registered encryption metadata.
+
+The production UTIL VM and all 11 production guests were powered off at the strict-TLS check at 21:03 UTC. No production or storage configuration was changed. Full native VM packages remain 10/11. Older repository history and staged archive disposition remain unresolved. RAID migration readiness remains false. Evidence is F: `UTIL01-restore-validation-20261225.json` and its referenced receipts.
+
 ## RAID readiness remains closed — 2026-12-25 17:55 UTC
 
 A strict-TLS read-only ESXi check found all 11 production VMs powered off. DATASTORE still spans four Intel SSDs on vmhba0. The Samsung boot/OSDATA device also remains on vmhba0. The Broadcom MegaRAID controller is detected as vmhba2 with no active device paths. The affected SSD PHYM816201EH1P9DGN reports 63 failed commands, 29 failed reads and 32 failed writes. A second member PHYM816200CQ1P9DGN reports 25, 16 and 7 respectively. These are cumulative counters and do not establish a new failure during this check.
