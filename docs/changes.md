@@ -1,3 +1,7 @@
+## UTIL01 interactive sign-in verified — 2026-12-25 23:28 UTC
+
+The owner confirmed sign-in and the isolated Security log recorded a cached interactive sign-in. Normal shutdown did not complete. The authorized isolated-only force stop preserved the encrypted state with matching hashes. A Veeam database-version marker was found in the boot-window service log. No functional Veeam query was verified. No production change or duplicate backup occurred. The ETA readiness note reflects the new evidence. Native coverage remains 10/11 and RAID migration remains on hold.
+
 ## UTIL01 isolated boot and service events verified — 2026-12-25 23:08 UTC
 
 The owner authorized stopping the isolated test. Preserved the encrypted state and protected configuration, then retried with VBoxSVGA. The Windows sign-in screen appeared. System events confirmed startup of PostgreSQL 15 and Veeam Backup, Broker, Guest Catalog and Mount. The inspected application event window had zero Veeam error-level events. Interactive sign-in and a functional Veeam query remain unverified. A proposed WinPE diagnostic helper did not run its probe and the service was confirmed absent. The isolated console was reopened for manual sign-in with all NICs disabled. Production was unchanged, no duplicate backup ran, and native coverage remains 10/11. The ETA readiness note was updated.
