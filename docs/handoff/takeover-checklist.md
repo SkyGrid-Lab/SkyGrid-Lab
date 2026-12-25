@@ -1,3 +1,7 @@
+## UTIL01 offline verification — 2026-12-25 22:17 UTC
+
+Offline Windows configuration and six critical service binaries passed presence and PE-header checks. Preserve the isolated v3 VM and encrypted snapshot. Its console remains black and live sign-in and service startup are unverified. Continue only with an authorized isolated diagnostic path. Resolve older history and staged archives before claiming complete scope. Full native coverage remains 10/11 and migrationReady remains false.
+
 ## UTIL01 restore checkpoint — 2026-12-25 21:04 UTC
 
 The selected Blue-Boi archive and supplement are on V28 and verified. The isolated file test checked 171 current files, materialized and rehashed 169, and stream-verified two large files. ACL syntax was checked with domain aliases normalized; original ACLs were not applied. The current encrypted system disk passed source authentication and written-block readback. The isolated v3 VM has no NICs and reached Windows “Getting ready” before its screen went black. Sign-in and application checks remain open. A normal ACPI shutdown request did not stop the test by the checkpoint. Preserve the VM, snapshot, encrypted disk, protected password envelope and earlier test evidence. The VM configuration, including wrapped disk metadata, was additionally protected and independently read back in `UTIL01-Isolated-Current-System-v3-20261225/isolated-vm-config-protected.cms`; its receipt is alongside it.
