@@ -1,3 +1,11 @@
+## DC01 isolated boot remains unvalidated — 2026-12-25 16:32 UTC
+
+On V28CM02, reconstructed the already verified DC01 package and imported a separate isolated VirtualBox test with all eight network adapters disabled. No production source reads or production changes occurred. EFI showed the Microsoft and Boot directories. Selecting the fallback loader produced a bootmgfw.efi load in the VirtualBox log, but no Windows sign-in was observed. The test is saved with its own media retained. This does not establish a successful OS or application restore.
+
+Full current VM packages remain 10/11. UTIL01 remains off with its system disk independently verified and its 2 TiB D: excluded. F: has 855.5 GB free, insufficient for the full disk and reserve. Independent storage and authorization for the full-D read are pending. No full-D capture or duplicate backup was started. Preserve the original, partials and rollback dependencies.
+
+The live V28 ETA display was updated and its visible process verified. It shows the remaining storage gate and pending RAID readiness. MigrationReady=false. Hardware and broader restore checks remain open.
+ 
 ## Detached Twitch original verified — 2026-12-25 15:12 UTC
 
 The distinct detached original Twitch extent and its descriptor were encrypted directly from the ESXi datastore and independently decrypted and SHA-256 checked. The 25,769,803,776-byte extent matched the archived descriptor mapping; the source descriptor and extent size remained unchanged, and no VM referenced the original. This is a source-stream hash comparison with independent readback. ESXi supplied no native server checksum. The descriptor restore-helper test passed.
