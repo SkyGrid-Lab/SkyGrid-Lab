@@ -1,3 +1,11 @@
+## V28 primary accepted; UTIL system-only verified — 2026-12-25 13:44 UTC
+
+Local execution and Win32_ComputerSystem confirmed V28CM02. Canonical GitHub access and strict-TLS authenticated ESXi access passed. ESXi build 24784741 showed DC01 and ChatGPT01 on, the nine other production guests off. UTIL MoRef 14 remains off with its original 120 GiB and 2 TiB disks attached, unchanged configuration and no snapshots. No active export was observed.
+
+The existing UTIL retry finished and its independent system-only proof covers four files. A descriptor was reconstructed and hash-verified using the updated restore helper, whose previous version is preserved. The D disk is excluded. Full current coverage remains 8/11, with DC01 and ChatGPT01 incomplete. UTIL D/history, detached Twitch data, and broader boot and application checks remain open.
+
+V28 primary acceptance and the single active local continuation heartbeat are recorded on SaveDaWorld in PRIMARY-ACCEPTANCE-V28-20261225.json and controller-transition.json. The heartbeat target and active state were checked locally. The old ChatGPT01 heartbeat was verified paused at 13:33 UTC in the handoff and must remain paused. No duplicate backup or production power change was made. Preserve all originals and test dependencies. MigrationReady remains false. No forced power, host reboot, VMFS repair, firmware flash, datastore deletion, RAID initialization or cable moves are authorized.
+
 ## Native UTIL transfer complete; controller handoff corrected — December25 2026 13:35 UTC
 
 UTIL's reviewed system-only retry completed native transfer and server size/checksum matching at13:28:56: C disk40,085,825,024bytes plus NVRAM270,840bytes. Selected descriptor validation passed, and native lease completed13:28:57 with source off/config unchanged. Descriptor SHA2568e462f98ce9aec19152d3c6bf0fefad15a2df3c7f0fa17ddd508ffcbbbc2c0d2. At13:33:37 actual F: independent decryption was21,899,640,832 of40,086,095,864bytes; final independent hashes/package/source-after-verification remain pending. Do not infer success or restart this sole producer3476/19196/17820. Full current count stays8/11; a successful UTIL system-only package remains partial, with D/history scope open.

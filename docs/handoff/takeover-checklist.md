@@ -1,3 +1,9 @@
+## V28 primary accepted; UTIL system-only verified — 2026-12-25 13:44 UTC
+
+The V28 local controller is accepted. Verify the active heartbeat and F: transition receipt before any ChatGPT01 shutdown. Keep DC01 available for directory dependencies and evaluate current capture capacity and source guards before each operation. Keep the old ChatGPT01 heartbeat paused.
+
+V28 primary acceptance and the single active local continuation heartbeat are recorded on SaveDaWorld in PRIMARY-ACCEPTANCE-V28-20261225.json and controller-transition.json. The heartbeat target and active state were checked locally. The old ChatGPT01 heartbeat was verified paused at 13:33 UTC in the handoff and must remain paused. No duplicate backup or production power change was made. Preserve all originals and test dependencies. MigrationReady remains false. No forced power, host reboot, VMFS repair, firmware flash, datastore deletion, RAID initialization or cable moves are authorized.
+
 
 ## 2026-11-23 recovery and patch checkpoint
 
