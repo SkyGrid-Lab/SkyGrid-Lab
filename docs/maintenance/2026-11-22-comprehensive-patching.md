@@ -1,3 +1,13 @@
+## ChatGPT01 normal shutdown and current capture — 2026-12-25 13:52 UTC
+
+V28 remains the accepted primary with one active local heartbeat. ChatGPT01 was gracefully shut down and verified off at 13:48:21 UTC. The coordinator stopped before capture because the ESXi change version changed at shutdown. The event query showed guest shutdown followed by powered-off, with no reconfiguration event in the queried interval. The exact VMX, one 100 GiB disk and absence of snapshots were verified. The shutdown receipt records both versions. DC01 remains on.
+
+A single new ChatGPT01 native encrypted capture is running under PID 6948 on V28, started 13:49:14 UTC. It was transferring at 13:52:09 UTC. No independent completion proof exists yet. The initial launcher failed before shutdown because of Windows PowerShell module loading; the preserved logs distinguish that attempt. Do not start another capture.
+
+The affected SSD PHYM816201EH1P9DGN reported 63 failed commands, 29 failed reads and 32 failed writes at 13:50:55 UTC, exceeding the recorded 22/20 baseline. SMART reported OK, which does not establish healthy storage. The reviewed recent vmkernel and hostd slices showed no matching new storage/transfer errors. The F: protection review records scope and limitations. Keep stopped workloads off, retain DC01 for directory dependency, preserve all originals and plan replacement under the existing gated migration procedure. No physical work or destructive cutover is authorized.
+
+Full verified current coverage remains 8/11. UTIL system-only is partial, and D/history and restore limitations remain open. MigrationReady=false.
+
 ## V28 primary accepted; UTIL system-only verified — 2026-12-25 13:44 UTC
 
 Recovery and control checkpoint. Current full recovery remains 8/11. The UTIL system-only package passed independent verification and descriptor reconstruction, with D/history excluded. V28 has accepted primary control and verified one active local heartbeat. Patching remains gated on recovery and storage prerequisites. Lifecycle, licensing, activation, services, hardware and security findings remain open.
