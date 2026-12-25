@@ -1,3 +1,7 @@
+## UTIL01 isolated boot follow-up — 2026-12-25 23:08 UTC
+
+The VBoxSVGA retry reached the sign-in screen. System events show PostgreSQL, Veeam Backup, Broker, Guest Catalog and Mount started. The isolated console is open for manual user sign-in. Keep NICs disabled and preserve encrypted snapshots and protected configurations. Verify interactive sign-in and a local read-only Veeam configuration query before claiming application functionality. Older history, staged archives and hardware gates remain open. Native packages are 10/11 and migrationReady remains false.
+
 ## UTIL01 offline verification — 2026-12-25 22:17 UTC
 
 Offline Windows configuration and six critical service binaries passed presence and PE-header checks. Preserve the isolated v3 VM and encrypted snapshot. Its console remains black and live sign-in and service startup are unverified. Continue only with an authorized isolated diagnostic path. Resolve older history and staged archives before claiming complete scope. Full native coverage remains 10/11 and migrationReady remains false.
