@@ -1,3 +1,13 @@
+## Recovery validation follow-up (2026-12-26 15:01 UTC)
+
+- The isolated ens192 matches ESXi MAC 00:0c:29:70:71:dc. The matching netplan stanza uses DHCP with match name e* and DC DNS. No live IPv4 address or default route was available to verify the original DHCP route. No ARP owner or PTR was observed for .177. Both DCs returned .176 for the issuer and PKI A records. The actual skygrid-step-ca service and CRL timer were active, and the issuer and nginx listened on 9443 and 80. Recent issuer logs contained unclassified error or failure messages. Cutover and issuer endpoint validation remain pending.
+- EX01 guest access remains unavailable. UTIL01 live SMTP portproxy maps 10.90.0.2:2526 to 192.168.1.152:25. An EX01 move requires authorized guest access and a separate mail-flow decision.
+- TWITCH01 netplan specifies 192.168.1.35/24 with gateway .1, but its explicit MAC selector differs from the connected VMware NIC. Networkd reports ens192 unmanaged and down. Both local miner HTTP endpoints returned 200 and both public HTTPS routes returned 302. A netplan selector change requires approval under the current runbook, which authorizes diagnosis.
+- UTIL01 local strict-TLS monitoring returned HTTP 200, and Veeam Backup and Broker were running. ChatGPT01 monitoring timed out.
+- Both DCs resolved internal CA addresses, reported zero consecutive inbound replication failures for the checked domain partition, and reported recent successful time synchronization.
+
+The V28 pause remains recorded in transfer evidence. WinRM was unavailable. No production configuration changed. Guest upgrades and autostart remain gated on recovery validation. Local evidence: controller-blocked-20261226T1501170820336Z.json.
+
 ## Controller validation and recovery blockers — 26 December 2026 14:54 UTC
 
 ChatGPT01 verified its scheduled launcher, strict ESXi TLS, the RAID5 datastore, all 11 expected VMs and privileged CA01 access. V28CM02's pause is recorded in the transfer receipt. A fresh WinRM query timed out, so its current scheduler state could not be independently reconfirmed.
