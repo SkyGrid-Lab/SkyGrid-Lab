@@ -1,3 +1,13 @@
+## Current-data scope and hardware gate — 2026-12-26 02:30 UTC
+
+The V28 recovery sets account for all 11 VMs within the owner's current-data scope. Ten are full native packages. UTIL01 has its verified system disk, 171 selected current files totaling 132,321,347,485 bytes, and the newest Veeam configuration backup. The 2 TiB data disk and historical restore points were excluded.
+
+A bounded read-only inspection of the powered-off UTIL source found matching size and modification time for all 171 selected files. The earlier authenticated restore verified their content, with 169 materialized and two streamed. The inventory classified 928 user entries with no unresolved user records. The latest Veeam configuration backup was protected and its readback hash matched. Historical chains and staged archives remain at the source with their dependencies preserved. They have no complete recovery proof in this set.
+
+The restore tools and addendum in F:\\SkyGrid-Recovery-20261224\\Tools cover current file reconstruction, the protected configuration backup, and a guarded domain-permissions procedure. File and configuration preflights passed. The tar extractor passed a synthetic test and a bounded source-prefix check. All 297 security descriptors parsed with a synthetic domain SID. Full extraction was not repeated, and real domain ACLs, Veeam configuration import and a full-domain boot remain unverified.
+
+All 11 production VMs were off at the latest read-only check. Four DATASTORE SSDs remain on vmhba0, with zero device paths on MegaRAID vmhba2. The affected SSD reports 63 failed commands and 29 failed reads, above the recorded 22 and 20 baseline. These counters were unchanged from the December 25 17:55 check. Preserve the source, plan replacement and coordinate the exact physical disks and controller before any destructive cutover. Migration readiness remains false.
+
 ## Current-domain restore mapped — 2026-12-26 02:05 UTC
 
 The owner clarified that V28’s backup drive must restore the entire current domain after the RAID 5 rebuild. Historical Veeam restore points are outside the requested scope. Preserve the existing repository and staged archives until any current-only dependencies are classified.
