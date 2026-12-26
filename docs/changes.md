@@ -1,3 +1,11 @@
+## Live Network website published — 26 December 2026 15:46 UTC
+
+Published Sites version49 at https://skygridlab.com/#network, source34b00458002286d1645ac0195cba3fdc54803115. Added the administrator-only live11-VM topology, MAC-matched reported IPv4, NIC isolation/power state, configured ports, negotiated1Gbps host link and current RAID logical capacity/free space. ROOTCA is intentionally offline; EX01/CA01 show isolated and TWITCH's LAN IP unconfirmed. Replaced the obsolete dated maintenance banner with current recovery status; stale/error data does not imply healthy state.
+
+UTIL's GET /admin?network=1 remains inside the existing Domain Admin session gate: anonymous401, authenticated200 with11VMs, POST405. A single-instance read-only ChatGPT01 collector runs every minute while hUnte remains logged on; several actual/scheduled runs passed. It uploads only its own small metadata file through strict-TLS VMware Tools, with credentials in memory from the existing restricted vault. No new listener, firewall/DNS/VM/storage/mail change or second model/controller. Browser desktop/phone preview, JavaScript/state checks, native deployment and custom-domain HTML passed; private browser sign-in was not tested.
+
+UniFi's saved December20 samples are hidden as stale. Its running collector fails pinned gateway TLS with self-signed-certificate verification failure; trust was not weakened or a replacement certificate silently enrolled. Gateway identity/trust verification is still required for live bandwidth graphs. Mail credentials and the separate UTIL certificate-binding review remain pending. [Details and rollback](maintenance/2026-12-26-live-network-website.md).
+
 ## Certificate validity audit — 26 December 2026 15:29 UTC
 
 Strict public TLS passed for11 configured portal/application/mail/autodiscover names; active expiries range29January–5March2027. Mail still returns530/error1033 despite valid Cloudflare TLS. DC01/DC02 live LDAP/GC/WinRM and RDP bindings use valid January18 leaves; UTIL managed/RDP selection also expiresJanuary18. ESXi is valid throughFebruary2029; inspected Wazuh certificates and the root/issuer remain current. No immediate expiry-driven renewal was necessary for these active selections. Old superseded Windows certificates were retained.
