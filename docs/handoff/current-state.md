@@ -1,3 +1,7 @@
+## Drive carrier identified — 26 December 2026
+
+Owner's listing identifies passive Precision-compatible1B51FK200-600 trays; photos/package contents establish the mechanical carrier only. The stationary LED-equipped backplane and signal cabling remain unverified. No tray removal is needed to identify this model. [Listing evidence and remaining inspection](../maintenance/2026-12-26-drive-bay-led-investigation.md).
+
 ## Drive-bay LEDs: hardware identification required — 26 December 2026 16:12 UTC
 
 The owner requests functional per-bay activity lights and corrected their observation: none worked before or after RAID. Read-only ESXi checks confirm Precision5820/9341-8i/four-member RAID5; logical failed-command count remains5 with zero failed reads/writes. No enclosure LUN is exposed by this inventory, no controller CLI package is enrolled, and shell/SSH remain off. Physical bay LED electronics/backplane/cable sideband and the current LED setting are unverified.
