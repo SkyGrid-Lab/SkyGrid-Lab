@@ -1,3 +1,11 @@
+## Active-alert repairs verified — 26 December 2026 16:06 UTC
+
+Ten screenshot alerts reduced to six in a fresh authenticated response. Started the existing BRC1-27 through Wings; its original world loaded and Minecraft status25566 returns26.3 (modded25565 also responds). SEC01's normal wait-online retry passed; Wazuh services active/no failed units. With the owner's explicit approval, repaired TWITCH01's stale netplan MAC selector while retaining.35, gateway and DC DNS. Both miners healthy/HTTP200, maintenance active on8090, no failed units; public routes correctly require authentication. Root-only original network configuration and receipts preserved.
+
+The ESXi incident remains critical but now accurately describes the open pre-RAID SSD fault and unverified physical member health; matcher includes the new controller. Live Network collector port catalog corrected to8080/8081/8090. Fresh observer output confirms the four resolved conditions are gone. No timestamp-comparison bug was found or changed.
+
+Remaining six alerts: EX01 missing report, Starlink telemetry, unresolved physical SSD assessment, CA01 certbot/wait-online, and no recent nightly backup. Veeam job is disabled, still lists pre-import VM identities, and targets UTIL D: with only60.8GB free. SaveDaWorld is online with587.6GB free; existing recovery sources preserved. Do not enable/start the stale job. EX01 credential and CA DHCP allocation remain blocked; held UTIL certificate query still awaits review. Sole-controller prompt updated. [Evidence, remaining work and rollback](../maintenance/2026-12-26-active-alert-remediation.md).
+
 # SkyGrid controller handoff
 
 Prepared 26 December 2026 on V28CM02. This is the operational handoff for ChatGPT01. Read the controller-transition receipt before any changes. The canonical repository is `SkyGrid-Lab/SkyGrid-Lab` on GitHub. Read `AGENTS.md`, `docs/handoff/current-state.md`, `docs/handoff/takeover-checklist.md`, `docs/services.md`, `docs/operations.md` and the latest `docs/changes.md` first. The local V28 folder was a reference snapshot, not a Git checkout.
