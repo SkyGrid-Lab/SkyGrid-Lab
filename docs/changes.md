@@ -1,3 +1,7 @@
+## UTIL isolated shutdown pending — 2026-12-26 01:46 UTC
+
+The isolated test remained running after the normal ACPI shutdown request. No force stop was used. Preserve its snapshots and coordinate with the owner before further shutdown action. The Veeam GUI configuration enumeration was observed successfully, with one stopped job and zero objects. Blue-Boi is offline, so current capacity and staged archive comparisons remain unknown. Migration readiness remains false. See `F:\SkyGrid-Recovery-20261224\UTIL01-focused-veeam-shutdown-observation-20261226.json`.
+
 ## UTIL01 Veeam console configuration read verified — 2026-12-26 01:41 UTC
 
 The isolated Veeam console displayed a localhost connection and one stopped job with zero objects. This confirms the console can enumerate configuration. No job was started and PowerShell query execution remains unverified. A normal shutdown was requested for the isolated test. Production and storage were unchanged. RAID migration remains on hold.
