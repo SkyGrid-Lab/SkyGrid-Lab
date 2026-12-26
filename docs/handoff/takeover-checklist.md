@@ -1,3 +1,10 @@
+## ChatGPT01 continuation — 26 December 2026
+
+- Confirm the local host and `chatgpt-primary-active` transition receipt in `C:\ProgramData\SkyGrid\Recovery\ControlHandoff-20261226`. Check the single `SkyGrid-Controller-ChatGPT01` scheduled task and its latest result. It runs in the interactive user's session.
+- Confirm V28CM02's prior schedule remains paused. Never activate a second controller.
+- Follow the [full controller handoff](controller-handoff-20261226.md). CA01's original vault entry was verified on ChatGPT01. Check approved temporary addresses and internal DNS before connecting EX01/CA01, then validate services and AD replication.
+- Apply approved guest upgrades sequentially after recovery validation, then configure and verify autostart. Preserve rollback evidence and keep ROOTCA01 offline.
+
 ## Approved guest identifier work — 26 December 2026 14:10 UTC
 
 - UTIL permissions verified 297/297 and temporary share cleanup passed. Veeam local queries and local monitoring passed. Confirm monitoring from the network.
