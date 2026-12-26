@@ -1,3 +1,9 @@
+## Hardware topology clarification — 2026-12-26 02:41 UTC
+
+The owner confirmed the four DATASTORE SSDs are cabled to the motherboard. Zero MegaRAID paths is expected before the cable move. Verify the exact four SSD serials and compatible cabling with the host powered down, then verify controller discovery before any virtual-disk initialization. The affected SSD's counters exceed the recorded baseline, so preserve the source and plan replacement. Initialization can destroy the existing datastore.
+
+The recovery certificate on V28 is non-exportable. A portable, passphrase-protected recovery package has been prepared for local setup. Its creation awaits the owner's private passphrase entry. The original V28 recovery set remains unchanged. Do not mark migration ready until the required restore, access and hardware checks pass.
+
 ## Current UTIL recovery scope and hardware gate — 2026-12-26 02:30 UTC
 
 Verified V28CM02 ownership and inspected the powered-off UTIL data disk through bounded strict-TLS read-only ranges. All 171 selected current files matched source size and modification time. The offline inventory classified 928 user entries with no unresolved user records. Previously authenticated content verification covers the selection. Historical chains and staged archives remain preserved and excluded from the requested current-data scope.
