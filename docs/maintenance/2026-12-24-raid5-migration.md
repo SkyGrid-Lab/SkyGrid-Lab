@@ -1,3 +1,15 @@
+## Current-domain restore mapped — 2026-12-26 02:05 UTC
+
+The owner clarified that V28’s backup drive must restore the entire current domain after the RAID 5 rebuild. Historical Veeam restore points are outside the requested scope. Preserve the existing repository and staged archives until any current-only dependencies are classified.
+
+The live ESXi inventory matched all 11 VMs to native plans. All 45 planned native files have matching completion metadata and encrypted parts present. Ten VMs have full native packages. UTIL01 has a verified system disk plus 171 independently verified selected files, with its 2 TiB D: disk excluded. The selected file restore does not establish complete repository or staged-archive coverage. A read-only Veeam console listed one stopped job with zero objects. Full-domain boot and application validation remain untested.
+
+A current-domain restore helper and runbook were added to F:\\SkyGrid-Recovery-20261224\\Tools. The helper preflight unwrapped the protected recovery identity, checked the tool hash and located all 45 files’ encrypted parts. A small DC01 OVF reconstruction passed readback SHA-256. No full VM restoration or production change was made. The read-only ESXi event check found no matching changes in available events since the recorded cutoffs. Event retention limits this evidence.
+
+ESXi reports 3,500 GiB provisioned across 13 virtual disks and about 2,312 GiB used on DATASTORE. Four equal SSDs imply approximately 5,365 GiB theoretical RAID 5 capacity before overhead. The four source SSDs remain on vmhba0 and MegaRAID has zero device paths. Confirm hardware compatibility, exact disk targets and current UTIL dependencies before authorizing destructive cutover. Migration readiness remains false.
+
+Evidence includes `domain-restore-readiness-20261226.json` and the timestamped `domain-recovery-map` and `domain-cutover-readonly` receipts on F:.
+
 ## RAID readiness remains closed — 2026-12-25 17:55 UTC
 
 A strict-TLS read-only ESXi check found all 11 production VMs powered off. DATASTORE still spans four Intel SSDs on vmhba0. The Samsung boot/OSDATA device also remains on vmhba0. The Broadcom MegaRAID controller is detected as vmhba2 with no active device paths. The affected SSD PHYM816201EH1P9DGN reports 63 failed commands, 29 failed reads and 32 failed writes. A second member PHYM816200CQ1P9DGN reports 25, 16 and 7 respectively. These are cumulative counters and do not establish a new failure during this check.
