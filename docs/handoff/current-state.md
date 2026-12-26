@@ -1,3 +1,7 @@
+## Blue-Boi online inventory verified — 2026-12-26 01:53 UTC
+
+Blue-Boi returned online. Read-only inspection found the existing UTIL primary and system archives at their recorded lengths. The small current overlay SHA-256 matched the prior plan and the V28 copy. Existing authenticated archive proofs were reused without rehashing the large archives. Blue-Boi reported approximately 262.47 GB free on G: and 167.30 GB on D:. V28 F: had approximately 588.16 GB free. F: plus Blue-Boi G: is below the historical 875.68 GB estimate for older repository history. Capacity across multiple volumes does not establish chain completeness or archive uniqueness. Staged archive disposition and history remain unresolved. No transfer, deletion or production change occurred. See `F:\SkyGrid-Recovery-20261224\UTIL01-blueboi-online-inventory-20261226.json`. Full native packages remain 10/11 and migration readiness remains false.
+
 ## UTIL isolated shutdown pending — 2026-12-26 01:46 UTC
 
 The isolated test remained running after the normal ACPI shutdown request. No force stop was used. Preserve its snapshots and coordinate with the owner before further shutdown action. The Veeam GUI configuration enumeration was observed successfully, with one stopped job and zero objects. Blue-Boi is offline, so current capacity and staged archive comparisons remain unknown. Migration readiness remains false. See `F:\SkyGrid-Recovery-20261224\UTIL01-focused-veeam-shutdown-observation-20261226.json`.
