@@ -1,3 +1,9 @@
+## Hardware topology clarification — 2026-12-26 02:41 UTC
+
+The owner confirmed the four DATASTORE SSDs are cabled to the motherboard. Zero MegaRAID paths is expected before the cable move. Verify the exact four SSD serials and compatible cabling with the host powered down, then verify controller discovery before any virtual-disk initialization. The affected SSD's counters exceed the recorded baseline, so preserve the source and plan replacement. Initialization can destroy the existing datastore.
+
+The recovery certificate on V28 is non-exportable. A portable, passphrase-protected recovery package has been prepared for local setup. Its creation awaits the owner's private passphrase entry. The original V28 recovery set remains unchanged. Do not mark migration ready until the required restore, access and hardware checks pass.
+
 ## Current-scope handoff — 2026-12-26 02:30 UTC
 
 Use the V28 current-data recovery addendum and the main domain runbook in F:\\SkyGrid-Recovery-20261224\\Tools. Current scoped recovery sets account for 11 VMs, with 10 full native packages and a system-plus-selected-data recovery for UTIL01. The newest Veeam configuration backup is protected and hash verified. Older chains and staged archives remain preserved and outside the requested current-data scope.
