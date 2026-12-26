@@ -1,3 +1,13 @@
+## Current-data cutover gate — 2026-12-26 02:30 UTC
+
+The requested current-domain scope is accounted for by ten full native VM packages and UTIL01's verified system disk, 171 selected current files and newest Veeam configuration backup. The 2 TiB UTIL data disk and historical restore points were deliberately excluded. The bounded offline inventory matched all selected file sizes and timestamps. Earlier authenticated content checks provide the file hashes. Historical and staged repository data remain preserved at the source.
+
+The current-data restore addendum and guarded helpers are in F:\\SkyGrid-Recovery-20261224\\Tools. File and configuration preflights passed. The permission helper has a syntax-only test using a synthetic domain SID. Full-domain boot, actual domain access and Veeam configuration import remain unverified.
+
+The latest read-only check found all 11 production VMs off, four DATASTORE SSDs on vmhba0 and no MegaRAID paths. The affected SSD reports 63 failed commands and 29 failed reads, above the recorded 22 and 20 baseline. Preserve the source and plan replacement. Confirm exact physical serials, controller compatibility, cabling and rollback with the owner before any initialization. Exclude the boot SSD and F: backup drive.
+
+Follow the main runbook and UTIL addendum after an authorized cutover. Validate AD and DNS replication, service dependencies, domain permissions and Veeam configuration before accepting the restored domain. Migration readiness remains false.
+
 ## Current-domain restore mapped — 2026-12-26 02:05 UTC
 
 The owner clarified that V28’s backup drive must restore the entire current domain after the RAID 5 rebuild. Historical Veeam restore points are outside the requested scope. Preserve the existing repository and staged archives until any current-only dependencies are classified.
