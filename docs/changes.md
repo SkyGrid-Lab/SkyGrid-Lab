@@ -1,3 +1,7 @@
+## Blue-Boi online inventory verified — 2026-12-26 01:53 UTC
+
+Refreshed the Blue-Boi ETA mirror from the live V28 display. Read-only inspection confirmed the recorded UTIL archive lengths and the current overlay hash. The historical archive content proofs were retained without repeating large reads. Blue-Boi G: and D: free space measured approximately 262.47 GB and 167.30 GB. Historical chains and staged archive uniqueness remain unverified. No transfer or deletion occurred, and RAID remains on hold.
+
 ## UTIL isolated shutdown pending — 2026-12-26 01:46 UTC
 
 The isolated test remained running after the normal ACPI shutdown request. No force stop was used. Preserve its snapshots and coordinate with the owner before further shutdown action. The Veeam GUI configuration enumeration was observed successfully, with one stopped job and zero objects. Blue-Boi is offline, so current capacity and staged archive comparisons remain unknown. Migration readiness remains false. See `F:\SkyGrid-Recovery-20261224\UTIL01-focused-veeam-shutdown-observation-20261226.json`.
