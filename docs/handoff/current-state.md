@@ -1,3 +1,11 @@
+## RAID5 restore in progress — 26 December 2026 05:23 UTC
+
+V28CM02 is the active recovery controller. DataStore is the new four-drive MegaRAID RAID5 datastore. Nine of eleven VM imports have verified receipts. GAME01 and ChatGPT01 are streaming again from the existing encrypted backup after a recorded Ethernet interruption. Do not start another import or backup. The ChatGPT01 staging import is powered off and isolated. ESXi no longer lists the failed original partial VM or its directory and records its removal at 05:14 UTC. The encrypted source remains intact.
+
+UTIL01 is online with a new 180 GiB data disk. Selected current files are still being restored and their permissions remain unverified. DC01/DC02 replication previously passed. APP01 and SEC01 were connected and their public routes responded. TWITCH01 is powered on, but its expected LAN address is unconfirmed. ROOTCA01 was returned to its intended powered-off, disconnected state. EX01 and CA01 remain isolated because the original addresses conflict with other devices. The owner deferred approval of temporary .178 and .177 addresses until morning. No temporary IP changes have been made.
+
+The live ETA is on V28CM02 and `restore-eta-live.json` records progress. A guarded local watcher reconciles the two active imports when they finish and starts GAME01 only after its import and address checks. ChatGPT01 stays off until its control ownership is reconciled. ESXi autostart remains unconfigured pending domain and service validation. Full readiness is unconfirmed.
+
 ## RAID virtual drive reported optimal — 2026-12-26 03:31 UTC
 
 The owner supplied a MegaRAID screen showing Virtual Drive 0, RAID 5, 5,363 GB, Optimal. The preceding screen reported successful creation. ESXi HTTPS was unreachable from V28 at 03:31 UTC. The photo does not establish member serials or ESXi device identity. The affected SSD previously recorded 63 failed commands and 29 failed reads. Continue to monitor it.

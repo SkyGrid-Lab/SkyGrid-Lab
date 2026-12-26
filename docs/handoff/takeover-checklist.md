@@ -1,3 +1,7 @@
+## Current recovery handoff — 26 December 2026
+
+Keep V28CM02 as the sole active controller while the guarded imports and UTIL01 file restore run. Check `restore-eta-live.json` and the F: recovery journals. The owner will approve the temporary EX01/CA01 addresses in the morning. Do not enable the restored ChatGPT01 controller or configure autostart until its ownership and the domain services have been verified. ROOTCA01 stays off and disconnected.
+
 ## RAID virtual drive reported optimal — 2026-12-26 03:31 UTC
 
 The owner supplied a MegaRAID screen showing Virtual Drive 0, RAID 5, 5,363 GB, Optimal. ESXi HTTPS was unreachable from V28 at 03:31 UTC. Member serials and ESXi device identity still need verification. Boot the original ESXi installation, inspect the new device and existing storage read-only, then create VMFS only on the verified new RAID volume. Preserve the recovery drive and boot SSD. The affected SSD has prior read failures. Domain restore and service validation remain pending.

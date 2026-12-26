@@ -1,3 +1,10 @@
+## RAID5 recovery and interrupted imports — 26 December 2026 05:23 UTC
+
+- Verified the new DataStore RAID5 identity and nine completed VM import receipts. Retried GAME01 and ChatGPT01 from the preserved encrypted source after the V28 Ethernet link interruption. ESXi later recorded removal of the failed original ChatGPT01 partial; its staged retry is isolated and still in progress.
+- Restored DC01/DC02 and verified AD replication. APP01 and SEC01 are connected. TWITCH01 is powered on with LAN reachability still unconfirmed. Returned ROOTCA01 to powered-off and disconnected after an unexpected restart.
+- UTIL01 selected-file transfer is in progress; permissions and application checks remain pending. Its temporary restore share is scheduled for removal by the worker after verification.
+- Deferred EX01/CA01 temporary address changes at the owner's request. They remain isolated. Autostart is pending verified service readiness. No additional backup was started.
+
 ## RAID virtual drive reported optimal — 2026-12-26 03:31 UTC
 
 The owner supplied a MegaRAID screen showing Virtual Drive 0, RAID 5, 5,363 GB, Optimal, following a successful creation message. ESXi HTTPS was unreachable from V28 at the last check. Member serials and ESXi device identity have not been independently reverified. No VMFS creation or domain restore was performed by the agent. The previously affected SSD remains a monitoring concern. Migration readiness stays false pending restore validation.
