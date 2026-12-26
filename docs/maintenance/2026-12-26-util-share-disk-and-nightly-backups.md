@@ -1,17 +1,46 @@
-# UTIL01 share disk and nightly backup recovery — 26 December 2026
+# UTIL01 share and backup disks — 26 December 2026
 
-Status at 22:30 UTC: work in progress; no successful new VM backup is claimed.
+Status at22:47UTC: both new disks and the file share are verified. Nightly VM backup repair is still in progress; no successful new VM backup is claimed.
 
-The owner requested resumption of nightly backups and clarified that UTIL01 needs a **new separate 2 TB disk** for file shares. Added a thin-provisioned 2 TiB VMDK to the exact restored SKYGRID-UTIL01 (MoRef25, original VMX on DataStore), on existing PVSCSI controller1000/unit2. Existing C:120GiB and D:180GiB disks were not resized, removed or formatted. Verified the new backing UUID before initializing only that RAW disk as GPT/NTFS, E: label UTIL01-SHARES, 64KiB allocation units. No reboot or new snapshot.
+## Verified storage and share
 
-The active SMB inventory had no non-administrative shares, but the restored registry retained the original Share Drive definition and its four-principal security descriptor. D:\Shares contains119 files/116,457,169,076bytes. Robocopy copied all119 with zero failed/mismatched files in six minutes; full source/destination SHA256 and NTFS permission readback is still running. E:\Shares retains source ACLs; D:\Shares remains unchanged for rollback. The share has not yet been reopened.
+Owner requested a new separate2TB share disk, then explicitly selected UTIL01 as the backup destination and requested a **second separate disk labeled BACKUP**. Added two thin-provisioned2TiB VMDKs to the exact restored SKYGRID-UTIL01 (MoRef25, original VMX on DataStore). C:120GiB and D:180GiB were preserved unchanged.
 
-Live Veeam Community license permits10 instances,8 used. The original SkyGrid Nightly VM Backup remains stopped/disabled. Its eight saved VM references are pre-import MoRefs2/3/4/8/10/1/11/15; current verified inventory is DC01=20,DC02=21,EX01=24,APP01=28,GAME01=31,TWITCH01=29,ChatGPT01=32,SEC01=26. CA01,UTIL01 and intentionally offline ROOTCA01 are outside the original nightly job. Existing repositories are on UTIL D:, which has only60.8GB free; its current VeeamBackups files include the restored configuration backup rather than a complete current VM chain. Do not enable the stale job or infer protection from the retained history.
+| Purpose | Guest volume | SCSI unit | Verified VMDK UUID |
+|---|---|---|---|
+| Share files | E:, UTIL01-SHARES |0:2|6000C294-8352-7878-8dbd-00a7d4a285ab|
+| Local Veeam repository | F:, BACKUP |0:3|6000C297-9bbe-959d-9abe-3d46b56e53f6|
 
-SaveDaWorld on V28CM02 is online at F: and healthy, with587.6GB free. Prepared a limited new SMB backup-account/share setup that leaves all existing recovery files intact. It requires Windows elevation because the remote agent is not elevated. The first UAC launch returned cancellation; setup has not executed and no new account, SMB share or firewall rule has been confirmed. A public-only, non-exportable seven-day document-encryption transport certificate was created on UTIL solely for secure credential enrollment if setup proceeds; no service certificate binding or existing identity was changed. No secret value is in this report.
+Both use GPT/NTFS64KiB allocation units. Only each newly verified RAW disk was initialized. F: has SYSTEM/Administrators-only filesystem permissions and is VMware independent_persistent so the repository is excluded from UTIL01 hypervisor snapshots. No VM restart or existing-disk resize/format occurred. Both remain on the same ESXi RAID; separate VMDKs are not independent hardware protection. Existing SaveDaWorld and Blue-Boi recovery sources were not deleted or overwritten.
 
-The periodic ChatGPT01 controller is paused for exclusive storage/backup work. Its already-running read-only cycle completed normally; controller lock was free before changes. V28's model-controller schedule remains paused.
+Copied D:\Shares to E:\Shares, preserving NTFS permissions, owner and timestamps. **All119 files/116,457,169,076bytes matched SHA256 and file ACLs; all93 child-directory ACLs matched.** Copy completed with zero failed/mismatched files; full verification completed22:44:31UTC. Original D:\Shares remains for rollback.
 
-During the copy, logical RAID counters remained at5 failed commands with zero failed reads/writes/blocks; boot SSD remained2 failed commands, SMART OK25°C, zero reallocated/uncorrectable errors. Physical RAID-member health and the pre-RAID SSD incident remain unresolved.
+Restored the original Share Drive name at E:\Shares\Share Drive using its saved security descriptor, requiring SMB encryption and access-based enumeration. Kept Domain Admins, SG-ShareDrive-Admins, SG-ShareDrive-RW and hunter.adams.da permissions; no Everyone/anonymous grant. Authenticated network enumeration of \\skygrid-util01.ad.skygridlab.com\Share Drive matched119 files/116,457,169,076bytes at22:45:57UTC. Existing UNC clients can retain \\SKYGRID-UTIL01\Share Drive. No public listener or DNS change.
 
-Rollback/evidence: ChatGPT01 ControlHandoff-20261226/UTIL01-new-share-disk-before.json and UTIL01-new-share-disk-added.json; UTIL01 C:\ProgramData\SkyGrid\Recovery\UTIL01NewShareDisk-20261226 (registry export, copy log, progress and eventual hash manifest). Keep the original D:\Shares. Any disk rollback must detach only the new verified VMDK after ensuring it has no active consumers and preserve its backing file. Do not delete or initialize other disks. Backup setup script on V28: C:\ProgramData\SkyGrid\Recovery\Setup-SkyGridNightly-20261226.ps1. Recheck actual state before retrying.
+## Nightly backup configuration
+
+Veeam Community permits10 instances. Preserved a disabled pre-repair job clone, original options/scope metadata and encrypted configuration backups. Replaced eight obsolete pre-import VM references with verified current identities, then added CA01 and UTIL01: all10 running VMs. Intentionally offline ROOTCA01 retains its existing cold recovery copy.
+
+Current references: DC01=20,DC02=21,EX01=24,APP01=28,GAME01=31,TWITCH01=29,ChatGPT01=32,SEC01=26,CA01=23,UTIL01=25. UTIL01 includes C:/D:/E: (SCSI0:0/0:1/0:2) and excludes F: (0:3), with exact filter membership checked. Its backed-up VM configuration removes the excluded repository disk. Other VMs retain all-disks processing.
+
+Repository **SkyGrid BACKUP F**, ID31557741-4741-4fa3-aacb-dc056efb539f, F:\VeeamBackups. Maximum concurrent repository tasks1. Configured daily02:00Eastern and14 restore cycles. Existing changed-block, deleted-block nulling and swap-file exclusions remain enabled. The unsupported Enterprise per-VM-file switch was rejected before repository creation; the final repository uses the licensed Community configuration. No paid-edition restriction was bypassed.
+
+Fresh encrypted Veeam configuration backups on F: completed successfully. Original VM job application-aware guest processing remains disabled; crash-consistent image backups must not be described as validated Exchange application-aware recovery. VM data encryption was also not enabled in the original job; destination permissions restrict local access.
+
+## First test and current repair
+
+Enabled schedule and job were read back true. First full session0232128c-4990-41f3-8d27-af1ac7faa51d ran22:42:26–22:42:35UTC and failed before transferring any VM data: duplicate backup records for the same production job ID. Old record a6dda4c5-e1ec-4181-a681-42b20b33ad7d points at restored D: repository8abee1be-5bb7-44d2-a3d2-3086aa992c36; new record79dad047-4683-4b17-b497-4b995c30887c points at F:. Both reported zero storage records; no old VBK/VIB/VRB files exist in D:\VeeamBackups. Retained historical restore-point metadata is not proof that its files are present.
+
+A guarded repair worker (guestPID6936) is detaching **only the exact obsolete D: record from Veeam configuration**, using Remove-VBRBackup without FromDisk, after a successful fresh encrypted configuration backup and restricted metadata exports. At22:46:43UTC the worker was still running, both records remained, and the production schedule was temporarily disabled. **Do not start another repair or backup while this worker is pending.** Inspect its receipt/process first, then verify a single current record, re-enable the job and run a fresh full. No backup file deletion is authorized by this repair. Full VM backup/integrity/restore verification remains outstanding.
+
+## Controller, hardware and rollback
+
+ChatGPT01's periodic controller is paused for this maintenance; its preceding read-only cycle completed and the lock was free before changes. Restore its prior enabled state only after reconciling the pending worker and updating its prompt. V28's model-controller remains paused.
+
+Owner is away from V28 and explicitly redirected backups to UTIL. The unused V28 setup helper was replaced with a cancellation guard; its UAC launch had been cancelled and created no confirmed backup account/share/firewall rule. The temporary UTIL document-encryption transport certificate was removed with its private key after the local destination was selected. No production certificate binding was changed.
+
+Logical RAID failed commands remained5, zero failed reads/writes/blocks during copy; boot SSD2, SMART OK25°C, zero reallocated/uncorrectable errors. Individual RAID-member health and the pre-RAID SSD incident remain open.
+
+Evidence/rollback: ChatGPT01 C:\ProgramData\SkyGrid\Recovery\ControlHandoff-20261226 holds exact before/add receipts for both VMDKs and F: snapshot mode. UTIL01 C:\ProgramData\SkyGrid\Recovery\UTIL01NewShareDisk-20261226 holds share registry export, full hash manifest, copy verification and share-complete receipt; preserve original D:\Shares. UTIL01 C:\ProgramData\SkyGrid\Recovery\NightlyBackup-20261226 holds disabled clone/options, scope/destination/filter receipts, encrypted configuration backup references and duplicate-record repair results. Any disk rollback must first verify no active consumer and detach only the specific new disk without deleting its VMDK or original disks.
+
+Vendor references: [disk exclusions and snapshot caveat](https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_excludes_vm.html), [configuration-only backup removal](https://helpcenter.veeam.com/docs/vbr/powershell/remove-vbrbackup.html), [Veeam Backup Validator](https://helpcenter.veeam.com/docs/vbr/userguide/backup_validator_validate.html). Validator checks integrity; it does not prove a full domain boot or application recovery.
