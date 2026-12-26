@@ -1,3 +1,7 @@
+## RAID virtual drive reported optimal — 2026-12-26 03:31 UTC
+
+The owner supplied a MegaRAID screen showing Virtual Drive 0, RAID 5, 5,363 GB, Optimal. ESXi HTTPS was unreachable from V28 at 03:31 UTC. Member serials and ESXi device identity still need verification. Boot the original ESXi installation, inspect the new device and existing storage read-only, then create VMFS only on the verified new RAID volume. Preserve the recovery drive and boot SSD. The affected SSD has prior read failures. Domain restore and service validation remain pending.
+
 ## ESXi gracefully shut down — 2026-12-26 03:08 UTC
 
 All 11 production VMs were off with no running host tasks. ESXI01 entered maintenance mode and the graceful shutdown task succeeded. No force was used. ESXi HTTPS subsequently became unreachable. No cables were moved and no RAID or datastore was initialized.
