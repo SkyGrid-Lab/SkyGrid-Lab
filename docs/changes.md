@@ -1,3 +1,7 @@
+## Controller continuation clarified — 26 December 2026 14:49 UTC
+
+The first two ChatGPT01 scheduled runs completed without production changes. Corrected the launcher lock context and directed the controller to continue independent CA01 work while EX01 access and the possible SMTP bridge dependency are checked. Gitea API read returned HTTP 403. GitHub remains canonical.
+
 ## Recovery controller returned to ChatGPT01 — 26 December 2026 14:44 UTC
 
 - Transferred the runbook, reviewed reference scripts and selected sanitized receipts to ChatGPT01. Verified all 14 transferred files by SHA-256 text hashes.
