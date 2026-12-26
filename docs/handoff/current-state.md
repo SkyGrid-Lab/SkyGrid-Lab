@@ -1,3 +1,11 @@
+## Recovery tool sources archived — 2026-12-26 03:00 UTC
+
+The current-domain restore tools and guides are archived under `scripts/recovery/20261226-current-domain/`. Each source copy was read back from GitHub and matched the packaged V28 tool. The recovery drive has a SHA-256 tool manifest. No recovery keys, passphrases or protected payloads were committed.
+
+The portable package's owner-entered passphrase readback matched all four protected V28 components. Synthetic portable native reconstruction and helper preflights passed. The source event check found no matching changes across the 11 powered-off production VMs. The current isolated UTIL test is now powered off. An older isolated WSB test remained running with all NICs disabled at the last check.
+
+Current-scope recovery covers 11 of 11 VMs, with 10 full native packages and UTIL's system plus selected current data. Full-domain boot, actual permissions, Veeam import and the physical cutover remain unverified. Keep migrationReady false.
+
 ## Portable recovery verified — 2026-12-26 02:52 UTC
 
 The owner created the portable passphrase-protected recovery package and re-entered the passphrase for an independent disk readback. All four protected components matched their V28 originals. The encrypted package and readback receipt are on F:. Keep the passphrase separately in the owner's approved password manager. A synthetic portable native restore and the portable helper preflights passed. A full domain restore on another machine has not been tested.
