@@ -1,3 +1,7 @@
+## Owner-identified tray — 26 December 2026
+
+The owner identified the installed trays using [eBay item298557725606](https://www.ebay.com/itm/298557725606). Its title/MPN identify a Precision T5820/T7820/T7920-compatible 1B51FK200-600 tray (item specifics also list1B51FK700-600), for2.5/3.5-inch drives. The listing includes one caddy and four screws; inspected product photos show the passive mechanical carrier with no visible LED circuit board or electrical connector. This identifies the tray style, not the installed rear bay/backplane electronics. No tray removal is needed just to establish this carrier model. Still require a photo of the stationary connectors/board behind the drive bays and any part labels to determine the LED hardware/signaling path. No hardware replacement, LED setting or hot-swap support has been verified.
+
 # Drive-bay activity LED investigation — 26 December 2026
 
 Status: **pending physical bay/backplane identification; LED function not enabled or verified**.
