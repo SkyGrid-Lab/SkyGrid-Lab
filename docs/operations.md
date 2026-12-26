@@ -1,3 +1,7 @@
+## Recovery gates — 26 December 2026 14:54 UTC
+
+Before using the CA01 address procedure, reconcile live DHCP configuration and the restored NIC MAC with the documented reservation, then verify rollback. The UTIL01 SMTP portproxy still targets EX01 at .152. Verify authorized guest access and obtain separate authorization for any mail-flow change before proceeding with EX01. See [current recovery state](handoff/current-state.md).
+
 ## SkyGrid recovery controller — 26 December 2026
 
 ChatGPT01 is the sole recovery controller. Its guarded local Codex task `SkyGrid-Controller-ChatGPT01` repeats every 30 minutes while the designated user is logged on. Check task state and last result and the local `controller-transition.json` before relying on it. V28CM02's former continuation schedule is paused. Keep its recovery media intact and avoid running a second controller. See the [controller handoff](handoff/controller-handoff-20261226.md) for the recovery sequence, validation and rollback boundaries.

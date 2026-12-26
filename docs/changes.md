@@ -1,3 +1,14 @@
+## Controller validation and recovery blockers — 26 December 2026 14:54 UTC
+
+ChatGPT01 verified its scheduled launcher, strict ESXi TLS, the RAID5 datastore, all 11 expected VMs and privileged CA01 access. V28CM02's pause is recorded in the transfer receipt. A fresh WinRM query timed out, so its current scheduler state could not be independently reconfirmed.
+
+- CA01 remained isolated. Live netplan uses DHCP, and the restored NIC MAC 00:0c:29:70:71:dc differs from the documented DHCP reservation MAC 00:0c:29:31:fc:7e. The static-address reference procedure does not match the guest. step-ca was inactive and nginx was active. Both DCs still returned .176 for CA01 and pki. No ARP owner or PTR was observed for .177.
+- EX01 remains isolated and lacks authorized guest access. UTIL01's live portproxy configuration maps 10.90.0.2:2526 to the original EX01 address 192.168.1.152:25. Preserve mail flow pending separate authorization.
+- Both DCs answered internal DNS and showed zero failures in the inbound replication checks and recent successful time synchronization. UTIL01 returned HTTP 200 for its local TLS monitoring check, while the same request from ChatGPT01 timed out. Monitoring tasks and Veeam services were running.
+- TWITCH01's virtual NIC was connected. ESXi guest reporting showed only a Docker address, and the expected .35 did not answer ARP from ChatGPT01. Both public routes returned HTTP 302. Guest application health remains unverified.
+
+No production configuration changed. Guest upgrades and autostart remain pending recovery validation. Local evidence is controller-blocked-20261226T1454373550873Z.json. Gitea mirror alignment remains unverified.
+
 ## Controller continuation clarified — 26 December 2026 14:49 UTC
 
 The first two ChatGPT01 scheduled runs completed without production changes. Corrected the launcher lock context and directed the controller to continue independent CA01 work while EX01 access and the possible SMTP bridge dependency are checked. Gitea API read returned HTTP 403. GitHub remains canonical.
