@@ -1,3 +1,9 @@
+## Approved guest identifier work — 26 December 2026 14:10 UTC
+
+- UTIL permissions verified 297/297 and temporary share cleanup passed. Veeam local queries and local monitoring passed. Confirm monitoring from the network.
+- EX01 and CA01 remain isolated pending local guest credentials. Complete the approved internal address and DNS changes and validate their services.
+- After recovery checks pass, upgrade DC02, DC01 and EX01 one at a time to hardware version 18 and set the Server 2022 guest ID. Verify service health and AD replication between VMs. Preserve rollback evidence. Do not change UTIL01 to a mismatched OS identifier.
+
 ## Pending approved recovery — 26 December 2026 13:31 UTC
 
 - The owner approved temporary EX01 192.168.1.178 and CA01 192.168.1.177 with matching internal DNS. Enter domain credentials in the local SkyGrid approved recovery window on V28CM02. Verify network and UTIL permission receipts, then validate services and configure autostart. Keep public DNS and mail flow unchanged.

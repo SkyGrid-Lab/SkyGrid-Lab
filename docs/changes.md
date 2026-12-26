@@ -1,3 +1,10 @@
+## UTIL permissions and local Veeam verified — 26 December 2026 14:10 UTC
+
+- Verified 297/297 UTIL DACLs, including 32 protected inheritance anchors, and removed the temporary share. Retained the encrypted rollback snapshot.
+- UTIL local Veeam queries returned one job and two repositories. Local monitoring HTTPS returned 200. The V28 monitoring route timed out and requires follow-up.
+- EX01 and CA01 rejected domain guest credentials while isolated. The guarded local-account retry is awaiting credentials. No address changes were applied.
+- The owner approved sequential hardware version 18 upgrades for DC02, DC01 and EX01 after recovery checks pass. The current hardware exposes the generic Server 2016-or-later identifier. The host lacks a Server 2025 guest option for UTIL01. No hardware upgrades have occurred.
+
 ## Internal address approval recorded — 26 December 2026 13:31 UTC
 
 The owner approved temporary EX01 and CA01 internal addresses and matching internal DNS updates. The V28CM02 recovery worker is waiting for local domain credential entry. No network changes have occurred yet. Updated the live ETA to reflect the current credential wait. No new backup was started.

@@ -1,3 +1,9 @@
+## UTIL permissions verified, network access pending — 26 December 2026 14:10 UTC
+
+UTIL01 completed 297/297 DACL readbacks with 32 protected inheritance anchors and verified temporary-share cleanup. The encrypted rollback snapshot remains on F:. Local Veeam queried one job and two repositories, and monitoring returned HTTPS 200 locally. The V28 route to monitoring timed out, so remote monitoring remains unverified.
+
+EX01 and CA01 rejected domain guest credentials while isolated. No address changes were made. A guarded local-account retry is waiting for EX01, CA01 and internal DNS credentials. The owner approved sequential hardware version 18 upgrades for DC02, DC01 and EX01 after recovery checks pass. No hardware changes have been made. The host does not list a Server 2025 guest identifier for UTIL01.
+
 ## Temporary addresses approved, credentials pending — 26 December 2026 13:31 UTC
 
 The owner approved EX01 192.168.1.178 and CA01 192.168.1.177 with matching internal DNS updates. The local recovery entry window is open on V28CM02. As of this check, no address changes have been applied and UTIL DACL repair remains pending. The live ETA shows the credential wait. Public DNS and mail flow remain unchanged. Verify the actual network and permissions receipts and service health after entry before configuring autostart.
