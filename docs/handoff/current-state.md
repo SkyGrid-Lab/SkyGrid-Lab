@@ -4,7 +4,7 @@ The owner created the portable passphrase-protected recovery package and re-ente
 
 The current scope accounts for 11 VMs, with 10 full native packages and UTIL's system disk plus selected current data and configuration. The latest read-only event check found all 11 production VMs off and no matching changes in available cutoff events. The four DATASTORE SSDs remain motherboard-connected, so zero MegaRAID paths is expected. The affected SSD exceeded its recorded error baseline. Physical cutover and actual domain permissions, Veeam import and service validation remain open. Migration readiness stays false.
 
-At the latest local check, two isolated UTIL VirtualBox guests were running with all eight NICs disabled. The owner may shut them down normally and preserve their disks. No production power change was made.
+The owner shut down the current isolated UTIL guest normally. The older WSB test remained running with all eight NICs disabled at the latest check. Preserve its disks. No production power change was made.
 
 ## Hardware topology clarification — 2026-12-26 02:41 UTC
 
