@@ -1,3 +1,7 @@
+## Internal address approval recorded — 26 December 2026 13:31 UTC
+
+The owner approved temporary EX01 and CA01 internal addresses and matching internal DNS updates. The V28CM02 recovery worker is waiting for local domain credential entry. No network changes have occurred yet. Updated the live ETA to reflect the current credential wait. No new backup was started.
+
 ## Imports completed and UTIL permissions deferred — 26 December 2026 06:47 UTC
 
 - Verified 11/11 VM import receipts. GAME01 started and its expected LAN address matched its VM MAC. ChatGPT01 booted isolated, then entered guest standby. TWITCH01's expected LAN address remains unconfirmed.

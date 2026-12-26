@@ -1,3 +1,7 @@
+## Temporary addresses approved, credentials pending — 26 December 2026 13:31 UTC
+
+The owner approved EX01 192.168.1.178 and CA01 192.168.1.177 with matching internal DNS updates. The local recovery entry window is open on V28CM02. As of this check, no address changes have been applied and UTIL DACL repair remains pending. The live ETA shows the credential wait. Public DNS and mail flow remain unchanged. Verify the actual network and permissions receipts and service health after entry before configuring autostart.
+
 ## Imports complete, validation pending — 26 December 2026 06:47 UTC
 
 All 11 VM import receipts now verify on DataStore. GAME01 is powered on with its expected LAN MAC and its public HTTPS route responds. ChatGPT01 was started isolated and subsequently entered guest standby. Its production network remains disconnected. TWITCH01 is powered on, but its expected LAN address remains unconfirmed.

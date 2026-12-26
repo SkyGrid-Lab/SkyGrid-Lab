@@ -1,3 +1,7 @@
+## Pending approved recovery — 26 December 2026 13:31 UTC
+
+- The owner approved temporary EX01 192.168.1.178 and CA01 192.168.1.177 with matching internal DNS. Enter domain credentials in the local SkyGrid approved recovery window on V28CM02. Verify network and UTIL permission receipts, then validate services and configure autostart. Keep public DNS and mail flow unchanged.
+
 ## Recovery validation pending — 26 December 2026
 
 The import watcher completed 11/11 imports. Keep ChatGPT01 isolated while its guest standby and controller ownership are resolved. The UTIL01 permissions prompt is waiting for domain credentials. Confirm the repair receipt and temporary-share cleanup before application validation. Obtain owner approval for the temporary EX01/CA01 addresses. Check TWITCH01 LAN connectivity and validate services before applying the prepared autostart sequence.
