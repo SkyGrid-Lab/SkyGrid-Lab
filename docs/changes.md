@@ -1,3 +1,9 @@
+## ESXi gracefully shut down — 2026-12-26 03:08 UTC
+
+All 11 production VMs were off with no running host tasks. ESXI01 entered maintenance mode and the graceful shutdown task succeeded. No force was used. ESXi HTTPS subsequently became unreachable. No cables were moved and no RAID or datastore was initialized.
+
+The four current DATASTORE drives remain the intended targets. Verify that the chassis has no standby power before touching SATA cables. After the cable move, verify the same four serials and controller compatibility. One SSD remains above its recorded error baseline. Preserve the source and plan replacement before RAID creation. The read-only recovery set still accounts for 11 VMs with 10 full native packages. Migration readiness remains false.
+
 ## Recovery tool sources archived — 2026-12-26 03:00 UTC
 
 The current-domain restore tools and guides are archived under `scripts/recovery/20261226-current-domain/`. Each source copy was read back from GitHub and matched the packaged V28 tool. The recovery drive has a SHA-256 tool manifest. No recovery keys, passphrases or protected payloads were committed.
