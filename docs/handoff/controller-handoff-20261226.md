@@ -8,6 +8,8 @@ At 14:44 UTC, the ChatGPT01 local Codex acceptance session passed strict ESXi TL
 
 The first scheduled run exited successfully after its agent mistook the launcher’s own lock for a competing controller. It made no production changes. The launcher now supplies its parent PID and a launch marker, and the prompt directs the child to recognize the existing lock. Check the latest run receipt and result for actual progress.
 
+The second run also made no production changes. It confirmed the vault has no EX01 record and identified a possible UTIL01 SMTP bridge dependency on EX01’s original address. Verify the live bridge target read-only before moving EX01. Keep mail flow unchanged without separate authorization. CA01 has verified privileged access and can be handled independently after the approved address and rollback checks. The scheduled task is ready for its next run.
+
 ## Ownership and acceptance
 
 - ChatGPT01 is the intended sole controller. Verify the local hostname is CHATGPT01 and the local account can use `C:\ProgramData\SkyGrid\CredentialVault\Get-SkyGridCredential.ps1 -Name <record>` in memory. Never display, export, copy or log passwords, keys, tokens, decrypted archives or credential records. DPAPI records are bound to their original account and machine.
