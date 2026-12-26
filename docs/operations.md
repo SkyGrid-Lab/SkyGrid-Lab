@@ -1,3 +1,7 @@
+## CA01 DHCP and issuer validation (2026-12-26 15:17 UTC)
+
+Before assigning CA01 .177 statically, confirm the router has no outstanding conflicting lease and excludes .177 from dynamic allocation or reserves it for the restored MAC. The historical reservation covers .176 on a different MAC. Preserve an exact root-only netplan rollback and validate generation before applying.
+
 ## Recovery gates — 26 December 2026 14:54 UTC
 
 Before using the CA01 address procedure, reconcile live DHCP configuration and the restored NIC MAC with the documented reservation, then verify rollback. The UTIL01 SMTP portproxy still targets EX01 at .152. Verify authorized guest access and obtain separate authorization for any mail-flow change before proceeding with EX01. See [current recovery state](handoff/current-state.md).

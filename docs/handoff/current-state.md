@@ -1,3 +1,15 @@
+## CA01 DHCP and issuer validation (2026-12-26 15:17 UTC)
+
+CA01 remains isolated. Its only Ethernet interface ens192 matches 00:0c:29:70:71:dc and uses DHCP with DC DNS. All 16 networkd DHCP observations used /24 and gateway 192.168.1.1. One assigned .177 and 15 assigned .176. Neither DC runs DHCP. No ARP owner, internal A record or PTR was observed for .177. Current router allocation is unknown. Both DCs still serve .176 for pki and skygrid-ca01 in ad.skygridlab.com with 600-second TTL.
+
+Before assigning CA01 .177 statically, confirm the router has no outstanding conflicting lease and excludes .177 from dynamic allocation or reserves it for the restored MAC. The historical reservation covers .176 on a different MAC. Preserve an exact root-only netplan rollback and validate generation before applying.
+
+The configured skygrid-step-ca issuer on 9443 returned HTTPS 200 on /health over loopback for both internal names using its configured root. Recent logs include informational ACME challenge data with error fields. Issuance remains unverified. nginx is active and its configuration test passed.
+
+UTIL01 still proxies 10.90.0.2:2526 to 192.168.1.152:25. EX01 lacks authorized guest access and a mail-flow decision. Both DCs reported no inbound replication errors. UTIL01 monitoring returned local HTTPS 200 but timed out from ChatGPT01. Veeam Backup and Broker were running. TWITCH01 ens192 remains unmanaged and down despite a connected vNIC. Both local miner endpoints returned 200. Selector repair awaits authorization.
+
+Hardware changes and autostart remain pending. Gitea alignment remains unverified.
+
 ## Post-RAID drive error check — 26 December 2026 15:14 UTC
 
 Two live ESXi samples48seconds apart found RAID failed commands stable5→5 and boot SSD2→2, with zero failed reads/writes/blocks on both while normal I/O continued. Samsung SMART reportedOK/24°C/zero reallocated and uncorrectable errors. The retained20,000-line kernel window covers this boot through15:07:59; storage filter matches after boot were confined to startup unsupported diagnostic requests/discovery, with no recurring storage-failure matches later. Individual Intel member counters and controller event/array state are not exposed by current sensors/tools, so the prior affected-SSD incident remains open. No service was enabled and no storage/host configuration changed. [Detailed report](../maintenance/2026-12-26-post-raid-drive-health.md).
