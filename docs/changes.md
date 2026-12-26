@@ -1,3 +1,11 @@
+## Recovery controller returned to ChatGPT01 — 26 December 2026 14:44 UTC
+
+- Transferred the runbook, reviewed reference scripts and selected sanitized receipts to ChatGPT01. Verified all 14 transferred files by SHA-256 text hashes.
+- A local Codex acceptance run verified strict ESXi TLS, the four-drive RAID5 datastore, 11 expected VMs and privileged CA01 guest access using the original protected vault. No secrets were transferred.
+- Paused the V28 continuation schedule locally and changed its controller guard. The supported automation API could not access that schedule, so its local status was changed and verified directly.
+- Registered `SkyGrid-Controller-ChatGPT01` for 30-minute interactive-user runs with single-instance protection. Its first run was observed running. The prior ChatGPT01 automation remains paused. The task requires the user to stay logged on.
+- Remaining recovery and validation work is recorded in [the full handoff](handoff/controller-handoff-20261226.md). No new backup or import was started.
+
 ## UTIL permissions and local Veeam verified — 26 December 2026 14:10 UTC
 
 - Verified 297/297 UTIL DACLs, including 32 protected inheritance anchors, and removed the temporary share. Retained the encrypted rollback snapshot.
