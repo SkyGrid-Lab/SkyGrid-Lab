@@ -1,3 +1,9 @@
+## ESXi gracefully shut down — 2026-12-26 03:08 UTC
+
+All 11 production VMs were off with no running host tasks. ESXI01 entered maintenance mode and the graceful shutdown task succeeded. No force was used. ESXi HTTPS subsequently became unreachable. No cables were moved and no RAID or datastore was initialized.
+
+The four current DATASTORE drives remain the intended targets. Verify that the chassis has no standby power before touching SATA cables. After the cable move, verify the same four serials and controller compatibility. One SSD remains above its recorded error baseline. Preserve the source and plan replacement before RAID creation. The read-only recovery set still accounts for 11 VMs with 10 full native packages. Migration readiness remains false.
+
 ## Portable recovery verified — 2026-12-26 02:52 UTC
 
 The owner created the portable passphrase-protected recovery package and re-entered the passphrase for an independent disk readback. All four protected components matched their V28 originals. The encrypted package and readback receipt are on F:. Keep the passphrase separately in the owner's approved password manager. A synthetic portable native restore and the portable helper preflights passed. A full domain restore on another machine has not been tested.
