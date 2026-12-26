@@ -1,3 +1,11 @@
+## Current UTIL recovery scope and hardware gate — 2026-12-26 02:30 UTC
+
+Verified V28CM02 ownership and inspected the powered-off UTIL data disk through bounded strict-TLS read-only ranges. All 171 selected current files matched source size and modification time. The offline inventory classified 928 user entries with no unresolved user records. Previously authenticated content verification covers the selection. Historical chains and staged archives remain preserved and excluded from the requested current-data scope.
+
+Protected the newest Veeam configuration backup and verified its decrypted readback hash against the source. Added current-file, configuration and guarded permission restore helpers and the UTIL restore addendum to F:\\SkyGrid-Recovery-20261224\\Tools. Verified copied tool hashes, both restore preflights, a synthetic tar extraction, a bounded archive-prefix path check and synthetic-SID parsing of 297 descriptors. Actual domain ACLs, Veeam import and full-domain boot remain unverified.
+
+The latest read-only hardware check found all 11 production VMs off, four DATASTORE SSDs on vmhba0 and zero MegaRAID paths. The affected SSD reports 63 failed commands and 29 failed reads against the 22 and 20 baseline. No storage, power or production configuration changes were made. The live V28 ETA and read-only Blue-Boi checkpoint were refreshed. Current scoped recovery sets account for 11 VMs, while full native packages remain 10 of 11. Migration readiness remains false.
+
 ## Current-domain restore mapped — 2026-12-26 02:05 UTC
 
 The owner clarified that V28’s backup drive must restore the entire current domain after the RAID 5 rebuild. Historical Veeam restore points are outside the requested scope. Preserve the existing repository and staged archives until any current-only dependencies are classified.
