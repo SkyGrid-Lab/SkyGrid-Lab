@@ -1,3 +1,7 @@
+## UTIL01 Veeam console configuration read verified — 2026-12-26 01:41 UTC
+
+The isolated Veeam console displayed a localhost connection and one stopped job with zero objects. This confirms the console can enumerate configuration. No job was started and PowerShell query execution remains unverified. A normal shutdown was requested for the isolated test. Production and storage were unchanged. RAID migration remains on hold.
+
 ## UTIL focused verification in progress — 2026-12-25 23:53 UTC
 
 Opened a network-isolated UTIL console after preserving an additional snapshot for the requested functional Veeam check. Owner sign-in and the read-only query remain pending. Synthetic protected-DACL rule testing with placeholder domain SIDs matched 171 files and 96 directories, with 30 directory comparisons differing. This does not validate original domain access or ownership. No source files, production settings or RAID layout were changed. Historical and staged data remain unverified.
