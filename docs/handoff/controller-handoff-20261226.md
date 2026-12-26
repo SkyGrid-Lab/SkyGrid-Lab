@@ -6,6 +6,8 @@ Prepared 26 December 2026 on V28CM02. This is the operational handoff for ChatGP
 
 At 14:44 UTC, the ChatGPT01 local Codex acceptance session passed strict ESXi TLS, RAID5 identity, all 11 VM identities, and privileged CA01 guest access. V28CM02's local continuation schedule was paused and its controller guard changed. ChatGPT01 registered `SkyGrid-Controller-ChatGPT01` with 30-minute repetition and single-instance protection. The first scheduled run was observed running. The task uses the current interactive user and requires that user to remain logged on. Check the latest task result and `controller-run-receipt.json` before relying on subsequent runs. The source schedule API was inaccessible, so its local status was changed and verified directly. The old ChatGPT01 automation remains paused. No credentials were transferred.
 
+The first scheduled run exited successfully after its agent mistook the launcher’s own lock for a competing controller. It made no production changes. The launcher now supplies its parent PID and a launch marker, and the prompt directs the child to recognize the existing lock. Check the latest run receipt and result for actual progress.
+
 ## Ownership and acceptance
 
 - ChatGPT01 is the intended sole controller. Verify the local hostname is CHATGPT01 and the local account can use `C:\ProgramData\SkyGrid\CredentialVault\Get-SkyGridCredential.ps1 -Name <record>` in memory. Never display, export, copy or log passwords, keys, tokens, decrypted archives or credential records. DPAPI records are bound to their original account and machine.
