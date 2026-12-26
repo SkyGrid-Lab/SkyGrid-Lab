@@ -1,3 +1,11 @@
+## Certificate validity audit — 26 December 2026 15:29 UTC
+
+Strict public TLS passed for11 configured portal/application/mail/autodiscover names; active expiries range29January–5March2027. Mail still returns530/error1033 despite valid Cloudflare TLS. DC01/DC02 live LDAP/GC/WinRM and RDP bindings use valid January18 leaves; UTIL managed/RDP selection also expiresJanuary18. ESXi is valid throughFebruary2029; inspected Wazuh certificates and the root/issuer remain current. No immediate expiry-driven renewal was necessary for these active selections. Old superseded Windows certificates were retained.
+
+UTIL contains the replacement files certificate expiring12March2027, but its actual HTTP/SMB mapping check is **awaiting Run confirmation in Desktop Commander's review panel**; it was not executed/retried through another path. Public drive.skygridlab.com passes TLS; files.skygridlab.com on public443 fails handshake but is not the catalogued browser files endpoint and does not prove an expired certificate. Remote monitoring8091 times out.
+
+Private renewal tasks report a failed last check while CA01 remains isolated; future unattended renewal and revocation retrieval need validation after issuer connectivity is restored. EX01 private/IIS/SMTP/Auth certificates remain inaccessible pending guest credentials. No private key export, CA/recovery identity rotation, forced renewal, trust bypass or production certificate change occurred. This is not an all-certificates-clear claim. [Full audit](../maintenance/2026-12-26-certificate-audit.md).
+
 ## Exchange mail-access request — 26 December 2026 15:20 UTC
 
 The owner requested repair of the internal Exchange/Cloudflare destination to regain email access. Read-only checks found EX01 MoRef24 powered on but NIC disconnected, still reporting192.168.1.152 (approved replacement192.168.1.178 not yet applied). Internal mail.skygridlab.com returns obsolete .152 and retired EX02 .153. A forced public-DNS HTTPS request returned HTTP530 /Cloudflare error1033, consistent with the EX01 connector being offline. This is not established as a Cloudflare origin-IP-only fault.
