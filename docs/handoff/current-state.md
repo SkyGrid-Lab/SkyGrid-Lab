@@ -1,3 +1,11 @@
+## Read-only controller verification — 26 December 2026, 22:15–22:19 UTC
+
+Both DCs returned successful replication results. Their authoritative internal A records agree. SKYGRID-EX01.ad.skygridlab.com, mail.skygridlab.com and autodiscover.skygridlab.com point to 192.168.1.214. **Two additional internal A records still point to 192.168.1.152** — ex01.skygridlab.com and skygrid-ex01.skygridlab.com. Confirm intended use and dependencies before any correction. No public DNS conclusion or change. UTIL's existing 10.90.0.2:2526 proxy still targets .214:25. OWA returned 302.
+
+Both DCs point pki and skygrid-ca01 in ad.skygridlab.com to .219. CA01's skygrid-step-ca and nginx were active and guest-local issuer health returned 200 with existing CA trust. UTIL's local HTTPS status returned 200. ChatGPT01 timed out reaching both 9443 and 8091. TWITCH01 returned 200/200/401 on 8080/8081/8090. UTIL D had 56.7 GiB free.
+
+Strict ESXi TLS, four-member RAID5 identity and all 11 expected guests passed the handoff probe. ROOTCA01 remained off. V28's saved pause receipt was present. Live WinRM confirmation was unavailable. No production changes. Automatic changes remain blocked pending independent protection, backup scope and repository review, and physical member assessment. DHCP reservations remain unverified.
+
 ## Exchange and CA restored — 26 December 2026 21:54 UTC
 
 EX01 now uses verified router DHCP192.168.1.214; CA01 uses192.168.1.219. Original NICs are connected/startConnected=true. The owner approved EX01's UAC helper; existing DOMAINADMIN now works normally with full guest privileges. No password reset/new credential export. Do not apply the older .177/.178 proposals over this working recovery; permanent gateway reservations still need verification.
