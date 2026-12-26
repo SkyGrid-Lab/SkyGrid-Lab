@@ -1,3 +1,9 @@
+## Imports completed and UTIL permissions deferred — 26 December 2026 06:47 UTC
+
+- Verified 11/11 VM import receipts. GAME01 started and its expected LAN address matched its VM MAC. ChatGPT01 booted isolated, then entered guest standby. TWITCH01's expected LAN address remains unconfirmed.
+- UTIL01's selected files passed content verification. The initial DACL attempt stopped after one change. The encrypted rollback snapshot remains available and the temporary share was removed. Prepared a parent-first DACL repair with a new rollback snapshot, waiting for domain credentials.
+- EX01 and CA01 remain isolated until the owner approves temporary addresses. Prepared the autostart sequence without applying it. Updated the live ETA to show the pending permission repair.
+
 ## RAID5 recovery and interrupted imports — 26 December 2026 05:23 UTC
 
 - Verified the new DataStore RAID5 identity and nine completed VM import receipts. Retried GAME01 and ChatGPT01 from the preserved encrypted source after the V28 Ethernet link interruption. ESXi later recorded removal of the failed original ChatGPT01 partial; its staged retry is isolated and still in progress.

@@ -1,3 +1,7 @@
+## Recovery validation pending — 26 December 2026
+
+The import watcher completed 11/11 imports. Keep ChatGPT01 isolated while its guest standby and controller ownership are resolved. The UTIL01 permissions prompt is waiting for domain credentials. Confirm the repair receipt and temporary-share cleanup before application validation. Obtain owner approval for the temporary EX01/CA01 addresses. Check TWITCH01 LAN connectivity and validate services before applying the prepared autostart sequence.
+
 ## Current recovery handoff — 26 December 2026
 
 Keep V28CM02 as the sole active controller while the guarded imports and UTIL01 file restore run. Check `restore-eta-live.json` and the F: recovery journals. The owner will approve the temporary EX01/CA01 addresses in the morning. Do not enable the restored ChatGPT01 controller or configure autostart until its ownership and the domain services have been verified. ROOTCA01 stays off and disconnected.

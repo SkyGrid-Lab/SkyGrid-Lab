@@ -1,3 +1,11 @@
+## Imports complete, validation pending — 26 December 2026 06:47 UTC
+
+All 11 VM import receipts now verify on DataStore. GAME01 is powered on with its expected LAN MAC and its public HTTPS route responds. ChatGPT01 was started isolated and subsequently entered guest standby. Its production network remains disconnected. TWITCH01 is powered on, but its expected LAN address remains unconfirmed.
+
+UTIL01's 171 selected files were restored and content-checked. The first DACL attempt stopped after one change, with an encrypted rollback snapshot and verified temporary-share cleanup. A parent-first repair is waiting in the local **SkyGrid UTIL01 permissions** credential prompt. It will anchor inherited top-level permissions and verify all 297 DACLs. No full 2 TB disk was restored.
+
+EX01 and CA01 remain isolated pending owner approval of temporary addresses. The autostart plan is prepared and remains unapplied. Full domain and application readiness is unconfirmed. The live ETA on V28CM02 displays the current credential wait and import count.
+
 ## RAID5 restore in progress — 26 December 2026 05:23 UTC
 
 V28CM02 is the active recovery controller. DataStore is the new four-drive MegaRAID RAID5 datastore. Nine of eleven VM imports have verified receipts. GAME01 and ChatGPT01 are streaming again from the existing encrypted backup after a recorded Ethernet interruption. Do not start another import or backup. The ChatGPT01 staging import is powered off and isolated. ESXi no longer lists the failed original partial VM or its directory and records its removal at 05:14 UTC. The encrypted source remains intact.
