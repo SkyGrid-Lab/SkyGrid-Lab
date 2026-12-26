@@ -1,3 +1,9 @@
+## Current-domain recovery scope — 2026-12-26 02:05 UTC
+
+The owner requires a current-domain restore from V28 after RAID 5. Historical Veeam restore points are excluded from the requested scope. The native recovery map covers ten complete VMs and UTIL’s system disk. UTIL’s 171 selected files are verified. Review current-only repository dependencies, permissions and physical RAID targets before formatting. The isolated Veeam GUI enumerated one stopped job with zero objects. The isolated test remained running after normal ACPI shutdown. Coordinate any further shutdown with the owner.
+
+The restore helper and runbook are in `F:\\SkyGrid-Recovery-20261224\\Tools`. Keep migrationReady false and preserve all originals and snapshots.
+
 ## UTIL01 interactive validation — 2026-12-25 23:28 UTC
 
 The isolated cached interactive sign-in is independently verified. The test is stopped and encrypted state is preserved. A Veeam database-version log marker was observed, but a functional configuration query remains open. Older history, staged archives and hardware gates remain unresolved. Full native packages remain 10/11. Keep migrationReady false.
