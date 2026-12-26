@@ -1,3 +1,13 @@
+## Exchange and CA restored — 26 December 2026 21:54 UTC
+
+EX01 now uses verified router DHCP192.168.1.214; CA01 uses192.168.1.219. Original NICs are connected/startConnected=true. The owner approved EX01's UAC helper; existing DOMAINADMIN now works normally with full guest privileges. No password reset/new credential export. Do not apply the older .177/.178 proposals over this working recovery; permanent gateway reservations still need verification.
+
+Private DNS, UTIL's existing SMTP bridge and EX01's narrow monitoring-source rule were repaired. Both DCs agree on the updated names. Exchange Transport is running, mailbox database mounted, MAPI passed, queue empty; public OWA reaches sign-in, Autodiscover correctly requests authentication, and bridge STARTTLS validates the current mail certificate through12March2027. EX01 reports fresh metrics. No message was sent or user mailbox read.
+
+CA issuer TLS/health passed. Corrected its stale self-hosts override, preserving rollback; normal wait-online/certbot runs succeeded and pilot certificate renewed through25January2027. No failed CA units remain. EX01's active managed leaf through18January now passes online chain/revocation validation. Expired superseded leaves retained.
+
+Three active dashboard alerts remain: Starlink telemetry, unresolved physical SSD assessment, and no recent nightly Veeam success. Veeam remains disabled with last success20December and only60.8GB free at its local destination; current scope/references and independent destination still need review. All three shelf sensors report offline despite a fresh collector. Gateway pin differs and strict TLS fails, so reservations/UniFi telemetry remain blocked on trusted administration. Sites version50 fixes misleading backup wording. The sole scheduled controller was re-enabled with current-state/read-only gates; disruptive work remains held. [Full evidence and rollback](maintenance/2026-12-26-exchange-and-ca-recovery.md).
+
 ## CA01 DHCP and issuer validation (2026-12-26 15:17 UTC)
 
 Before assigning CA01 .177 statically, confirm the router has no outstanding conflicting lease and excludes .177 from dynamic allocation or reserves it for the restored MAC. The historical reservation covers .176 on a different MAC. Preserve an exact root-only netplan rollback and validate generation before applying.
