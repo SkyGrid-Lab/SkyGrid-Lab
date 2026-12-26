@@ -10,6 +10,8 @@ The first scheduled run exited successfully after its agent mistook the launcher
 
 The second run also made no production changes. It confirmed the vault has no EX01 record and identified a possible UTIL01 SMTP bridge dependency on EX01’s original address. Verify the live bridge target read-only before moving EX01. Keep mail flow unchanged without separate authorization. CA01 has verified privileged access and can be handled independently after the approved address and rollback checks. The scheduled task is ready for its next run.
 
+The third run also made no production changes. CA01’s live NIC matches ESXi at `00:0c:29:70:71:dc`, while its historical DHCP reservation names a different MAC. Its live netplan uses DHCP, `step-ca` was inactive and nginx active. The approved `.177` had no observed ARP owner or PTR. The reviewed static-address reference needs adaptation after a fresh unique-interface and route check, with a root-only rollback and validation. UTIL01’s live SMTP proxy maps `10.90.0.2:2526` to `192.168.1.152:25`, so EX01 requires an explicit mail-flow decision before moving. AD replication and time checks passed. UTIL01 monitoring returned local HTTPS 200 and timed out remotely. TWITCH01’s guest reported only a Docker address, and its expected LAN IP did not answer ARP. See the third-run blocker receipt in the local evidence folder.
+
 ## Ownership and acceptance
 
 - ChatGPT01 is the intended sole controller. Verify the local hostname is CHATGPT01 and the local account can use `C:\ProgramData\SkyGrid\CredentialVault\Get-SkyGridCredential.ps1 -Name <record>` in memory. Never display, export, copy or log passwords, keys, tokens, decrypted archives or credential records. DPAPI records are bound to their original account and machine.
