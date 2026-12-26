@@ -1,3 +1,7 @@
+## Controller follow-up — 26 December 2026 14:49 UTC
+
+The ChatGPT01 scheduled task completed its first two runs without production changes. The launcher’s own lock was clarified. The original vault supplies privileged CA01 access but has no EX01 entry. The second run identified a possible UTIL01 SMTP bridge dependency on EX01’s old address. The next run was directed to handle CA01 independently, inspect the bridge read-only and continue other validation. EX01 remains blocked pending authorized guest access and dependency verification. No public DNS or mail-flow change was approved. A Gitea API read from ChatGPT01 returned HTTP 403, so mirror alignment remains unverified.
+
 ## Controller transferred to ChatGPT01 — 26 December 2026 14:44 UTC
 
 ChatGPT01 passed local Codex acceptance, strict ESXi TLS, RAID5 identity, all 11 VM identities and privileged CA01 guest access using its original vault. V28CM02's continuation schedule is locally paused and its controller guard is inactive. The ChatGPT01 task `SkyGrid-Controller-ChatGPT01` was registered with 30-minute repetition and single-instance protection; the first run was observed running. The task requires the interactive user to remain logged on. The old ChatGPT01 automation remains paused. No credentials were transferred.
