@@ -1,3 +1,9 @@
+## Drive-bay LEDs: hardware identification required — 26 December 2026 16:12 UTC
+
+The owner requests functional per-bay activity lights and corrected their observation: none worked before or after RAID. Read-only ESXi checks confirm Precision5820/9341-8i/four-member RAID5; logical failed-command count remains5 with zero failed reads/writes. No enclosure LUN is exposed by this inventory, no controller CLI package is enrolled, and shell/SSH remain off. Physical bay LED electronics/backplane/cable sideband and the current LED setting are unverified.
+
+Dell documents a compatible-backplane dependency; matching SATA-carrier reports describe passive bays without LEDs. This host's parts are not yet identified. Obtain rear-of-bay/board-label and complete cable photos before choosing hardware or changing LED settings. Do not infer hot-swap capability from removable carriers or a logical volume's IsRemovable flag. No production setting or firmware change, write-load test or drive removal occurred; this feature is not complete. [Investigation and next steps](../maintenance/2026-12-26-drive-bay-led-investigation.md).
+
 ## Active-alert repairs verified — 26 December 2026 16:06 UTC
 
 Ten screenshot alerts reduced to six in a fresh authenticated response. Started the existing BRC1-27 through Wings; its original world loaded and Minecraft status25566 returns26.3 (modded25565 also responds). SEC01's normal wait-online retry passed; Wazuh services active/no failed units. With the owner's explicit approval, repaired TWITCH01's stale netplan MAC selector while retaining.35, gateway and DC DNS. Both miners healthy/HTTP200, maintenance active on8090, no failed units; public routes correctly require authentication. Root-only original network configuration and receipts preserved.
