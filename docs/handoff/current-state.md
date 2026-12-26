@@ -1,3 +1,15 @@
+## Current-domain restore mapped — 2026-12-26 02:05 UTC
+
+The owner clarified that V28’s backup drive must restore the entire current domain after the RAID 5 rebuild. Historical Veeam restore points are outside the requested scope. Preserve the existing repository and staged archives until any current-only dependencies are classified.
+
+The live ESXi inventory matched all 11 VMs to native plans. All 45 planned native files have matching completion metadata and encrypted parts present. Ten VMs have full native packages. UTIL01 has a verified system disk plus 171 independently verified selected files, with its 2 TiB D: disk excluded. The selected file restore does not establish complete repository or staged-archive coverage. A read-only Veeam console listed one stopped job with zero objects. Full-domain boot and application validation remain untested.
+
+A current-domain restore helper and runbook were added to F:\\SkyGrid-Recovery-20261224\\Tools. The helper preflight unwrapped the protected recovery identity, checked the tool hash and located all 45 files’ encrypted parts. A small DC01 OVF reconstruction passed readback SHA-256. No full VM restoration or production change was made. The read-only ESXi event check found no matching changes in available events since the recorded cutoffs. Event retention limits this evidence.
+
+ESXi reports 3,500 GiB provisioned across 13 virtual disks and about 2,312 GiB used on DATASTORE. Four equal SSDs imply approximately 5,365 GiB theoretical RAID 5 capacity before overhead. The four source SSDs remain on vmhba0 and MegaRAID has zero device paths. Confirm hardware compatibility, exact disk targets and current UTIL dependencies before authorizing destructive cutover. Migration readiness remains false.
+
+Evidence includes `domain-restore-readiness-20261226.json` and the timestamped `domain-recovery-map` and `domain-cutover-readonly` receipts on F:.
+
 ## Blue-Boi online inventory verified — 2026-12-26 01:53 UTC
 
 Blue-Boi returned online. Read-only inspection found the existing UTIL primary and system archives at their recorded lengths. The small current overlay SHA-256 matched the prior plan and the V28 copy. Existing authenticated archive proofs were reused without rehashing the large archives. Blue-Boi reported approximately 262.47 GB free on G: and 167.30 GB on D:. V28 F: had approximately 588.16 GB free. F: plus Blue-Boi G: is below the historical 875.68 GB estimate for older repository history. Capacity across multiple volumes does not establish chain completeness or archive uniqueness. Staged archive disposition and history remain unresolved. No transfer, deletion or production change occurred. See `F:\SkyGrid-Recovery-20261224\UTIL01-blueboi-online-inventory-20261226.json`. Full native packages remain 10/11 and migration readiness remains false.
