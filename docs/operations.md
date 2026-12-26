@@ -1,3 +1,7 @@
+## SkyGrid recovery controller — 26 December 2026
+
+ChatGPT01 is the sole recovery controller. Its guarded local Codex task `SkyGrid-Controller-ChatGPT01` repeats every 30 minutes while the designated user is logged on. Check task state and last result and the local `controller-transition.json` before relying on it. V28CM02's former continuation schedule is paused. Keep its recovery media intact and avoid running a second controller. See the [controller handoff](handoff/controller-handoff-20261226.md) for the recovery sequence, validation and rollback boundaries.
+
 ## Actionable iPhone push alerts — 28 November 2026, 17:49 UTC
 
 Configured ntfy delivery at the user's request; the user confirmed **subscribed and test received** on their iPhone. No subscription topic, push/read token, private key or credential blob is committed.
