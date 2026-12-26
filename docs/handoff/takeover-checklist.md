@@ -1,3 +1,11 @@
+## Current-scope handoff — 2026-12-26 02:30 UTC
+
+Use the V28 current-data recovery addendum and the main domain runbook in F:\\SkyGrid-Recovery-20261224\\Tools. Current scoped recovery sets account for 11 VMs, with 10 full native packages and a system-plus-selected-data recovery for UTIL01. The newest Veeam configuration backup is protected and hash verified. Older chains and staged archives remain preserved and outside the requested current-data scope.
+
+The read-only inventory matched all 171 selected UTIL files by size and timestamp, and the earlier authenticated restore provides their content evidence. File and configuration helper preflights passed. The permission helper parsed 297 descriptors using a synthetic SID. Verify real domain permissions and Veeam configuration import after restoration. Full-domain boot remains untested.
+
+All 11 production VMs were off at the latest check. DATASTORE remains on vmhba0 and MegaRAID has no device paths. The affected SSD reports 63 failed commands and 29 failed reads, above the 22 and 20 baseline. Coordinate exact physical targets and replacement planning before cutover. Keep migrationReady false and preserve originals, partials and rollback dependencies.
+
 ## Current-domain recovery scope — 2026-12-26 02:05 UTC
 
 The owner requires a current-domain restore from V28 after RAID 5. Historical Veeam restore points are excluded from the requested scope. The native recovery map covers ten complete VMs and UTIL’s system disk. UTIL’s 171 selected files are verified. Review current-only repository dependencies, permissions and physical RAID targets before formatting. The isolated Veeam GUI enumerated one stopped job with zero objects. The isolated test remained running after normal ACPI shutdown. Coordinate any further shutdown with the owner.
