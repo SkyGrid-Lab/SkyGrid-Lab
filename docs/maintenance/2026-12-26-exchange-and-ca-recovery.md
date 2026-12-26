@@ -47,7 +47,7 @@ The environment collector is fresh/connected but all three shelf sensors report 
 
 ## Remaining work
 
-1. **Nightly backup protection:** Veeam job remains disabled/stopped, with eight configured job objects. Latest success20December2026 07:27:57UTC. Destination remains UTIL D:\\VeeamBackups, with60,829,224,960bytes free (about56.7GiB). Current VM-reference reconciliation, complete scope and independent destination/capacity/retention review remain necessary before enabling or starting it. No new VM backup/import was started; original independent recovery sources were preserved.
+1. **Nightly backup protection:** Veeam job remains disabled/stopped, with eight configured job objects. Latest success20December2026 07:27:57UTC. Destination remains UTIL D:\VeeamBackups, with60,829,224,960bytes free (about56.7GiB). Current VM-reference reconciliation, complete scope and independent destination/capacity/retention review remain necessary before enabling or starting it. No new VM backup/import was started; original independent recovery sources were preserved.
 2. **Physical SSD incident:** Individual RAID-member health/controller events remain unverified. The earlier affected-SSD fault was not cleared because logical RAID counters appeared stable. No firmware/driver/storage initialization or member removal.
 3. **Starlink telemetry:** Still unreachable; no evidence here establishes a Spectrum internet outage.
 4. **Address stability and UniFi telemetry:** Reserve the two verified current MAC/IP pairs through trusted gateway administration. The local gateway presents SHA25668eba06a6cfc347a746d98b0d475767dcf6c7ed09991417ced45251db8e23343, differing from enrolled934df2c202bada7e50f7fda82cadaee79b437cf1d75a846d8db835a4606f20f5. Windows strict TLS also rejects its current chain. The inspection sent no HTTP credentials; no replacement certificate was silently trusted. A trusted administrator session is still needed.
@@ -56,11 +56,11 @@ The environment collector is fresh/connected but all three shelf sensors report 
 
 ## Rollback and evidence
 
-- EX01 network: C:\\ProgramData\\SkyGrid\\Recovery\\EX01Network-20261226T212724Z on EX01.
-- EX01 DNS: C:\\ProgramData\\SkyGrid\\Recovery\\EX01Dns-20261226T2133 on DC01.
-- SMTP bridge: C:\\ProgramData\\SkyGrid\\Recovery\\EX01SmtpBridge-20261226 on UTIL01.
-- Monitoring source filter: C:\\ProgramData\\SkyGrid\\Recovery\\EX01MonitoringSource-20261226 on UTIL01.
-- CA DNS: C:\\ProgramData\\SkyGrid\\Recovery\\CA01Dns-20261226T2143 on DC01.
+- EX01 network: C:\ProgramData\SkyGrid\Recovery\EX01Network-20261226T212724Z on EX01.
+- EX01 DNS: C:\ProgramData\SkyGrid\Recovery\EX01Dns-20261226T2133 on DC01.
+- SMTP bridge: C:\ProgramData\SkyGrid\Recovery\EX01SmtpBridge-20261226 on UTIL01.
+- Monitoring source filter: C:\ProgramData\SkyGrid\Recovery\EX01MonitoringSource-20261226 on UTIL01.
+- CA DNS: C:\ProgramData\SkyGrid\Recovery\CA01Dns-20261226T2143 on DC01.
 - CA hosts: /var/backups/skygrid-ca-hosts-20261226T214645Z.
 - Sanitized network/approval/observer/dashboard receipts copied into ChatGPT01's current handoff evidence folder; implementation/receipts are under local resume-20261224 with the20261226-evening suffix.
 - The sole periodic controller was paused during interactive writes, given the verified current state and conservative read-only gates, then re-enabled and observed Ready. V28's previous continuation was not reactivated. Disruptive automated work remains gated on independent protection/current backup review and physical member-health assessment. GitHub is canonical; no Gitea mirror update was claimed.
