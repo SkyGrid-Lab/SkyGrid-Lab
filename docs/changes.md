@@ -1,3 +1,7 @@
+## Post-RAID drive error check — 26 December 2026 15:14 UTC
+
+Two live ESXi samples48seconds apart found RAID failed commands stable5→5 and boot SSD2→2, with zero failed reads/writes/blocks on both while normal I/O continued. Samsung SMART reportedOK/24°C/zero reallocated and uncorrectable errors. The retained20,000-line kernel window covers this boot through15:07:59; storage filter matches after boot were confined to startup unsupported diagnostic requests/discovery, with no recurring storage-failure matches later. Individual Intel member counters and controller event/array state are not exposed by current sensors/tools, so the prior affected-SSD incident remains open. No service was enabled and no storage/host configuration changed. [Detailed report](maintenance/2026-12-26-post-raid-drive-health.md).
+
 ## Recovery validation follow-up (2026-12-26 15:01 UTC)
 
 - The isolated ens192 matches ESXi MAC 00:0c:29:70:71:dc. The matching netplan stanza uses DHCP with match name e* and DC DNS. No live IPv4 address or default route was available to verify the original DHCP route. No ARP owner or PTR was observed for .177. Both DCs returned .176 for the issuer and PKI A records. The actual skygrid-step-ca service and CRL timer were active, and the issuer and nginx listened on 9443 and 80. Recent issuer logs contained unclassified error or failure messages. Cutover and issuer endpoint validation remain pending.
