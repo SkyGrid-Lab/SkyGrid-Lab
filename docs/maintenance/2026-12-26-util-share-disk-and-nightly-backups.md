@@ -1,0 +1,17 @@
+# UTIL01 share disk and nightly backup recovery — 26 December 2026
+
+Status at 22:30 UTC: work in progress; no successful new VM backup is claimed.
+
+The owner requested resumption of nightly backups and clarified that UTIL01 needs a **new separate 2 TB disk** for file shares. Added a thin-provisioned 2 TiB VMDK to the exact restored SKYGRID-UTIL01 (MoRef25, original VMX on DataStore), on existing PVSCSI controller1000/unit2. Existing C:120GiB and D:180GiB disks were not resized, removed or formatted. Verified the new backing UUID before initializing only that RAW disk as GPT/NTFS, E: label UTIL01-SHARES, 64KiB allocation units. No reboot or new snapshot.
+
+The active SMB inventory had no non-administrative shares, but the restored registry retained the original Share Drive definition and its four-principal security descriptor. D:\Shares contains119 files/116,457,169,076bytes. Robocopy copied all119 with zero failed/mismatched files in six minutes; full source/destination SHA256 and NTFS permission readback is still running. E:\Shares retains source ACLs; D:\Shares remains unchanged for rollback. The share has not yet been reopened.
+
+Live Veeam Community license permits10 instances,8 used. The original SkyGrid Nightly VM Backup remains stopped/disabled. Its eight saved VM references are pre-import MoRefs2/3/4/8/10/1/11/15; current verified inventory is DC01=20,DC02=21,EX01=24,APP01=28,GAME01=31,TWITCH01=29,ChatGPT01=32,SEC01=26. CA01,UTIL01 and intentionally offline ROOTCA01 are outside the original nightly job. Existing repositories are on UTIL D:, which has only60.8GB free; its current VeeamBackups files include the restored configuration backup rather than a complete current VM chain. Do not enable the stale job or infer protection from the retained history.
+
+SaveDaWorld on V28CM02 is online at F: and healthy, with587.6GB free. Prepared a limited new SMB backup-account/share setup that leaves all existing recovery files intact. It requires Windows elevation because the remote agent is not elevated. The first UAC launch returned cancellation; setup has not executed and no new account, SMB share or firewall rule has been confirmed. A public-only, non-exportable seven-day document-encryption transport certificate was created on UTIL solely for secure credential enrollment if setup proceeds; no service certificate binding or existing identity was changed. No secret value is in this report.
+
+The periodic ChatGPT01 controller is paused for exclusive storage/backup work. Its already-running read-only cycle completed normally; controller lock was free before changes. V28's model-controller schedule remains paused.
+
+During the copy, logical RAID counters remained at5 failed commands with zero failed reads/writes/blocks; boot SSD remained2 failed commands, SMART OK25°C, zero reallocated/uncorrectable errors. Physical RAID-member health and the pre-RAID SSD incident remain unresolved.
+
+Rollback/evidence: ChatGPT01 ControlHandoff-20261226/UTIL01-new-share-disk-before.json and UTIL01-new-share-disk-added.json; UTIL01 C:\ProgramData\SkyGrid\Recovery\UTIL01NewShareDisk-20261226 (registry export, copy log, progress and eventual hash manifest). Keep the original D:\Shares. Any disk rollback must detach only the new verified VMDK after ensuring it has no active consumers and preserve its backing file. Do not delete or initialize other disks. Backup setup script on V28: C:\ProgramData\SkyGrid\Recovery\Setup-SkyGridNightly-20261226.ps1. Recheck actual state before retrying.
