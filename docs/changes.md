@@ -1,3 +1,11 @@
+## Portable recovery verified — 2026-12-26 02:52 UTC
+
+The owner created the portable passphrase-protected recovery package and re-entered the passphrase for an independent disk readback. All four protected components matched their V28 originals. The encrypted package and readback receipt are on F:. Keep the passphrase separately in the owner's approved password manager. A synthetic portable native restore and the portable helper preflights passed. A full domain restore on another machine has not been tested.
+
+The current scope accounts for 11 VMs, with 10 full native packages and UTIL's system disk plus selected current data and configuration. The latest read-only event check found all 11 production VMs off and no matching changes in available cutoff events. The four DATASTORE SSDs remain motherboard-connected, so zero MegaRAID paths is expected. The affected SSD exceeded its recorded error baseline. Physical cutover and actual domain permissions, Veeam import and service validation remain open. Migration readiness stays false.
+
+At the latest local check, two isolated UTIL VirtualBox guests were running with all eight NICs disabled. The owner may shut them down normally and preserve their disks. No production power change was made.
+
 ## Hardware topology clarification — 2026-12-26 02:41 UTC
 
 The owner confirmed the four DATASTORE SSDs are cabled to the motherboard. Zero MegaRAID paths is expected before the cable move. Verify the exact four SSD serials and compatible cabling with the host powered down, then verify controller discovery before any virtual-disk initialization. The affected SSD's counters exceed the recorded baseline, so preserve the source and plan replacement. Initialization can destroy the existing datastore.
