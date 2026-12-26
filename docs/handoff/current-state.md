@@ -1,3 +1,9 @@
+## Controller transferred to ChatGPT01 — 26 December 2026 14:44 UTC
+
+ChatGPT01 passed local Codex acceptance, strict ESXi TLS, RAID5 identity, all 11 VM identities and privileged CA01 guest access using its original vault. V28CM02's continuation schedule is locally paused and its controller guard is inactive. The ChatGPT01 task `SkyGrid-Controller-ChatGPT01` was registered with 30-minute repetition and single-instance protection; the first run was observed running. The task requires the interactive user to remain logged on. The old ChatGPT01 automation remains paused. No credentials were transferred.
+
+The full runbook is [controller handoff](controller-handoff-20261226.md). The live controller should verify its task result and continue the pending EX01/CA01 network and service checks, TWITCH connectivity, UTIL monitoring, approved sequential guest upgrades and autostart. No new backup or import is needed.
+
 ## UTIL permissions verified, network access pending — 26 December 2026 14:10 UTC
 
 UTIL01 completed 297/297 DACL readbacks with 32 protected inheritance anchors and verified temporary-share cleanup. The encrypted rollback snapshot remains on F:. Local Veeam queried one job and two repositories, and monitoring returned HTTPS 200 locally. The V28 route to monitoring timed out, so remote monitoring remains unverified.
