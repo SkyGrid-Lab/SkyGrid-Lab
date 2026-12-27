@@ -1,5 +1,9 @@
 # UTIL01 file storage and nightly backups
 
+**27 December 2026, 23:44 UTC | Controller inventory check blocked**
+
+ESXi reported both SKYGRID-DC01 and SKYGRID-DC02 powered off and both corresponding (2025) VMs powered on with Tools running. AD roles and replication remain unverified. The probe expected ChatGPT01 and TWITCH01 but found SKYGRID-ChatGPT01 and SKYGRID-TWITCH01. Strict TLS and RAID identity passed. The probe stopped before CA01 guest access. Reconcile VM identities and Veeam object references before relying on current coverage. The 08:17 validation applies only to the earlier ten chains. No production changes by this run.
+
 **27 December 2026, 08:17 UTC | Backup verification complete for the ten running VMs**
 
 Both the full session `b0344245-f0a2-4123-9ffe-23aa3719917e` and scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` succeeded on all ten VMs. The temporary UTIL01 flag cleared. All 20 restore points were unflagged. Native Veeam Validator 12.3 finished sequentially against each VBM. All ten per-VM XML reports show Success with one VBK and one VIB each, zero incomplete and zero failed files. All ten exit codes were zero. The earlier selection errors are superseded. Reports remain on UTIL01 in `C:\ProgramData\SkyGrid\Recovery\NightlyBackup-20261226\Validator-20261227T0747Z`.
