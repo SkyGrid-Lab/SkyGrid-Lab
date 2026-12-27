@@ -4,7 +4,7 @@
 
 Refreshed the repository homepage, service directory, network diagram, operations guide, security notes and administrator handoff after the RAID migration. The [storage report](maintenance/2026-12-26-util-share-disk-and-nightly-backups.md) records the share verification, Veeam catalog repair and recovery limits.
 
-At 02:03 UTC on 27 December, Veeam had transferred 26.7 GB. DC01 succeeded and DC02 was processing. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern.
+At 02:16 UTC on 27 December, the full session was still working at 25% with 189.2 GB transferred and 2.02 TB free on F:. DC01, DC02, EX01 and APP01 tasks succeeded. GAME01 was at 51%. TWITCH01, ChatGPT01, SEC01, CA01 and UTIL01 were pending. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern.
 
 ## Backup recovery resumed — 27 December 2026 02:00 UTC
 

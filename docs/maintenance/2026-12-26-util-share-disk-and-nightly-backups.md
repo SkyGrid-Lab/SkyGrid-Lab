@@ -1,6 +1,6 @@
 # UTIL01 file storage and nightly backups
 
-At 02:03 UTC on 27 December, Veeam had transferred 26.7 GB. DC01 succeeded and DC02 was processing. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern.
+At 02:16 UTC on 27 December, the full session was still working at 25% with 189.2 GB transferred and 2.02 TB free on F:. DC01, DC02, EX01 and APP01 tasks succeeded. GAME01 was at 51%. TWITCH01, ChatGPT01, SEC01, CA01 and UTIL01 were pending. ChatGPT01 saved the task snapshot in `evidence/full-20261227T021629Z.json`. Application-aware processing was disabled. EX01 task success does not establish Exchange consistency. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern.
 
 The first attempt stopped before transferring data because two catalog entries referenced the same job. After an encrypted configuration backup, the repair removed only the obsolete D: entry from Veeam’s database. It finished at 22:50 UTC on 26 December. No backup files were deleted. The current session `b0344245-f0a2-4123-9ffe-23aa3719917e` started at 01:59 UTC on 27 December and passed that point.
 
