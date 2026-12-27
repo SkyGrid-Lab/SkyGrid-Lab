@@ -1,5 +1,11 @@
 # SkyGrid change log
 
+**27 December 2026, 07:48 UTC | Nightly backup verification**
+
+The scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` finished successfully at 07:20:11 UTC. All ten VM tasks succeeded in both sessions. At 07:46 UTC all ten full and ten incremental points were unflagged, including UTIL01. F: had 1,798,228,410,368 bytes free.
+
+Native Validator 12.3 could not select the last point by job ID and accepts one VBM per invocation. Sequential validation of the ten VM metadata files began on UTIL01. ChatGPT01 reached 7% at 07:48. Before any further validation, check worker PID 7404, Validator and `C:\ProgramData\SkyGrid\Recovery\NightlyBackup-20261226\Validator-20261227T0747Z` on UTIL01. Inspect per-VM XML, errors and status.txt for coverage and failures. Avoid duplicate runs. Integrity remains pending. No boot test or Exchange application consistency verified. F: shares the physical RAID and the physical SSD incident remains open.
+
 **27 December 2026, 07:17 UTC · Backup verification** — Full session `b0344245-f0a2-4123-9ffe-23aa3719917e` finished at 02:40:22 UTC. All ten VM tasks succeeded. The F: repository lists one full point for each expected VM with no corruption flags. The scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` was still working. Its unfinished UTIL01 point had IsCorrupted=true at 10% progress with zero failed task log entries and 1.798 TB free. Recheck after finalization before running native Validator. A persistent flag or new I/O error requires investigation. No boot test or Exchange application consistency verified. The repository shares the physical RAID and the SSD incident remains open.
 
 ## 27 December 2026 UTC
