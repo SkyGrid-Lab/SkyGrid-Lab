@@ -1,20 +1,32 @@
 # SkyGrid Lab
 
-Source, current operating guidance, and historical build records for the SkyGrid domain. Updated **20 October 2026** after a live service and repository audit. Start with the short current-state documents below; treat implementation scripts and migration material as historical unless a current runbook explicitly references them.
+[Operations portal](https://skygridlab.com) · [Network view](https://skygridlab.com/#network) · [Service directory](docs/services.md) · [Administrator handoff](docs/handoff/current-state.md)
 
-## Start here
+SkyGrid runs its domain, mail, file services, games and monitoring on a Dell Precision 5820 with VMware ESXi. A separate Oracle Cloud gateway handles selected public services. This repository holds the operating guides and recovery history. Use the authenticated portal for live readings.
 
-| I want to… | Read |
+## After the RAID 5 migration
+
+**27 December 2026 UTC** • 11 virtual machines restored • 10 running • Offline root CA preserved
+
+| Area | Last verified outcome | Details |
+| --- | --- | --- |
+| File service | The original Share Drive path is available. All 119 files matched the source by SHA-256 and permissions. | [Storage and backup report](docs/maintenance/2026-12-26-util-share-disk-and-nightly-backups.md) |
+| Nightly backups | Veeam is scheduled for 2 AM Eastern on UTIL01. The first full run after repair is under verification. | [Backup checks](docs/operations.md#nightly-backups) |
+| Mail and certificates | Exchange mailbox connectivity and the issuing CA passed recovery checks. DHCP reservations still need confirmation. | [Exchange and CA recovery](docs/maintenance/2026-12-26-exchange-and-ca-recovery.md) |
+| Storage health | The RAID volume reported no failed reads or writes. Individual SSD health remains unverified. | [Drive assessment](docs/maintenance/2026-12-26-post-raid-drive-health.md) |
+| Monitoring | The portal shows the VM inventory. UniFi and Starlink telemetry have separate gaps. | [Network collection](docs/maintenance/2026-12-26-live-network-website.md) |
+
+The new share and backup disks use the same RAID array. A host or array failure could affect both. Keep the existing independent recovery copies until a replacement has been verified.
+
+## Administration
+
+| Task | Guide |
 | --- | --- |
-| Find a service and its current status | [Service directory](docs/services.md) |
-| Transfer administration to a new Codex workstation | [Current handoff](docs/handoff/current-state.md) and [takeover checklist](docs/handoff/takeover-checklist.md) |
-| Maintain or troubleshoot a service | [Operations guide](docs/operations.md) |
-| Understand the network and access paths | [Architecture](docs/architecture.md) |
-| Find a particular historical script | [Complete file index](docs/file-index.md) |
-| Prepare credentials and dependencies | [Prerequisites](docs/prerequisites.md) |
-| Review recent completed work and limitations | [Change log](docs/changes.md) |
-| Review the current security baseline | [Security hardening](docs/security-hardening.md) |
-| Understand older build scripts | [Historical script map](docs/script-map.md) |
+| Trace traffic or locate a VM | [Architecture and network diagram](docs/architecture.md) |
+| Check alerts or recover a service | [Operations](docs/operations.md) · [Security baseline](docs/security-hardening.md) |
+| Resume work on a different computer | [Takeover checklist](docs/handoff/takeover-checklist.md) · [Controller handoff](docs/handoff/controller-handoff-20261226.md) |
+| Prepare access | [Prerequisites](docs/prerequisites.md) · [Operating instructions](AGENTS.md) · [Startup prompts](PROMPTS.md) |
+| Investigate a prior change | [Change log](docs/changes.md) · [Source index](docs/file-index.md) · [Historical scripts](docs/script-map.md) |
 
 ## Repository layout
 
