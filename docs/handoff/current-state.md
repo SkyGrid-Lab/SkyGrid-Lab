@@ -1,3 +1,26 @@
+# SkyGrid current state
+
+**27 December 2026 UTC** · [Takeover checklist](takeover-checklist.md) · [Architecture](../architecture.md) · [Change log](../changes.md)
+
+ChatGPT01 is the active controller. Its 30-minute task is enabled and requires the interactive session. Keep V28CM02’s former schedule paused. ESXI01 hosts eleven restored VMs, including the intentionally offline ROOTCA01.
+
+## Backup and storage
+
+At 02:03 UTC on 27 December, Veeam had transferred 26.7 GB. DC01 succeeded and DC02 was processing. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern. [Session and recovery evidence](../maintenance/2026-12-26-util-share-disk-and-nightly-backups.md)
+
+UTIL01 serves the verified Share Drive from E:. The original D: copy is retained. F: holds Veeam backups on the same RAID array. Keep the independent copies. Logical RAID counts were stable at five failed commands and zero failed reads or writes at 02:00 UTC. Physical member health remains unverified.
+
+## Open work
+
+- Check the existing backup session before starting another. Verify the ten VM results and test recovery.
+- Confirm the EX01 and CA01 DHCP reservations. Both DCs last returned .214 for mail and Autodiscover and .219 for PKI. Review the dependencies of the two older EX01 aliases still pointing to .152.
+- Verify gateway identity before updating the UniFi certificate pin. Investigate Starlink telemetry and the three offline shelf sensors.
+- Review the Veeam helper patch and current Wazuh findings. See the [security baseline](../security-hardening.md).
+
+## Earlier handoff entries
+
+The dated entries below describe prior conditions. The migration, share cutover and duplicate-record repair are complete.
+
 ## Backup recovery resumed — 27 December 2026 02:00 UTC
 
 The configuration-only duplicate-record repair completed26December22:50:59UTC, removed only stale record a6dda4c5-e1ec-4181-a681-42b20b33ad7d, preserved disk files and independent recovery copies, and re-enabled the production schedule. A new full backup session b0344245-f0a2-4123-9ffe-23aa3719917e started27December01:59:36UTC and passed the prior failure point: Working,10currentVMs, DC01 processing, others queued under the one-task repository limit, UTIL last. No successful full backup or integrity validation is yet claimed. Destination remains the separate UTIL F: BACKUP disk; E: share verified119files/116,457,169,076bytes and accessible at the original UNC. ROOTCA remains intentionally offline with cold recovery retained. Monitor this exact active session; do not start a duplicate. After completion verify all task results/restore points and run native backup integrity validation. Preserve same-host backup limitations and the unresolved physical SSD incident.
@@ -1061,7 +1084,7 @@ UTIL01 PostgreSQL 15.20 and Windows build 26100.33822 are verified after reboot;
 
 See [live comprehensive report](../maintenance/2026-11-22-comprehensive-patching.md). APP/GAME/TWITCH kernel44 and CA/SEC151 activated; applications, Wazuh central/all7agents, EDGE OS/Caddy, Node and UTIL .NET updated. EDGE postboot firewall conflict repaired and both public game ports verified. V28CM02 now reachable through existing VPN via its agent (10.165.80.253); encrypted read-only SMB recovery copying seven VM chains is ACTIVE. Transfer account SGRecovery22/vault RECOVERYTRANSFER22 expires2days; cleanup share/account/read grant after verified transfer. Do not duplicate workers. Source manifest worker on UTIL private PatchSweep-20261122; destination V28 ...Recovery\PatchSweep-20261122\Veeam progress/error/verified.ndjson. Current baseline excludes GAME full chain (capacity333GiB vs273GiBfree); fresh job session4fa89228-ee04-4d48-97dc-f0eca5476920 running. Need fresh increments+VBM after success and independent restore validation before Exchange/ESXi. Windows Tools12.5.5 staging; do not install during active VM backups. No host upgrade/no workstation reboot yet. Raw566Critical includes463new-kernel vendor fixed/notaffected mismatches,1active no-upstream-fix,61retained-kernel rows and41nonkernel rows. No suppression. License question outstanding; no zero-vulnerability claim.
 
-# SkyGrid current control handoff
+## SkyGrid control handoff archive
 
 ## Domain-wide patching — 22 November 2026, IN PROGRESS
 
