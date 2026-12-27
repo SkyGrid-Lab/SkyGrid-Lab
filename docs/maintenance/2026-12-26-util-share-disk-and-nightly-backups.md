@@ -1,10 +1,25 @@
-## Backup recovery resumed — 27 December 2026 02:00 UTC
+# UTIL01 file storage and nightly backups
 
-The configuration-only duplicate-record repair completed26December22:50:59UTC, removed only stale record a6dda4c5-e1ec-4181-a681-42b20b33ad7d, preserved disk files and independent recovery copies, and re-enabled the production schedule. A new full backup session b0344245-f0a2-4123-9ffe-23aa3719917e started27December01:59:36UTC and passed the prior failure point: Working,10currentVMs, DC01 processing, others queued under the one-task repository limit, UTIL last. No successful full backup or integrity validation is yet claimed. Destination remains the separate UTIL F: BACKUP disk; E: share verified119files/116,457,169,076bytes and accessible at the original UNC. ROOTCA remains intentionally offline with cold recovery retained. Monitor this exact active session; do not start a duplicate. After completion verify all task results/restore points and run native backup integrity validation. Preserve same-host backup limitations and the unresolved physical SSD incident.
+At 02:03 UTC on 27 December, Veeam had transferred 26.7 GB. DC01 succeeded and DC02 was processing. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern.
 
-# UTIL01 share and backup disks — 26 December 2026
+The first attempt stopped before transferring data because two catalog entries referenced the same job. After an encrypted configuration backup, the repair removed only the obsolete D: entry from Veeam’s database. It finished at 22:50 UTC on 26 December. No backup files were deleted. The current session `b0344245-f0a2-4123-9ffe-23aa3719917e` started at 01:59 UTC on 27 December and passed that point.
 
-Status at22:47UTC: both new disks and the file share are verified. Nightly VM backup repair is still in progress; no successful new VM backup is claimed.
+| Check | Result |
+| --- | --- |
+| Share migration | 119 files totaling 116,457,169,076 bytes verified by SHA-256. File and directory permissions matched. |
+| Network access | Authenticated enumeration returned all 119 files at `\\SKYGRID-UTIL01\Share Drive`. |
+| Backup destination | Separate 2 TiB F: volume on UTIL01, restricted to SYSTEM and Administrators |
+| Job scope | Ten running VMs. UTIL01 includes C:, D: and E:. F: is excluded at both the Veeam and VMware layers. |
+| Recovery limits | Local storage shares the production array. ROOTCA01 remains offline. Independent recovery copies are retained. |
+| Follow-up | ChatGPT01 scheduled checks were re-enabled. Review each task, validate restore points and test recovery separately. |
+
+[Operations](../operations.md#nightly-backups) · [Storage layout](../architecture.md#storage)
+
+<details>
+<summary>Earlier observations, identifiers and rollback evidence from 26 December</summary>
+
+
+Status at 22:47 UTC: both new disks and the file share are verified. Nightly VM backup repair is still in progress; no successful new VM backup is claimed.
 
 ## Verified storage and share
 
@@ -48,3 +63,6 @@ Logical RAID failed commands remained5, zero failed reads/writes/blocks during c
 Evidence/rollback: ChatGPT01 C:\ProgramData\SkyGrid\Recovery\ControlHandoff-20261226 holds exact before/add receipts for both VMDKs and F: snapshot mode. UTIL01 C:\ProgramData\SkyGrid\Recovery\UTIL01NewShareDisk-20261226 holds share registry export, full hash manifest, copy verification and share-complete receipt; preserve original D:\Shares. UTIL01 C:\ProgramData\SkyGrid\Recovery\NightlyBackup-20261226 holds disabled clone/options, scope/destination/filter receipts, encrypted configuration backup references and duplicate-record repair results. Any disk rollback must first verify no active consumer and detach only the specific new disk without deleting its VMDK or original disks.
 
 Vendor references: [disk exclusions and snapshot caveat](https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_excludes_vm.html), [configuration-only backup removal](https://helpcenter.veeam.com/docs/vbr/powershell/remove-vbrbackup.html), [Veeam Backup Validator](https://helpcenter.veeam.com/docs/vbr/userguide/backup_validator_validate.html). Validator checks integrity; it does not prove a full domain boot or application recovery.
+
+
+</details>
