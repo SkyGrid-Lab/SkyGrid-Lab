@@ -1,6 +1,12 @@
 # Security hardening baseline
 
-Last verified: **23 October 2026**
+## Recovery review of 27 December 2026
+
+The restored Share Drive requires SMB encryption and retains its original access groups. The BACKUP volume grants filesystem access to SYSTEM and Administrators. Veeam configuration backups are encrypted. The VM job has storage encryption and application-aware processing disabled. Verify those settings separately when assessing recovery.
+
+The pre-migration SSD incident, gateway certificate mismatch and Veeam helper appliance advisory remain open. Verify the latest Wazuh agent reports and patch results before stating a vulnerability count. [Current handoff](handoff/current-state.md) · [Operations](operations.md)
+
+## Baseline verified 23 October 2026
 
 ## Windows domain
 
