@@ -1,3 +1,7 @@
+## Backup recovery resumed — 27 December 2026 02:00 UTC
+
+The configuration-only duplicate-record repair completed26December22:50:59UTC, removed only stale record a6dda4c5-e1ec-4181-a681-42b20b33ad7d, preserved disk files and independent recovery copies, and re-enabled the production schedule. A new full backup session b0344245-f0a2-4123-9ffe-23aa3719917e started27December01:59:36UTC and passed the prior failure point: Working,10currentVMs, DC01 processing, others queued under the one-task repository limit, UTIL last. No successful full backup or integrity validation is yet claimed. Destination remains the separate UTIL F: BACKUP disk; E: share verified119files/116,457,169,076bytes and accessible at the original UNC. ROOTCA remains intentionally offline with cold recovery retained. Monitor this exact active session; do not start a duplicate. After completion verify all task results/restore points and run native backup integrity validation. Preserve same-host backup limitations and the unresolved physical SSD incident.
+
 # UTIL01 share and backup disks — 26 December 2026
 
 Status at22:47UTC: both new disks and the file share are verified. Nightly VM backup repair is still in progress; no successful new VM backup is claimed.
