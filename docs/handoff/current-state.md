@@ -1,5 +1,7 @@
 # SkyGrid current state
 
+**27 December 2026, 07:17 UTC · Backup verification** — Full session `b0344245-f0a2-4123-9ffe-23aa3719917e` finished at 02:40:22 UTC. All ten VM tasks succeeded. The F: repository lists one full point for each expected VM with no corruption flags. The scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` was still working. Its unfinished UTIL01 point had IsCorrupted=true at 10% progress with zero failed task log entries and 1.798 TB free. Recheck after finalization before running native Validator. A persistent flag or new I/O error requires investigation. No boot test or Exchange application consistency verified. The repository shares the physical RAID and the SSD incident remains open.
+
 **27 December 2026 UTC** · [Takeover checklist](takeover-checklist.md) · [Architecture](../architecture.md) · [Change log](../changes.md)
 
 ChatGPT01 is the active controller. Its 30-minute task is enabled and requires the interactive session. Keep V28CM02’s former schedule paused. ESXI01 hosts eleven restored VMs, including the intentionally offline ROOTCA01.
