@@ -1,5 +1,9 @@
 # UTIL01 file storage and nightly backups
 
+**28 December 2026, 00:15 UTC | DC inventory changed, controller check still blocked**
+
+Strict ESXi TLS and RAID identity passed. ESXi now lists SKYGRID-DC01 and SKYGRID-DC02 powered on with Tools running, and DC01 (retired) and DC02 (Retired) powered off. The prior (2025) labels are absent. Names alone cannot establish continuity, AD roles, replication or Veeam coverage. Reconcile VM UUIDs and managed object references with the job before relying on the December 27 validated chains. The probe still expects ChatGPT01 and TWITCH01 where inventory shows SKYGRID-ChatGPT01 and SKYGRID-TWITCH01. It exited before CA01 guest access. No production changes.
+
 **27 December 2026, 23:44 UTC | Controller inventory check blocked**
 
 ESXi reported both SKYGRID-DC01 and SKYGRID-DC02 powered off and both corresponding (2025) VMs powered on with Tools running. AD roles and replication remain unverified. The probe expected ChatGPT01 and TWITCH01 but found SKYGRID-ChatGPT01 and SKYGRID-TWITCH01. Strict TLS and RAID identity passed. The probe stopped before CA01 guest access. Reconcile VM identities and Veeam object references before relying on current coverage. The 08:17 validation applies only to the earlier ten chains. No production changes by this run.
