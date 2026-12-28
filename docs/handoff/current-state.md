@@ -1,5 +1,11 @@
 # SkyGrid current state
 
+**28 December 2026, 16:45 UTC | Live ESXi object mapping**
+
+Active SKYGRID-DC01 and SKYGRID-DC02 are MoRefs 33 and 34 with VMX paths under the respective (2025) folders. Retired DC01 and DC02 are powered off at 20 and 21 in the unsuffixed folders. Check current Veeam job objects and restore points against 33 and 34 before relying on DC coverage. AD roles and replication remain unverified.
+
+SKYGRID-ChatGPT01 (32) matches the recovery VMX path and local MAC. SKYGRID-TWITCH01 (29) matches the repaired MAC. Strict TLS and RAID identity passed. The unchanged probe requires unprefixed names and stopped before CA guest access. No production changes. Local UUID inventory is in evidence/identity-blocker-20261228T164539Z.json. GitHub only, mirror unverified.
+
 **28 December 2026, 00:15 UTC | DC inventory changed, controller check still blocked**
 
 Strict ESXi TLS and RAID identity passed. ESXi now lists SKYGRID-DC01 and SKYGRID-DC02 powered on with Tools running, and DC01 (retired) and DC02 (Retired) powered off. The prior (2025) labels are absent. Names alone cannot establish continuity, AD roles, replication or Veeam coverage. Reconcile VM UUIDs and managed object references with the job before relying on the December 27 validated chains. The probe still expects ChatGPT01 and TWITCH01 where inventory shows SKYGRID-ChatGPT01 and SKYGRID-TWITCH01. It exited before CA01 guest access. No production changes.
