@@ -13,20 +13,22 @@ The scheduled backup completed successfully for all ten enrolled VMs. One additi
 | Game services | Corrected the weekly maintenance check after a server retirement. The rerun succeeded and Minecraft responded without a restart. |
 | Media services | Verified shared storage, six HTTPS interfaces and separate download traffic routing after the restart. |
 | Twitch services | Updated both containers to 2.9.1. Both dashboards responded. One worker reported catalog errors on both the previous and current releases. |
+| Git service | Backed up the data and upgraded Gitea to 28.5.0. The repository count matched before and after the change. Database and cache checks passed. |
 
 ## Additional verification
 
 - Installed the x86 and x64 Visual C++ v14 runtimes on all five Windows systems, Node.js on two systems and GitHub CLI on the management workstation. The file server restarted after the runtime update. Verified shares, monitoring, the backup service and the next scheduled run.
 - Updated the Cloudflare connector. Local and public webmail health checks returned HTTP 200.
+- Matched both active domain controllers to the backup job, confirmed 14-cycle retention and checked consistency flags for the latest ten restore points. These checks did not include a full restore.
 - Verified directory roles, domain controller services and replication with no reported replication failures.
-- Scheduled weekly media maintenance for Fridays at 11:15 UTC. The first run verified the encrypted configuration archive, mounted storage, web applications and separate VPN routing. No newer images were found. Network-sensitive image changes remain staged for supervised installation.
+- Scheduled weekly media maintenance for Saturdays at 11:15 UTC. The first run verified the encrypted configuration archive, mounted storage, web applications and separate VPN routing. No newer images were found. Network-sensitive image changes remain staged for supervised installation.
 - A separate read-only inventory check passed with the current VM names. The legacy recovery task remains unchanged pending review of its recovery instructions.
 
 ## Follow-up
 
 - Check the second account’s campaign access. Memory pressure subsided, but the catalog check still failed.
 - Obtain licensed Exchange servicing media and restore administrative access to the cloud gateway. Both remain outside the completed application updates.
-- Reconcile the backup application's installed-program entry with its newer running binary before closing scanner findings.
+- The running backup service, console and core library exceed the fix levels in [KB4771](https://www.veeam.com/kb4771) and [KB4830](https://www.veeam.com/kb4830). Retain the evidence for the stale installer metadata and keep scanning.
 - Review the remaining security findings by package and kernel version. The refreshed inventory added kernel findings on both active and fallback kernels. It contains repeated entries and does not cover every system.
 
 Private operational records retain host-specific evidence and recovery details.
