@@ -24,10 +24,16 @@ The scheduled backup completed successfully for all ten enrolled VMs. One additi
 - Scheduled weekly media maintenance for Saturdays at 11:15 UTC. The first run verified the encrypted configuration archive, mounted storage, web applications and separate VPN routing. No newer images were found. Network-sensitive image changes remain staged for supervised installation.
 - A separate read-only inventory check passed with the current VM names. The legacy recovery task remains unchanged pending review of its recovery instructions.
 
+## Afternoon maintenance
+
+- Restored restricted administrative access to the cloud gateway, verified a configuration backup, installed 18 upgrades and six new packages, and restarted into the updated kernel. Removed the retired game port from live and saved firewall rules. Confirmed the active game port remained reachable, web and mail health checks passed, and the mail queue was empty.
+- Applied 30 security package updates across six Ubuntu guests, covering SQLite and cryptsetup. All six reported no remaining package upgrades or required restarts.
+- Rechecked five Windows systems. Windows Update offered no further software updates. Both domain controllers replicated without errors. The host build matched the supplied ESXi patch depot and all 11 running VMs reported VMware Tools running.
+
 ## Follow-up
 
 - Check the second account’s campaign access. Memory pressure subsided, but the catalog check still failed.
-- Obtain licensed Exchange servicing media and restore administrative access to the cloud gateway. Both remain outside the completed application updates.
+- The Exchange Subscription Edition CU1 image matched Microsoft’s checksum. Confirm licensing and plan the directory and mail server upgrade. Exchange itself remains unchanged.
 - The running backup service, console and core library exceed the fix levels in [KB4771](https://www.veeam.com/kb4771) and [KB4830](https://www.veeam.com/kb4830). Retain the evidence for the stale installer metadata and keep scanning.
 - Review the remaining security findings by package and kernel version. The refreshed inventory added kernel findings on both active and fallback kernels. It contains repeated entries and does not cover every system.
 
