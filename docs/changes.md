@@ -1,5 +1,9 @@
 # SkyGrid change log
 
+**29 December 2026 | Patch and service verification**
+
+[Patch report](maintenance/2026-12-29-patch-sweep.md) covering Windows runtimes and Defender, Ubuntu, Nextcloud, media automation, the mail connector and post-restart checks. Directory replication passed. One application account still needs verification.
+
 **28 December 2026, 16:45 UTC | Live ESXi object mapping**
 
 Active SKYGRID-DC01 and SKYGRID-DC02 are MoRefs 33 and 34 with VMX paths under the respective (2025) folders. Retired DC01 and DC02 are powered off at 20 and 21 in the unsuffixed folders. Check current Veeam job objects and restore points against 33 and 34 before relying on DC coverage. AD roles and replication remain unverified.
