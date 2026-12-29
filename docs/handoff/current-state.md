@@ -1,5 +1,9 @@
 # SkyGrid current state
 
+**29 December 2026 | Patch and service verification**
+
+[Maintenance results and follow-up](../maintenance/2026-12-29-patch-sweep.md). Both active directory controllers passed service and replication checks. The primary controller holds all five directory roles. All ten scheduled backup tasks succeeded before the file server restart. The additional media VM has an encrypted configuration backup only. A separate read-only controller test passed using the current VM names. Review the historical recovery instructions before updating the scheduled probe. The older entries below describe previous observations.
+
 **28 December 2026, 16:45 UTC | Live ESXi object mapping**
 
 Active SKYGRID-DC01 and SKYGRID-DC02 are MoRefs 33 and 34 with VMX paths under the respective (2025) folders. Retired DC01 and DC02 are powered off at 20 and 21 in the unsuffixed folders. Check current Veeam job objects and restore points against 33 and 34 before relying on DC coverage. AD roles and replication remain unverified.
