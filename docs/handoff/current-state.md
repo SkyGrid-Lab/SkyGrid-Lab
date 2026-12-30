@@ -1,5 +1,14 @@
 # SkyGrid current state
 
+**30 December 2026 | Nightly backup coverage verified**
+
+Kerberos to SKYGRID-UTIL01.ad.skygridlab.com succeeded after both DCs and VMware Tools agreed on 192.168.1.154. Use SKYGRID-UTIL01 for the guest name check. The stock controller probe still stops on old inventory names. A separate strict TLS check verified RAID identity, privileged CA01 access and all 13 previously recorded VM identities.
+
+Veeam session de87aa98-a3c3-4c06-8d55-797f752832a1 ended successfully at 07:20:21 UTC. All ten tasks succeeded. Ten restore points matched included job object IDs and each job BIOS UUID matched its live ESXi VM. DC01 and DC02 map to active MoRefs 33 and 34, excluding retired 20 and 21. No point was flagged corrupt. F: had 1,386.5 GiB free. JELLYFIN01 and ROOTCA01 are outside this job.
+
+December 27 Validator results do not validate the December 30 points. No boot restore or Exchange application consistency test was performed. Independent protection and physical SSD health remain unresolved. No production changes. Local evidence includes live1545.json, util1546.json and map1547.txt in the controller evidence folder. GitHub only, mirror unverified.
+
+
 **29 December 2026 | Patch and service verification**
 
 [Maintenance results and follow-up](../maintenance/2026-12-29-patch-sweep.md). Both active directory controllers passed service and replication checks. The primary controller holds all five directory roles. All ten scheduled backup tasks succeeded before the file server restart. The additional media VM has an encrypted configuration backup only. A separate read-only controller test passed using the current VM names. Review the historical recovery instructions before updating the scheduled probe. The older entries below describe previous observations.
