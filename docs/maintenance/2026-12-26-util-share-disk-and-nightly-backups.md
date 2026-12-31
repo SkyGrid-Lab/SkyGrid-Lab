@@ -1,5 +1,9 @@
 # UTIL01 file storage and nightly backups
 
+**31 December 2026 | 18:48 UTC | UTIL01 backup verification interrupted**
+
+UTIL01 booted at 18:36 UTC. Service Control Manager recorded Veeam Backup Service running at 18:37:03 and stopped at 18:44:09 UTC. It remained stopped at recheck. TCP 9392 refused the Veeam session query. Windows Installer recorded Veeam Backup Update Service installation activity. Maintenance scope and outcome are unconfirmed. PostgreSQL was running, monitoring listened on 8091 and F: had 1,369.5 GiB free. Preserve the earlier successful incremental evidence. Recheck maintenance status, service, session history and restore points before relying on the next schedule. No restart or backup initiated. Read-only hold continues.
+
 **31 December 2026 | Nightly incremental verified at 07:21 UTC**
 
 Veeam session af0f3df4-4ad8-4c02-9d52-e6ba88f48674 finished successfully. All ten tasks succeeded. Ten distinct restore point object IDs matched the ten included objects. The unfinished UTIL01 point was flagged during processing and cleared at finalization. No final flags or failed task log entries remained. F: had 1,369.5 GiB free. JELLYFIN01 and ROOTCA01 remain outside this scope.
