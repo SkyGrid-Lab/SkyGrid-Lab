@@ -1,5 +1,9 @@
 # SkyGrid change log
 
+**31 December 2026 | 19:16 UTC | UTIL01 backup catalog available again**
+
+Service Control Manager recorded Veeam Backup Service running at 19:01:31 UTC. PostgreSQL and Veeam are running, with listeners on 9392 and 8091. The installed Veeam module requires PowerShell 7.6 or later. A local PowerShell 7 query on SKYGRID-UTIL01 confirmed ten successful tasks for full b0344245-f0a2-4123-9ffe-23aa3719917e and ten for the latest session af0f3df4-4ad8-4c02-9d52-e6ba88f48674, which ended at 07:20:54 UTC before maintenance. All ten expected latest points were present with zero corruption flags. F: had 1,369.5 GiB free. Verify the next scheduled run. Maintenance completion and later incremental file integrity remain unconfirmed. The 27 December Validator results cover only the full and first incremental. No boot or Exchange consistency test. Same-array storage and physical SSD health remain open. Read-only hold continues.
+
 **31 December 2026 | 18:48 UTC | UTIL01 backup verification interrupted**
 
 UTIL01 booted at 18:36 UTC. Service Control Manager recorded Veeam Backup Service running at 18:37:03 and stopped at 18:44:09 UTC. It remained stopped at recheck. TCP 9392 refused the Veeam session query. Windows Installer recorded Veeam Backup Update Service installation activity. Maintenance scope and outcome are unconfirmed. PostgreSQL was running, monitoring listened on 8091 and F: had 1,369.5 GiB free. Preserve the earlier successful incremental evidence. Recheck maintenance status, service, session history and restore points before relying on the next schedule. No restart or backup initiated. Read-only hold continues.
