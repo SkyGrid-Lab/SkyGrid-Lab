@@ -1,5 +1,9 @@
 # SkyGrid current state
 
+**31 December 2026 | 18:48 UTC | UTIL01 backup verification interrupted**
+
+UTIL01 booted at 18:36 UTC. Service Control Manager recorded Veeam Backup Service running at 18:37:03 and stopped at 18:44:09 UTC. It remained stopped at recheck. TCP 9392 refused the Veeam session query. Windows Installer recorded Veeam Backup Update Service installation activity. Maintenance scope and outcome are unconfirmed. PostgreSQL was running, monitoring listened on 8091 and F: had 1,369.5 GiB free. Preserve the earlier successful incremental evidence. Recheck maintenance status, service, session history and restore points before relying on the next schedule. No restart or backup initiated. Read-only hold continues.
+
 **31 December 2026 | Internal DNS discrepancy under review**
 
 Both DCs directly list ex01.skygridlab.com at 192.168.1.152 in the internal skygridlab.com zone. Both resolve SKYGRID-EX01.ad.skygridlab.com, mail.skygridlab.com and autodiscover.skygridlab.com to 192.168.1.214 and SKYGRID-CA01.ad.skygridlab.com to 192.168.1.219. Replication returned zero errors. Confirm the purpose and consumers of the separate .152 record before any change. No DNS or mail changes made. Automatic recovery remains read-only. GitHub only, mirror unverified.
