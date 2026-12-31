@@ -1,5 +1,11 @@
 # SkyGrid current state
 
+**31 December 2026 | Nightly incremental verified at 07:21 UTC**
+
+Veeam session af0f3df4-4ad8-4c02-9d52-e6ba88f48674 finished successfully. All ten tasks succeeded. Ten distinct restore point object IDs matched the ten included objects. The unfinished UTIL01 point was flagged during processing and cleared at finalization. No final flags or failed task log entries remained. F: had 1,369.5 GiB free. JELLYFIN01 and ROOTCA01 remain outside this scope.
+
+The logical RAID device still showed five failed commands and zero failed reads or writes. Independent protection and physical SSD health remain unresolved. December 27 Validator results do not cover this incremental. Boot recovery and Exchange application consistency remain untested. Keep automatic recovery read-only. GitHub only, mirror unverified.
+
 **30 December 2026 | Nightly backup coverage verified**
 
 Kerberos to SKYGRID-UTIL01.ad.skygridlab.com succeeded after both DCs and VMware Tools agreed on 192.168.1.154. Use SKYGRID-UTIL01 for the guest name check. The stock controller probe still stops on old inventory names. A separate strict TLS check verified RAID identity, privileged CA01 access and all 13 previously recorded VM identities.
