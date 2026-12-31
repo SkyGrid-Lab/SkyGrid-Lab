@@ -1,5 +1,9 @@
 # SkyGrid current state
 
+**31 December 2026 | Internal DNS discrepancy under review**
+
+Both DCs directly list ex01.skygridlab.com at 192.168.1.152 in the internal skygridlab.com zone. Both resolve SKYGRID-EX01.ad.skygridlab.com, mail.skygridlab.com and autodiscover.skygridlab.com to 192.168.1.214 and SKYGRID-CA01.ad.skygridlab.com to 192.168.1.219. Replication returned zero errors. Confirm the purpose and consumers of the separate .152 record before any change. No DNS or mail changes made. Automatic recovery remains read-only. GitHub only, mirror unverified.
+
 **31 December 2026 | Nightly incremental verified at 07:21 UTC**
 
 Veeam session af0f3df4-4ad8-4c02-9d52-e6ba88f48674 finished successfully. All ten tasks succeeded. Ten distinct restore point object IDs matched the ten included objects. The unfinished UTIL01 point was flagged during processing and cleared at finalization. No final flags or failed task log entries remained. F: had 1,369.5 GiB free. JELLYFIN01 and ROOTCA01 remain outside this scope.

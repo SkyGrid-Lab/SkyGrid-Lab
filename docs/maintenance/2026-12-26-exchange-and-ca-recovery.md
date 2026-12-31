@@ -1,5 +1,9 @@
 # Exchange, CA and dashboard recovery — 26 December 2026
 
+**31 December 2026 | Internal DNS discrepancy under review**
+
+Both DCs directly list ex01.skygridlab.com at 192.168.1.152 in the internal skygridlab.com zone. Both resolve SKYGRID-EX01.ad.skygridlab.com, mail.skygridlab.com and autodiscover.skygridlab.com to 192.168.1.214 and SKYGRID-CA01.ad.skygridlab.com to 192.168.1.219. Replication returned zero errors. Confirm the purpose and consumers of the separate .152 record before any change. No DNS or mail changes made. Automatic recovery remains read-only. GitHub only, mirror unverified.
+
 Verified from ChatGPT01 during 21:03–21:54 UTC. **Email service and CA connectivity are restored.** The authenticated dashboard now reports three remaining alerts: Starlink telemetry, the unresolved physical SSD incident, and missing recent nightly backups. Patching/remediation is still incomplete.
 
 ## Exchange access and network
