@@ -1,5 +1,11 @@
 # SkyGrid current state
 
+**1 January 2027 | 06:47 UTC | TWITCH01 second miner unreachable**
+
+ChatGPT01 and UTIL01 received HTTP 200 on 192.168.1.35 port 8080 but no response on 8081. ChatGPT01 repeatedly timed out connecting to 8081, including a 12-second attempt, after a 06:16 UTC pass. Maintenance returned 401 on 8090. Check the second miner and listener before any repair. Cause unknown. No restart or network change.
+
+Read-only hold continues. The December 31 Veeam session remains the latest before the 07:00 UTC schedule. Ten successful tasks and ten points with no catalog corruption flags. Validator coverage remains limited to the full and first incremental. Independent protection and physical SSD assessment remain open.
+
 **31 December 2026 | 19:16 UTC | UTIL01 backup catalog available again**
 
 Service Control Manager recorded Veeam Backup Service running at 19:01:31 UTC. PostgreSQL and Veeam are running, with listeners on 9392 and 8091. The installed Veeam module requires PowerShell 7.6 or later. A local PowerShell 7 query on SKYGRID-UTIL01 confirmed ten successful tasks for full b0344245-f0a2-4123-9ffe-23aa3719917e and ten for the latest session af0f3df4-4ad8-4c02-9d52-e6ba88f48674, which ended at 07:20:54 UTC before maintenance. All ten expected latest points were present with zero corruption flags. F: had 1,369.5 GiB free. Verify the next scheduled run. Maintenance completion and later incremental file integrity remain unconfirmed. The 27 December Validator results cover only the full and first incremental. No boot or Exchange consistency test. Same-array storage and physical SSD health remain open. Read-only hold continues.
