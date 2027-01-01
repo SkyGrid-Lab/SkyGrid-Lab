@@ -1,5 +1,11 @@
 # SkyGrid current state
 
+**1 January 2027 | 09:46 UTC | Nightly scope review**
+
+ESXi showed 12 powered-on VMs. The January 1 nightly session covered 10. SKYGRID-Checkmk01 and SKYGRID-JELLYFIN01 were running but absent from its tasks. Confirm protection requirements separately before expanding the job. ROOTCA01 and both retired DCs were off.
+
+The December 27 full and January 1 nightly each had 10 successful tasks and 10 distinct restore points with zero catalog corruption flags. F: had 1,302.3 GiB free. Prior native validation covers only the full and first incremental. Separate hardware protection, physical SSD assessment and Disk 4 event 157 review remain open. No production changes.
+
 **1 January 2027 | 07:19 UTC | Nightly backup completed**
 
 Veeam session a435de92-3ac8-412b-8d0b-fc795ee9e037 ended successfully at 07:18:18 UTC. All ten VM tasks succeeded. The catalog showed one new point for each expected VM and zero corruption flags after completion. The temporary flag on the unfinished UTIL01 point cleared. F: had 1,302.3 GiB free. UTIL01 logged ten Disk 4 surprise removals (event 157) at 07:01-07:05 UTC. Cause unconfirmed. Disks 0-3 were online with F: on Disk 3.
