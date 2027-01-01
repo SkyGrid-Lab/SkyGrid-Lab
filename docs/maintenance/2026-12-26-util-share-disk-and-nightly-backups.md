@@ -1,5 +1,11 @@
 # UTIL01 file storage and nightly backups
 
+**1 January 2027 | 07:19 UTC | Nightly backup completed**
+
+Veeam session a435de92-3ac8-412b-8d0b-fc795ee9e037 ended successfully at 07:18:18 UTC. All ten VM tasks succeeded. The catalog showed one new point for each expected VM and zero corruption flags after completion. The temporary flag on the unfinished UTIL01 point cleared. F: had 1,302.3 GiB free. UTIL01 logged ten Disk 4 surprise removals (event 157) at 07:01-07:05 UTC. Cause unconfirmed. Disks 0-3 were online with F: on Disk 3.
+
+Native Validator coverage remains limited to the December 27 full and first incremental. No boot or Exchange consistency test. Independent protection and physical SSD assessment remain open. Continue read-only. Both DCs reported successful replication and still returned .152 for ex01.skygridlab.com. TWITCH01 port 8081 remained unreachable from both hosts. UTIL01 listened on 8091 but the remote status request timed out. No production changes. GitHub only, mirror unverified.
+
 **31 December 2026 | 19:16 UTC | UTIL01 backup catalog available again**
 
 Service Control Manager recorded Veeam Backup Service running at 19:01:31 UTC. PostgreSQL and Veeam are running, with listeners on 9392 and 8091. The installed Veeam module requires PowerShell 7.6 or later. A local PowerShell 7 query on SKYGRID-UTIL01 confirmed ten successful tasks for full b0344245-f0a2-4123-9ffe-23aa3719917e and ten for the latest session af0f3df4-4ad8-4c02-9d52-e6ba88f48674, which ended at 07:20:54 UTC before maintenance. All ten expected latest points were present with zero corruption flags. F: had 1,369.5 GiB free. Verify the next scheduled run. Maintenance completion and later incremental file integrity remain unconfirmed. The 27 December Validator results cover only the full and first incremental. No boot or Exchange consistency test. Same-array storage and physical SSD health remain open. Read-only hold continues.
