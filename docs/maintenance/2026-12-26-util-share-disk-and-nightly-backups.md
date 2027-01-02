@@ -1,5 +1,12 @@
 # UTIL01 file storage and nightly backups
 
+**2 January 2027 | 01:16 UTC | Read-only service checks**
+
+UTIL01's existing SMTP bridge still maps 10.90.0.2:2526 to 192.168.1.214:25. UTIL01 listens on TCP 8091 locally, while the ChatGPT01 connection did not complete. TWITCH01 had no local listener on 8081. Miner 1 returned HTTP 200 on 8080 and maintenance returned HTTP 401 on its LAN address. Both DCs showed zero replication failures. Both still resolve the separate ex01.skygridlab.com record to .152 and mail and autodiscover to .214.
+
+The December 27 full and January 1 nightly again showed ten successful tasks and ten distinct points each with zero catalog corruption flags. Native Validator results cover the full and first incremental. The same-array repository, physical SSD incident and Disk 4 event 157 review still block disruptive recovery. No production changes.
+
+
 **1 January 2027 | 09:46 UTC | Nightly scope review**
 
 ESXi showed 12 powered-on VMs. The January 1 nightly session covered 10. SKYGRID-Checkmk01 and SKYGRID-JELLYFIN01 were running but absent from its tasks. Confirm protection requirements separately before expanding the job. ROOTCA01 and both retired DCs were off.
@@ -61,11 +68,11 @@ The scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` finished succes
 
 Native Validator 12.3 could not select the last point by job ID and accepts one VBM per invocation. Sequential validation of the ten VM metadata files began on UTIL01. ChatGPT01 reached 7% at 07:48. Before any further validation, check worker PID 7404, Validator and `C:\ProgramData\SkyGrid\Recovery\NightlyBackup-20261226\Validator-20261227T0747Z` on UTIL01. Inspect per-VM XML, errors and status.txt for coverage and failures. Avoid duplicate runs. Integrity remains pending. No boot test or Exchange application consistency verified. F: shares the physical RAID and the physical SSD incident remains open.
 
-**27 December 2026, 07:17 UTC · Backup verification** — Full session `b0344245-f0a2-4123-9ffe-23aa3719917e` finished at 02:40:22 UTC. All ten VM tasks succeeded. The F: repository lists one full point for each expected VM with no corruption flags. The scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` was still working. Its unfinished UTIL01 point had IsCorrupted=true at 10% progress with zero failed task log entries and 1.798 TB free. Recheck after finalization before running native Validator. A persistent flag or new I/O error requires investigation. No boot test or Exchange application consistency verified. The repository shares the physical RAID and the SSD incident remains open.
+**27 December 2026, 07:17 UTC ? Backup verification** ? Full session `b0344245-f0a2-4123-9ffe-23aa3719917e` finished at 02:40:22 UTC. All ten VM tasks succeeded. The F: repository lists one full point for each expected VM with no corruption flags. The scheduled incremental `f8d100a7-c1c2-4cdc-8834-55ade84e4cfb` was still working. Its unfinished UTIL01 point had IsCorrupted=true at 10% progress with zero failed task log entries and 1.798 TB free. Recheck after finalization before running native Validator. A persistent flag or new I/O error requires investigation. No boot test or Exchange application consistency verified. The repository shares the physical RAID and the SSD incident remains open.
 
 At 02:16 UTC on 27 December, the full session was still working at 25% with 189.2 GB transferred and 2.02 TB free on F:. DC01, DC02, EX01 and APP01 tasks succeeded. GAME01 was at 51%. TWITCH01, ChatGPT01, SEC01, CA01 and UTIL01 were pending. ChatGPT01 saved the task snapshot in `evidence/full-20261227T021629Z.json`. Application-aware processing was disabled. EX01 task success does not establish Exchange consistency. The full run, ten restore points and backup integrity still need verification. The daily schedule is enabled for 2 AM Eastern.
 
-The first attempt stopped before transferring data because two catalog entries referenced the same job. After an encrypted configuration backup, the repair removed only the obsolete D: entry from Veeam’s database. It finished at 22:50 UTC on 26 December. No backup files were deleted. The current session `b0344245-f0a2-4123-9ffe-23aa3719917e` started at 01:59 UTC on 27 December and passed that point.
+The first attempt stopped before transferring data because two catalog entries referenced the same job. After an encrypted configuration backup, the repair removed only the obsolete D: entry from Veeam?s database. It finished at 22:50 UTC on 26 December. No backup files were deleted. The current session `b0344245-f0a2-4123-9ffe-23aa3719917e` started at 01:59 UTC on 27 December and passed that point.
 
 | Check | Result |
 | --- | --- |
@@ -76,7 +83,7 @@ The first attempt stopped before transferring data because two catalog entries r
 | Recovery limits | Local storage shares the production array. ROOTCA01 remains offline. Independent recovery copies are retained. |
 | Follow-up | ChatGPT01 scheduled checks were re-enabled. Review each task, validate restore points and test recovery separately. |
 
-[Operations](../operations.md#nightly-backups) · [Storage layout](../architecture.md#storage)
+[Operations](../operations.md#nightly-backups) ? [Storage layout](../architecture.md#storage)
 
 <details>
 <summary>Earlier observations, identifiers and rollback evidence from 26 December</summary>
@@ -111,7 +118,7 @@ Fresh encrypted Veeam configuration backups on F: completed successfully. Origin
 
 ## First test and current repair
 
-Enabled schedule and job were read back true. First full session0232128c-4990-41f3-8d27-af1ac7faa51d ran22:42:26–22:42:35UTC and failed before transferring any VM data: duplicate backup records for the same production job ID. Old record a6dda4c5-e1ec-4181-a681-42b20b33ad7d points at restored D: repository8abee1be-5bb7-44d2-a3d2-3086aa992c36; new record79dad047-4683-4b17-b497-4b995c30887c points at F:. Both reported zero storage records; no old VBK/VIB/VRB files exist in D:\VeeamBackups. Retained historical restore-point metadata is not proof that its files are present.
+Enabled schedule and job were read back true. First full session0232128c-4990-41f3-8d27-af1ac7faa51d ran22:42:26?22:42:35UTC and failed before transferring any VM data: duplicate backup records for the same production job ID. Old record a6dda4c5-e1ec-4181-a681-42b20b33ad7d points at restored D: repository8abee1be-5bb7-44d2-a3d2-3086aa992c36; new record79dad047-4683-4b17-b497-4b995c30887c points at F:. Both reported zero storage records; no old VBK/VIB/VRB files exist in D:\VeeamBackups. Retained historical restore-point metadata is not proof that its files are present.
 
 A guarded repair worker (guestPID6936) is detaching **only the exact obsolete D: record from Veeam configuration**, using Remove-VBRBackup without FromDisk, after a successful fresh encrypted configuration backup and restricted metadata exports. At22:46:43UTC the worker was still running, both records remained, and the production schedule was temporarily disabled. **Do not start another repair or backup while this worker is pending.** Inspect its receipt/process first, then verify a single current record, re-enable the job and run a fresh full. No backup file deletion is authorized by this repair. Full VM backup/integrity/restore verification remains outstanding.
 
@@ -121,7 +128,7 @@ ChatGPT01's periodic controller is paused for this maintenance; its preceding re
 
 Owner is away from V28 and explicitly redirected backups to UTIL. The unused V28 setup helper was replaced with a cancellation guard; its UAC launch had been cancelled and created no confirmed backup account/share/firewall rule. The temporary UTIL document-encryption transport certificate was removed with its private key after the local destination was selected. No production certificate binding was changed.
 
-Logical RAID failed commands remained5, zero failed reads/writes/blocks during copy; boot SSD2, SMART OK25°C, zero reallocated/uncorrectable errors. Individual RAID-member health and the pre-RAID SSD incident remain open.
+Logical RAID failed commands remained5, zero failed reads/writes/blocks during copy; boot SSD2, SMART OK25?C, zero reallocated/uncorrectable errors. Individual RAID-member health and the pre-RAID SSD incident remain open.
 
 Evidence/rollback: ChatGPT01 C:\ProgramData\SkyGrid\Recovery\ControlHandoff-20261226 holds exact before/add receipts for both VMDKs and F: snapshot mode. UTIL01 C:\ProgramData\SkyGrid\Recovery\UTIL01NewShareDisk-20261226 holds share registry export, full hash manifest, copy verification and share-complete receipt; preserve original D:\Shares. UTIL01 C:\ProgramData\SkyGrid\Recovery\NightlyBackup-20261226 holds disabled clone/options, scope/destination/filter receipts, encrypted configuration backup references and duplicate-record repair results. Any disk rollback must first verify no active consumer and detach only the specific new disk without deleting its VMDK or original disks.
 
