@@ -1,5 +1,11 @@
 # SkyGrid change log
 
+**2 January 2027 | 07:42 UTC | Scheduled backup finished**
+
+Veeam session 9fb8db10-10cd-418c-ad2d-09403b4af8d6 ended successfully at 07:42:14 UTC. All ten VM tasks succeeded. The session window contains ten distinct VM restore points with zero catalog corruption flags. UTIL01 F: had 820 GiB free. The December 27 full also retained ten points. Prior native Validator coverage extends through the first incremental only. No January 2 byte validation, boot test or Exchange application consistency is established.
+
+UTIL01 recorded ten Disk 4 surprise removals (157) since 07:00 UTC. Their cause remains unverified. No events 7, 11, 51, 129 or 153 appeared in that query. Keep the read-only hold for storage review, independent protection and outstanding VM coverage. All ten AD replication rows reported zero failures. From ChatGPT01, TWITCH01 TCP 8080 and 8090 connected. TWITCH01 8081 and UTIL01 8091 did not. Evidence is in the controller's 7012-vbr.txt and 7012-repl.csv.
+
 **2 January 2027 | 07:18 UTC | Scheduled backup in progress**
 
 Session 9fb8db10-10cd-418c-ad2d-09403b4af8d6 was Working with five successful tasks, SEC01 in progress and CA01, DC01, DC02 and UTIL01 pending. F: free space fell from 1,302.3 GiB before the run to 1,057.2 GiB. DataStore had 3,473.7 GiB free. Recheck capacity and all ten points after completion. Jellyfin and Checkmk remain outside this session.
